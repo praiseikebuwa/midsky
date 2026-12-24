@@ -3,6 +3,7 @@ const { Resvg } = require("@resvg/resvg-js");
 for (const [source, target, width] of [
   ["assets/icon.svg", "assets/tray.png", 36],
   ["assets/icon.svg", "assets/icon.png", 1024],
+  ["assets/icon.svg", "assets/midsky-logo.png", 1024],
 ]) {
   const svg = new Resvg(fs.readFileSync(source), {
     fitTo: { mode: "width", value: width },

@@ -253,17 +253,33 @@ class _CompanionShellPageState extends State<CompanionShellPage> {
               PopupMenuButton<String>(
                 icon: const Icon(CupertinoIcons.desktopcomputer),
                 tooltip: 'Switch Computer',
-                onSelected: _store.selectDevice,
-                itemBuilder: (context) => _store.devices
-                    .map(
-                      (d) => PopupMenuItem<String>(
-                        value: d.id,
-                        child: Text(
-                          '${d.name} (${d.online ? "Online" : "Offline"})',
-                        ),
+                onSelected: (val) {
+                  if (val == '__refresh__') {
+                    _store.refreshAll();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Refreshing Desktop status & files...'),
                       ),
-                    )
-                    .toList(),
+                    );
+                  } else {
+                    _store.selectDevice(val);
+                  }
+                },
+                itemBuilder: (context) => [
+                  ..._store.devices.map(
+                    (d) => PopupMenuItem<String>(
+                      value: d.id,
+                      child: Text(
+                        '${d.name} (${d.online ? "Online" : "Offline"})',
+                      ),
+                    ),
+                  ),
+                  const PopupMenuDivider(),
+                  const PopupMenuItem<String>(
+                    value: '__refresh__',
+                    child: Text('Refresh Status & Files'),
+                  ),
+                ],
               ),
               IconButton(
                 icon: Badge(
@@ -277,7 +293,14 @@ class _CompanionShellPageState extends State<CompanionShellPage> {
               IconButton(
                 icon: const Icon(CupertinoIcons.power),
                 tooltip: 'Kill All Remote Sessions',
-                onPressed: _store.killAll,
+                onPressed: () {
+                  _store.killAll();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Emergency Stop sent to MidSky Desktop'),
+                    ),
+                  );
+                },
               ),
             ],
           ),

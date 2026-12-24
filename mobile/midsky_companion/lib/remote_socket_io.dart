@@ -135,3 +135,20 @@ Future<Map<String, dynamic>> postJsonWithAuth(
 
 Future<Map<String, String>?> pickLocalFile({String accept = '*/*'}) async =>
     null;
+
+void downloadBase64File(String name, String mimeType, String base64Data) {
+  try {
+    final home = Platform.environment['USERPROFILE'] ??
+        Platform.environment['HOME'] ??
+        Directory.systemTemp.path;
+    final dir = Directory('$home${Platform.pathSeparator}Downloads');
+    if (!dir.existsSync()) dir.createSync(recursive: true);
+    final safeName = name.replaceAll(RegExp(r'[^\w.\-]'), '_');
+    File('${dir.path}${Platform.pathSeparator}$safeName')
+        .writeAsBytesSync(base64Decode(base64Data));
+  } catch (_) {}
+}
+
+void speakText(String text) {}
+
+Future<List<String>> listMicrophones() async => ['Phone Built-in Mic'];

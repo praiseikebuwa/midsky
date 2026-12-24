@@ -35,7 +35,7 @@ class CompanionStore extends ChangeNotifier {
   String _activeTaskStatus = 'Idle';
   String get activeTaskStatus => _activeTaskStatus;
 
-  String _backendUrl = 'http://127.0.0.1:9555';
+  String _backendUrl = 'https://midsky.onrender.com';
   String get backendUrl => _backendUrl;
   String? _accountEmail;
   String? get accountEmail => _accountEmail;
@@ -47,10 +47,38 @@ class CompanionStore extends ChangeNotifier {
 
   String _selectedMic = 'Phone Built-in Mic';
   String get selectedMic => _selectedMic;
+  List<String> _availableMics = ['Phone Built-in Mic'];
+  List<String> get availableMics => List.unmodifiable(_availableMics);
   bool _voiceListening = false;
   bool get voiceListening => _voiceListening;
   bool _spokenResponses = true;
   bool get spokenResponses => _spokenResponses;
+
+  Future<void> refreshMicrophones() async {
+    final mics = await listMicrophones();
+    if (mics.isNotEmpty) {
+      _availableMics = mics;
+      if (!_availableMics.contains(_selectedMic)) {
+        _selectedMic = _availableMics.first;
+      }
+      notifyListeners();
+    }
+  }
+
+  Future<void> reconnectAccount() async {
+    if (_authToken == null) return;
+    _connectionStatus = 'Reconnecting...';
+    notifyListeners();
+    try {
+      final wsUrl = _backendUrl.replaceFirst('http', 'ws');
+      await _client.connect(url: wsUrl, token: _authToken!, accountRoom: true);
+      _connectionStatus = 'Account Connected';
+      activeDevice.online = true;
+    } catch (_) {
+      _connectionStatus = 'Offline (Signed in)';
+    }
+    notifyListeners();
+  }
 
   String _selectedDeviceId = 'local-desktop';
   final List<CompanionDevice> _devices = [];
@@ -148,7 +176,7 @@ class CompanionStore extends ChangeNotifier {
     if (saved == null) return;
     final token = saved['token'] ?? '';
     final email = saved['email'] ?? '';
-    final url = saved['backendUrl'] ?? 'http://127.0.0.1:9555';
+    final url = saved['backendUrl'] ?? 'https://midsky.onrender.com';
     if (token.isEmpty || email.isEmpty) return;
 
     _backendUrl = url;
@@ -207,7 +235,7 @@ class CompanionStore extends ChangeNotifier {
   Future<void> loginAccount({
     required String email,
     required String password,
-    String backendUrl = 'http://127.0.0.1:9555',
+    String backendUrl = 'https://midsky.onrender.com',
     bool register = false,
   }) async {
     final clean = backendUrl.trim().replaceAll(RegExp(r'/+$'), '');
@@ -561,11 +589,21 @@ class CompanionStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  void uploadMobileFile(String name, String kind) {
+  void uploadMobileFile(
+    String name,
+    String kind, {
+    String? base64Data,
+    int? byteLength,
+  }) {
     if (_client.isConnected) {
-      _client.uploadFile(name, 'Uploaded from MidSky Companion');
+      _client.uploadFile(
+        name,
+        base64Data == null ? 'Uploaded from MidSky Companion' : '',
+        base64Data: base64Data,
+      );
       _client.requestFiles();
     }
+    final kb = byteLength != null ? (byteLength / 1024).ceil().clamp(1, 999999) : 1;
     _files.insert(
       0,
       DesktopFileItem(
@@ -573,7 +611,7 @@ class CompanionStore extends ChangeNotifier {
         name: name,
         folder: 'Documents/MidSky/Uploads',
         kind: kind,
-        sizeLabel: '1 KB',
+        sizeLabel: kb >= 1024 ? '${(kb / 1024).toStringAsFixed(1)} MB' : '$kb KB',
         modifiedLabel: 'Just now',
         previewText: 'Uploaded to ${activeDevice.name}',
       ),
@@ -778,17 +816,21 @@ class CompanionStore extends ChangeNotifier {
       final reply = msg['chatReply'] as Map<String, dynamic>;
       final convId =
           (reply['conversationId'] ?? _activeConversationId ?? '').toString();
+      final replyText = (reply['text'] ?? '').toString();
       final idx = _conversations.indexWhere((c) => c.id == convId);
       if (idx != -1) {
         _conversations[idx].messages.add(
           ChatMessage(
             id: 'msg-${DateTime.now().millisecondsSinceEpoch}',
             role: 'assistant',
-            text: (reply['text'] ?? '').toString(),
+            text: replyText,
             timestamp: DateTime.now(),
             imageBase64: reply['imageBase64']?.toString(),
           ),
         );
+      }
+      if (_spokenResponses && replyText.isNotEmpty) {
+        speakText(replyText);
       }
     }
     notifyListeners();

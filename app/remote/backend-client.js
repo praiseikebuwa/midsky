@@ -38,7 +38,7 @@ function postJson(urlStr, body, token = null) {
         });
       },
     );
-    req.setTimeout(5000, () => {
+    req.setTimeout(15000, () => {
       req.destroy();
       reject(Error("Backend request timed out"));
     });
@@ -87,14 +87,14 @@ class BackendClient {
       signedIn: !!this.session?.token,
       email: this.session?.user?.email || "",
       name: this.session?.user?.name || "",
-      backendUrl: this.session?.backendUrl || "http://127.0.0.1:9555",
+      backendUrl: this.session?.backendUrl || "https://midsky.onrender.com",
       connected: this.connected,
       peers: this.peers,
     };
   }
 
-  async login({ backendUrl = "http://127.0.0.1:9555", email, password }) {
-    const cleanUrl = String(backendUrl || "http://127.0.0.1:9555").replace(
+  async login({ backendUrl = "https://midsky.onrender.com", email, password }) {
+    const cleanUrl = String(backendUrl || "https://midsky.onrender.com").replace(
       /\/+$/,
       "",
     );
@@ -112,12 +112,12 @@ class BackendClient {
   }
 
   async register({
-    backendUrl = "http://127.0.0.1:9555",
+    backendUrl = "https://midsky.onrender.com",
     email,
     password,
     name,
   }) {
-    const cleanUrl = String(backendUrl || "http://127.0.0.1:9555").replace(
+    const cleanUrl = String(backendUrl || "https://midsky.onrender.com").replace(
       /\/+$/,
       "",
     );

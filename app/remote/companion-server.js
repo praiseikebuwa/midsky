@@ -216,10 +216,10 @@ class CompanionServer {
       return { ok: true, files };
     }
     if (cmd === "files.upload" && payload.name) {
-      const saved = await h.onUploadFile?.(
-        String(payload.name),
-        String(payload.content || ""),
-      );
+      const content = payload.base64
+        ? Buffer.from(String(payload.base64), "base64")
+        : String(payload.content || "");
+      const saved = await h.onUploadFile?.(String(payload.name), content);
       return { ok: true, file: saved };
     }
     if (cmd === "desktop.volume" && payload.level != null) {

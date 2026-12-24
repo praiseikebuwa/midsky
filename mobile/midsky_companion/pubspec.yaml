@@ -37,6 +37,8 @@ flutter_launcher_icons:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/midsky-logo.png
 
 flutter_native_splash:
   color: "#050506"

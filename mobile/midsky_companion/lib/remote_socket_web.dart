@@ -145,6 +145,45 @@ void openExternalUrl(String url) {
   html.window.open(uri.toString(), '_blank');
 }
 
+void downloadBase64File(String name, String mimeType, String base64Data) {
+  final safeMime = mimeType.isNotEmpty ? mimeType : 'application/octet-stream';
+  final anchor = html.AnchorElement(
+    href: 'data:$safeMime;base64,$base64Data',
+  )
+    ..setAttribute('download', name)
+    ..style.display = 'none';
+  html.document.body?.append(anchor);
+  anchor.click();
+  anchor.remove();
+}
+
+void speakText(String text) {
+  if (text.trim().isEmpty) return;
+  try {
+    final synth = html.window.speechSynthesis;
+    synth?.cancel();
+    synth?.speak(html.SpeechSynthesisUtterance(text));
+  } catch (_) {}
+}
+
+Future<List<String>> listMicrophones() async {
+  try {
+    final devices = html.window.navigator.mediaDevices;
+    if (devices == null) return ['Phone Built-in Mic'];
+    final list = await devices.enumerateDevices();
+    final mics = <String>[];
+    for (final d in list) {
+      if (d is html.MediaDeviceInfo && d.kind == 'audioinput') {
+        final label = (d.label ?? '').trim();
+        mics.add(label.isNotEmpty ? label : 'Microphone ${mics.length + 1}');
+      }
+    }
+    return mics.isNotEmpty ? mics : ['Phone Built-in Mic'];
+  } catch (_) {
+    return ['Phone Built-in Mic'];
+  }
+}
+
 html.MediaRecorder? _recorder;
 html.MediaStream? _micStream;
 final List<html.Blob> _audioChunks = [];

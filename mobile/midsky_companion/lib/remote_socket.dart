@@ -31,3 +31,7 @@ Future<Map<String, dynamic>> postJsonWithAuth(
     impl.postJsonWithAuth(url, body, token);
 Future<Map<String, String>?> pickLocalFile({String accept = '*/*'}) =>
     impl.pickLocalFile(accept: accept);
+void downloadBase64File(String name, String mimeType, String base64Data) =>
+    impl.downloadBase64File(name, mimeType, base64Data);
+void speakText(String text) => impl.speakText(text);
+Future<List<String>> listMicrophones() => impl.listMicrophones();

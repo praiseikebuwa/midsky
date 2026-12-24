@@ -164,8 +164,11 @@ class MidSkyRemoteClient {
     sendCommand('files.list', {});
   }
 
-  void uploadFile(String name, String content) {
-    sendCommand('files.upload', {'name': name, 'content': content});
+  void uploadFile(String name, String content, {String? base64Data}) {
+    sendCommand('files.upload', {
+      'name': name,
+      if (base64Data != null) 'base64': base64Data else 'content': content,
+    });
   }
 
   void setVolume(int level) {

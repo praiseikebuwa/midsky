@@ -609,7 +609,7 @@ const pages = {
         refresh();
         return;
       }
-      const backendUrl = info.backendUrl || "http://127.0.0.1:9555";
+      const backendUrl = info.backendUrl || "https://midsky.onrender.com";
       const emailInput = h("input", {
         class: "field",
         type: "email",
@@ -680,7 +680,7 @@ const pages = {
       );
       refresh();
     };
-    render({ signedIn: false, backendUrl: "http://127.0.0.1:9555" });
+    render({ signedIn: false, backendUrl: "https://midsky.onrender.com" });
     sky
       .invoke("featureAction", "account", "status")
       .then((info) => {

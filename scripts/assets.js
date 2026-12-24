@@ -1,13 +1,15 @@
 const fs = require("node:fs");
-const { Resvg } = require("@resvg/resvg-js");
-for (const [source, target, width] of [
-  ["assets/icon.svg", "assets/tray.png", 36],
-  ["assets/icon.svg", "assets/icon.png", 1024],
-  ["assets/icon.svg", "assets/midsky-logo.png", 1024],
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+const logoPath = path.join(root, "assets", "midsky-logo.png");
+
+for (const target of [
+  "assets/icon.png",
+  "assets/tray.png",
+  "mobile/midsky_companion/assets/midsky-logo.png",
 ]) {
-  const svg = new Resvg(fs.readFileSync(source), {
-    fitTo: { mode: "width", value: width },
-    font: { defaultFontFamily: "Arial" },
-  });
-  fs.writeFileSync(target, svg.render().asPng());
+  const dst = path.join(root, target);
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  fs.copyFileSync(logoPath, dst);
 }

@@ -941,7 +941,6 @@ const browser = createBrowser();
 const { Guard, needsReview, needsFocus } = require("./controls/guard");
 const { CompanionServer } = require("./remote/companion-server");
 const { BackendClient } = require("./remote/backend-client");
-const { createMidSkyBackend } = require("../backend/server");
 const {
   isBlenderCommand,
   handleBlenderCommand,
@@ -6926,6 +6925,7 @@ async function ensureLocalBackendRunning(url) {
   if (url && !/127\.0\.0\.1|localhost/i.test(url)) return;
   if (localBackend) return;
   try {
+    const { createMidSkyBackend } = require("../backend/server");
     localBackend = createMidSkyBackend();
     await localBackend.start();
   } catch {

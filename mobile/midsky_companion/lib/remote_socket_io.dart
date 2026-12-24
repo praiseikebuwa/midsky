@@ -77,3 +77,61 @@ void openExternalUrl(String url) {
     Process.run('xdg-open', [uri.toString()]);
   }
 }
+
+Future<bool> startMicRecording() async => false;
+Future<Map<String, String>?> stopMicRecording() async => null;
+
+File _sessionFile() {
+  final home = Platform.environment['USERPROFILE'] ??
+      Platform.environment['HOME'] ??
+      Directory.systemTemp.path;
+  return File('$home${Platform.pathSeparator}.midsky_companion_session.json');
+}
+
+Future<void> saveAuthSession(Map<String, String> session) async {
+  try {
+    await _sessionFile().writeAsString(jsonEncode(session));
+  } catch (_) {}
+}
+
+Future<Map<String, String>?> loadAuthSession() async {
+  try {
+    final f = _sessionFile();
+    if (!await f.exists()) return null;
+    final decoded = jsonDecode(await f.readAsString());
+    if (decoded is Map) {
+      return decoded.map((k, v) => MapEntry(k.toString(), v.toString()));
+    }
+  } catch (_) {}
+  return null;
+}
+
+Future<void> clearAuthSession() async {
+  try {
+    final f = _sessionFile();
+    if (await f.exists()) await f.delete();
+  } catch (_) {}
+}
+
+Future<Map<String, dynamic>> postJsonWithAuth(
+  String url,
+  Map<String, dynamic> body,
+  String token,
+) async {
+  final client = HttpClient();
+  try {
+    final req = await client.postUrl(Uri.parse(url));
+    req.headers.contentType = ContentType.json;
+    req.headers.set('Authorization', 'Bearer $token');
+    req.write(jsonEncode(body));
+    final res = await req.close();
+    final text = await res.transform(utf8.decoder).join();
+    final decoded = jsonDecode(text);
+    return decoded is Map<String, dynamic> ? decoded : {'ok': false};
+  } finally {
+    client.close();
+  }
+}
+
+Future<Map<String, String>?> pickLocalFile({String accept = '*/*'}) async =>
+    null;

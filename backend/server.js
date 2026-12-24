@@ -3,6 +3,21 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { WebSocketServer } = require("ws");
 const { AccountStore } = require("./store");
+const { getCloudinaryConfig, uploadToCloudinary } = require("./cloudinary");
+
+function loadDotEnv(envPath = path.join(__dirname, ".env")) {
+  if (!fs.existsSync(envPath)) return;
+  for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq <= 0) continue;
+    const key = trimmed.slice(0, eq).trim();
+    const val = trimmed.slice(eq + 1).trim();
+    if (!(key in process.env)) process.env[key] = val;
+  }
+}
+loadDotEnv();
 
 function createMidSkyBackend({
   host = process.env.PORT ? "0.0.0.0" : "127.0.0.1",
@@ -12,13 +27,27 @@ function createMidSkyBackend({
   const store = new AccountStore(dataDir);
   // Map<email, Set<WebSocket>>
   const rooms = new Map();
+  // Simple per-IP sliding window rate limiter
+  const rateBuckets = new Map();
+  const RATE_WINDOW_MS = 60 * 1000;
+  const RATE_MAX = Number(process.env.MIDSKY_RATE_LIMIT_MAX || 60);
 
-  const readJson = (req) =>
+  const isRateLimited = (req) => {
+    const fwd = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+    const ip = fwd || req.socket?.remoteAddress || "unknown";
+    const now = Date.now();
+    const arr = (rateBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+    arr.push(now);
+    rateBuckets.set(ip, arr);
+    return arr.length > RATE_MAX;
+  };
+
+  const readJson = (req, maxBytes = 64 * 1024) =>
     new Promise((resolve, reject) => {
       let body = "";
       req.on("data", (c) => {
         body += c;
-        if (body.length > 64 * 1024) {
+        if (body.length > maxBytes) {
           req.destroy();
           reject(Error("Payload too large"));
         }
@@ -45,6 +74,9 @@ function createMidSkyBackend({
       res.writeHead(204);
       res.end();
       return;
+    }
+    if (req.url !== "/health" && isRateLimited(req)) {
+      return sendJson(res, 429, { ok: false, error: "Too many requests" });
     }
 
     try {
@@ -80,11 +112,41 @@ function createMidSkyBackend({
           history: store.getRoomHistory(user.email),
         });
       }
+      if (req.method === "POST" && req.url === "/api/auth/refresh") {
+        const auth = req.headers.authorization || "";
+        const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+        const refreshed = store.refreshSession(token);
+        if (!refreshed) return sendJson(res, 401, { ok: false, error: "Unauthorized" });
+        return sendJson(res, 200, { ok: true, ...refreshed });
+      }
       if (req.method === "POST" && req.url === "/api/auth/logout") {
         const auth = req.headers.authorization || "";
         const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
         store.logout(token);
         return sendJson(res, 200, { ok: true });
+      }
+      if (req.method === "GET" && req.url === "/api/storage/status") {
+        const cfg = getCloudinaryConfig();
+        return sendJson(res, 200, {
+          ok: true,
+          provider: "cloudinary",
+          configured: cfg.configured,
+          cloudName: cfg.configured ? cfg.cloudName : null,
+        });
+      }
+      if (req.method === "POST" && req.url === "/api/storage/upload") {
+        const auth = req.headers.authorization || "";
+        const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+        const user = store.getSession(token);
+        if (!user) return sendJson(res, 401, { ok: false, error: "Unauthorized" });
+        const body = await readJson(req, 10 * 1024 * 1024);
+        const uploaded = await uploadToCloudinary({
+          fileDataUri: body.fileDataUri,
+          folder: body.folder || `midsky/${user.email.replace(/[^\w.-]/g, "_")}`,
+          publicId: body.publicId,
+          resourceType: body.resourceType || "auto",
+        });
+        return sendJson(res, 200, { ok: true, ...uploaded });
       }
       return sendJson(res, 404, { ok: false, error: "Not found" });
     } catch (err) {
@@ -94,7 +156,7 @@ function createMidSkyBackend({
 
   const wss = new WebSocketServer({
     server,
-    maxPayload: 64 * 1024,
+    maxPayload: 4 * 1024 * 1024,
   });
   wss.on("error", () => {});
 

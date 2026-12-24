@@ -26,7 +26,7 @@ void main() {
 
     await tester.tap(find.text('Chat'));
     await tester.pumpAndSettle();
-    expect(find.text('New'), findsOneWidget);
+    expect(find.text('What can I help with?'), findsOneWidget);
 
     await tester.tap(find.text('Agents'));
     await tester.pumpAndSettle();

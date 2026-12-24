@@ -78,9 +78,35 @@ class AccountStore {
   getSession(token) {
     const session = this.data.sessions[String(token || "")];
     if (!session) return null;
+    if (session.expiresAt && Date.now() > session.expiresAt) {
+      delete this.data.sessions[String(token || "")];
+      this._save();
+      return null;
+    }
     const user = this.data.users[session.email];
     if (!user) return null;
     return { email: user.email, name: user.name };
+  }
+
+  refreshSession(oldToken) {
+    const session = this.data.sessions[String(oldToken || "")];
+    if (!session) return null;
+    if (session.expiresAt && Date.now() > session.expiresAt) {
+      delete this.data.sessions[String(oldToken || "")];
+      this._save();
+      return null;
+    }
+    const user = this.data.users[session.email];
+    if (!user) return null;
+    const newToken = createSessionToken();
+    delete this.data.sessions[String(oldToken || "")];
+    this.data.sessions[newToken] = {
+      email: user.email,
+      createdAt: Date.now(),
+      expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
+    };
+    this._save();
+    return { token: newToken, user: { email: user.email, name: user.name } };
   }
 
   logout(token) {

@@ -108,7 +108,7 @@ class CompanionServer {
     this.wss = new WebSocketServer({
       host: "127.0.0.1",
       port: this.wsPort,
-      maxPayload: 64 * 1024,
+      maxPayload: 4 * 1024 * 1024,
     });
     this.wss.on("error", () => {});
     this.wss.on("connection", (ws) => {
@@ -134,6 +134,7 @@ class CompanionServer {
   async _dispatch(cmd, payload) {
     const h = this.handlers;
     if (cmd === "status") {
+      const custom = (await h.onGetHealth?.()) || {};
       const totalMem = os.totalmem();
       const freeMem = os.freemem();
       const ramPercent = totalMem
@@ -156,6 +157,7 @@ class CompanionServer {
           online: true,
           cpuPercent,
           ramPercent,
+          ...custom,
         },
       };
     }
@@ -177,16 +179,32 @@ class CompanionServer {
     }
     if (
       (cmd === "chat.send" || cmd === "voice.command") &&
-      (payload.text || payload.transcript)
+      (payload.text || payload.transcript || payload.attachmentName)
     ) {
-      const text = String(payload.text || payload.transcript);
+      const text = String(payload.text || payload.transcript || "");
       if (payload.conversationId) {
         this.lastConversationId = String(payload.conversationId);
       }
-      h.onRunPrompt?.(text);
+      if (payload.attachmentName && payload.attachmentBase64) {
+        await h.onUploadFile?.(
+          String(payload.attachmentName),
+          Buffer.from(String(payload.attachmentBase64), "base64"),
+        );
+      }
+      if (text) {
+        h.onRunPrompt?.(text);
+      } else if (payload.attachmentName) {
+        this.broadcast({
+          activeTask: "Idle",
+          chatReply: {
+            conversationId: this.lastConversationId,
+            text: `Saved ${payload.attachmentName} to Documents/MidSky/Uploads.`,
+          },
+        });
+      }
       return {
         ok: true,
-        activeTask: "Running",
+        activeTask: text ? "Running" : "Idle",
       };
     }
     if (cmd === "killAll") {
@@ -211,6 +229,33 @@ class CompanionServer {
     if (cmd === "tasks.list") {
       const tasks = (await h.onListTasks?.()) || [];
       return { ok: true, tasks };
+    }
+    if (cmd === "desktop.stream") {
+      await h.onToggleStream?.(payload.enabled !== false);
+      return { ok: true, streaming: payload.enabled !== false };
+    }
+    if (cmd === "desktop.frame") {
+      await h.onSnapFrame?.();
+      return { ok: true };
+    }
+    if (cmd === "desktop.key" && payload.key) {
+      await h.onPressKey?.(String(payload.key));
+      return { ok: true, key: payload.key };
+    }
+    if (cmd === "files.read" && payload.id) {
+      const fileData = await h.onReadFile?.(String(payload.id));
+      return { ok: true, fileData };
+    }
+    if (cmd === "approval" && payload.id) {
+      await h.onApprovalDecision?.(String(payload.id), payload.approved === true);
+      return { ok: true, id: payload.id, approved: payload.approved === true };
+    }
+    if (cmd === "voice.audio" && payload.audioBase64) {
+      if (payload.conversationId) {
+        this.lastConversationId = String(payload.conversationId);
+      }
+      const res = await h.onVoiceAudio?.(payload);
+      return { ok: true, ...(res || {}) };
     }
     return { ok: true, command: cmd };
   }
@@ -268,6 +313,37 @@ class CompanionServer {
             res.end(JSON.stringify({ ok: false, error: "Bad request" }));
           }
         });
+        return;
+      }
+
+      if (req.method === "GET" && req.url?.startsWith("/api/file")) {
+        const u = new URL(req.url, `http://127.0.0.1:${this.httpPort}`);
+        const token = u.searchParams.get("token") || "";
+        const fileId = u.searchParams.get("id") || "";
+        if (!this.verifyToken(token)) {
+          res.writeHead(401, { "Content-Type": "text/plain" });
+          res.end("Unauthorized");
+          return;
+        }
+        Promise.resolve(this.handlers.onReadFile?.(fileId))
+          .then((fileData) => {
+            if (!fileData?.base64) {
+              res.writeHead(404, { "Content-Type": "text/plain" });
+              res.end("File not found");
+              return;
+            }
+            const buf = Buffer.from(fileData.base64, "base64");
+            res.writeHead(200, {
+              "Content-Type": fileData.mime || "application/octet-stream",
+              "Content-Disposition": `attachment; filename="${path.basename(fileData.name || "file")}"`,
+              "Content-Length": buf.length,
+            });
+            res.end(buf);
+          })
+          .catch(() => {
+            res.writeHead(500);
+            res.end("Error reading file");
+          });
         return;
       }
 

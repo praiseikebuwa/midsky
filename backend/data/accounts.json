@@ -11,7 +11,192 @@
     "8d73d567de4c5cd10d16f1233137bde7c2bcf387be3252c3261e5c73952bcbd0": {
       "email": "pikebuwa@gmail.com",
       "createdAt": 1798099439592
+    },
+    "8f0542bb4a751653ee2a57fa77fb310c8747c896d2a64c9c7f84ff4f1db40acc": {
+      "email": "pikebuwa@gmail.com",
+      "createdAt": 1798100134054
+    },
+    "315e41d88db1287df60feae0874cf65447e2de97e309a3677739703080bb014f": {
+      "email": "pikebuwa@gmail.com",
+      "createdAt": 1798101443721
     }
   },
-  "rooms": {}
+  "rooms": {
+    "pikebuwa@gmail.com": [
+      {
+        "from": "mobile",
+        "at": 1798100149294,
+        "token": "8d73d567de4c5cd10d16f1233137bde7c2bcf387be3252c3261e5c73952bcbd0",
+        "command": "chat.send",
+        "payload": {
+          "conversationId": "conv-1798099440244",
+          "text": "hi"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798100155526,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798099440244",
+          "text": "Hello! How can I help you with your desktop today?",
+          "kind": "reply"
+        }
+      },
+      {
+        "from": "mobile",
+        "at": 1798100198000,
+        "token": "8d73d567de4c5cd10d16f1233137bde7c2bcf387be3252c3261e5c73952bcbd0",
+        "command": "chat.send",
+        "payload": {
+          "conversationId": "conv-1798099440244",
+          "text": "screnshot the laptop and show it here"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798100213599,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798099440244",
+          "text": "I've taken a screenshot of your desktop and pasted it here for you.",
+          "kind": "reply"
+        }
+      },
+      {
+        "from": "mobile",
+        "at": 1798100303795,
+        "token": "8d73d567de4c5cd10d16f1233137bde7c2bcf387be3252c3261e5c73952bcbd0",
+        "command": "chat.send",
+        "payload": {
+          "conversationId": "conv-1798099440244",
+          "text": "Attached specification document",
+          "attachmentName": "project_spec.pdf",
+          "attachmentKind": "document"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798100329405,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798099440244",
+          "text": "Paused. You took over.",
+          "kind": "paused"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798100342839,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798099440244",
+          "text": "I'm doing well, thank you for asking! How can I help you with your desktop today?",
+          "kind": "reply"
+        }
+      },
+      {
+        "from": "mobile",
+        "at": 1798101478544,
+        "token": "315e41d88db1287df60feae0874cf65447e2de97e309a3677739703080bb014f",
+        "command": "chat.send",
+        "payload": {
+          "conversationId": "conv-1798101445670",
+          "text": "hi"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798101481774,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798101445670",
+          "text": "Paused. You took over.",
+          "kind": "paused"
+        }
+      },
+      {
+        "from": "mobile",
+        "at": 1798101576109,
+        "token": "315e41d88db1287df60feae0874cf65447e2de97e309a3677739703080bb014f",
+        "command": "chat.send",
+        "payload": {
+          "conversationId": "conv-1798101445670",
+          "text": "Summarize my screen"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798101589704,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798101445670",
+          "text": "Your screen shows a Command Prompt runningMidSky, ChatGPT, theMidSky Companionweb interface,and theMidSky Desktopcompanion app.",
+          "kind": "reply"
+        }
+      },
+      {
+        "from": "mobile",
+        "at": 1798101621744,
+        "token": "315e41d88db1287df60feae0874cf65447e2de97e309a3677739703080bb014f",
+        "command": "chat.send",
+        "payload": {
+          "conversationId": "conv-1798101445670",
+          "text": "screnshot the laptop and show it here"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798101635335,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798101445670",
+          "text": "I have taken a screenshot of your desktop and copied it to your clipboard.I have pasted the screenshot into the app's message field for you.",
+          "kind": "reply"
+        }
+      },
+      {
+        "from": "mobile",
+        "at": 1798101675495,
+        "token": "315e41d88db1287df60feae0874cf65447e2de97e309a3677739703080bb014f",
+        "command": "chat.send",
+        "payload": {
+          "conversationId": "conv-1798101445670",
+          "text": "screnshot the laptop and send it to me through message"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798101692911,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798101445670",
+          "text": "I have sent the screenshot through the message.",
+          "kind": "done"
+        }
+      },
+      {
+        "from": "mobile",
+        "at": 1798101771595,
+        "token": "315e41d88db1287df60feae0874cf65447e2de97e309a3677739703080bb014f",
+        "command": "chat.send",
+        "payload": {
+          "conversationId": "conv-1798101742757",
+          "text": "Attached reference image for pikebuwa@gmail.com",
+          "attachmentName": "reference_pose.png",
+          "attachmentKind": "image"
+        }
+      },
+      {
+        "from": "desktop",
+        "at": 1798101774279,
+        "activeTask": "Idle",
+        "chatReply": {
+          "conversationId": "conv-1798101742757",
+          "text": "Paused. You took over.",
+          "kind": "paused"
+        }
+      }
+    ]
+  }
 }

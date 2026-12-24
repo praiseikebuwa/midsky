@@ -49,6 +49,26 @@ async function handleBlenderCommand({
   }
 
   onStatus?.("Working in Blender...");
+  const taskId = `task-blender-${Date.now()}`;
+  const emitTask = (status, steps, errorRecovery = null) => {
+    onStatus?.(status === "running" ? "Working in Blender..." : status, {
+      taskUpdate: {
+        id: taskId,
+        title: `Blender: ${String(input).slice(0, 60)}`,
+        category: "Blender 3D",
+        status,
+        elapsedSeconds: 1,
+        steps,
+        ...(errorRecovery ? { errorRecovery } : {}),
+      },
+    });
+  };
+
+  emitTask("running", [
+    { title: "Detecting Blender & scene context", status: "completed" },
+    { title: "Generating 3D geometry & materials", status: "working" },
+    { title: "Applying changes in Blender", status: "pending" },
+  ]);
 
   if (inBlender) {
     const liveScript = blenderService.buildLiveScript(input);
@@ -57,6 +77,11 @@ async function handleBlenderCommand({
     // Prefer direct HTTP live bridge inside Blender (zero keystrokes/clipboard)
     if (await isLiveBlenderBridgeAvailable()) {
       await sendToLiveBlender(liveScript);
+      emitTask("completed", [
+        { title: "Detecting Blender & scene context", status: "completed" },
+        { title: "Generating 3D geometry & materials", status: "completed" },
+        { title: "Applying changes in Blender", status: "completed" },
+      ]);
       return { ok: true, summary: "Done in Blender" };
     }
 
@@ -97,6 +122,11 @@ async function handleBlenderCommand({
   const summary = res?.blendFile
     ? `Done in Blender (${path.basename(res.blendFile)})`
     : "Done in Blender";
+  emitTask("completed", [
+    { title: "Detecting Blender & scene context", status: "completed" },
+    { title: "Generating 3D geometry & materials", status: "completed" },
+    { title: "Applying changes in Blender", status: "completed" },
+  ]);
   return { ok: true, summary, blendFile: res?.blendFile };
 }
 

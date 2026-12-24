@@ -27,6 +27,7 @@ class _AuthScreenState extends State<AuthScreen> {
   final _nameCtrl = TextEditingController();
   bool _isRegister = false;
   bool _submitting = false;
+  bool _obscurePassword = true;
 
   @override
   void initState() {
@@ -126,11 +127,21 @@ class _AuthScreenState extends State<AuthScreen> {
                     const SizedBox(height: 10),
                     TextField(
                       controller: _passwordCtrl,
-                      obscureText: true,
+                      obscureText: _obscurePassword,
                       onSubmitted: (_) => _submit(),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Password',
-                        prefixIcon: Icon(CupertinoIcons.lock),
+                        prefixIcon: const Icon(CupertinoIcons.lock),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePassword
+                                ? CupertinoIcons.eye
+                                : CupertinoIcons.eye_slash,
+                          ),
+                          onPressed: () => setState(
+                            () => _obscurePassword = !_obscurePassword,
+                          ),
+                        ),
                       ),
                     ),
                     if (hasError) ...[

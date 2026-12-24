@@ -17,6 +17,7 @@ class MidSkyRemoteClient {
   final PlatformSocket _socket = createPlatformSocket();
   String? _token;
 
+  String? get token => _token;
   bool get isConnected => _socket.isConnected;
 
   Future<void> connect({
@@ -80,12 +81,14 @@ class MidSkyRemoteClient {
     String text, {
     String? attachmentName,
     String? attachmentKind,
+    String? attachmentBase64,
   }) {
     sendCommand('chat.send', {
       'conversationId': conversationId,
       'text': text,
       if (attachmentName != null) 'attachmentName': attachmentName,
       if (attachmentKind != null) 'attachmentKind': attachmentKind,
+      if (attachmentBase64 != null) 'attachmentBase64': attachmentBase64,
     });
   }
 
@@ -97,6 +100,20 @@ class MidSkyRemoteClient {
     sendCommand('voice.command', {
       'conversationId': conversationId,
       'transcript': transcript,
+      'micId': micId,
+    });
+  }
+
+  void sendVoiceAudio(
+    String audioBase64, {
+    required String mimeType,
+    required String conversationId,
+    String micId = 'phone-default',
+  }) {
+    sendCommand('voice.audio', {
+      'conversationId': conversationId,
+      'audioBase64': audioBase64,
+      'mimeType': mimeType,
       'micId': micId,
     });
   }
@@ -157,6 +174,22 @@ class MidSkyRemoteClient {
 
   void refreshStatus() {
     sendCommand('status', {});
+  }
+
+  void toggleScreenStream(bool enabled) {
+    sendCommand('desktop.stream', {'enabled': enabled});
+  }
+
+  void snapScreenFrame() {
+    sendCommand('desktop.frame', {});
+  }
+
+  void pressKey(String key) {
+    sendCommand('desktop.key', {'key': key});
+  }
+
+  void readFile(String id) {
+    sendCommand('files.read', {'id': id});
   }
 
   void killAll() {

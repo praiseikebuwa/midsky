@@ -1428,9 +1428,34 @@ const guard = new Guard({
       : !driver.gnome;
     if (proposal.signal.aborted) return false;
     const front = mac ? keepFront({ read: frontApp, delay }) : null;
+    const remoteId = `apr-${Date.now()}`;
+    const approvalPayload = {
+      approval: {
+        id: remoteId,
+        tool: proposal.kind || "desktop",
+        action: String(proposal.title || proposal.detail || "Confirm desktop action"),
+        risk: "HIGH",
+        details: String(proposal.detail || proposal.title || ""),
+      },
+    };
+    companionServer?.broadcast(approvalPayload);
+    backendClient?.broadcast(approvalPayload);
+    const remotePromise = new Promise((resolve) => {
+      pendingRemoteApprovals.set(remoteId, resolve);
+      proposal.signal?.addEventListener?.(
+        "abort",
+        () => {
+          pendingRemoteApprovals.delete(remoteId);
+          resolve(false);
+        },
+        { once: true },
+      );
+    });
     let allowed;
     try {
-      allowed = await approve(proposal, tr, {
+      allowed = await Promise.race([
+        remotePromise,
+        approve(proposal, tr, {
         locale,
         display: shared(),
         anchor:
@@ -1456,7 +1481,9 @@ const guard = new Guard({
         onShortcut: () => {
           keyboard = true;
         },
-      });
+      }),
+      ]);
+      pendingRemoteApprovals.delete(remoteId);
       // Only a click in the question moves the keyboard. After a timeout the
       // person may be typing in the bar.
       // Clicking its text brings MidSky forward too, whatever answers it.
@@ -3147,22 +3174,32 @@ function finish(message, kind = "done") {
   if (holding === "interrupted") holding = "clicked";
   end(kind, message);
   if (message) {
-    companionServer?.broadcast({
-      activeTask: "Idle",
-      chatReply: {
-        conversationId: companionServer.lastConversationId,
-        text: message,
-        kind,
-      },
-    });
-    backendClient?.broadcast({
-      activeTask: "Idle",
-      chatReply: {
-        conversationId: companionServer?.lastConversationId,
-        text: message,
-        kind,
-      },
-    });
+    const wantsShot =
+      /\b(?:screnshot|screenshot|screen\s*shot|capture\s*(?:screen|desktop|laptop)|show\s*(?:it|my\s*screen))\b/i.test(
+        `${lastCompanionPrompt} ${message}`,
+      );
+    const sendReply = (imageBase64 = null) => {
+      const payload = {
+        activeTask: "Idle",
+        chatReply: {
+          conversationId: companionServer?.lastConversationId,
+          text: message,
+          kind,
+          ...(imageBase64 ? { imageBase64 } : {}),
+        },
+      };
+      companionServer?.broadcast(payload);
+      backendClient?.broadcast(payload);
+    };
+    if (wantsShot) {
+      lastCompanionPrompt = "";
+      void captureDesktopJpegBase64()
+        .then((b64) => sendReply(b64))
+        .catch(() => sendReply(null));
+    } else {
+      lastCompanionPrompt = "";
+      sendReply(null);
+    }
   }
   if (message && (kind === "done" || kind === "reply")) {
     voiceSession.recordTurn({
@@ -6791,7 +6828,13 @@ async function run(input, command) {
           visibility,
           delay,
           mac,
-          onStatus: (msg) => status(tr(msg)),
+          onStatus: (msg, meta) => {
+            status(tr(msg));
+            if (meta?.taskUpdate) {
+              companionServer?.broadcast(meta);
+              backendClient?.broadcast(meta);
+            }
+          },
         });
         if (token !== epoch) return;
         finish(tr(result.summary), "done");
@@ -6864,6 +6907,14 @@ function cleanup() {
   setup?.close();
   companionServer?.close();
   companionServer = null;
+  if (companionStreamTimer) {
+    clearInterval(companionStreamTimer);
+    companionStreamTimer = null;
+  }
+  if (companionHealthTimer) {
+    clearInterval(companionHealthTimer);
+    companionHealthTimer = null;
+  }
   backendClient?.close();
   backendClient = null;
   localBackend?.close?.().catch(() => { });
@@ -6896,6 +6947,65 @@ function getBackendClient() {
   return backendClient;
 }
 let companionServer = null;
+let lastCompanionPrompt = "";
+let companionStreamTimer = null;
+let companionHealthTimer = null;
+const pendingRemoteApprovals = new Map();
+
+async function captureDesktopJpegBase64() {
+  try {
+    const sources = await desktopCapturer.getSources({
+      types: ["screen"],
+      thumbnailSize: { width: 1280, height: 720 },
+    });
+    const thumb = sources?.[0]?.thumbnail;
+    if (thumb && !thumb.isEmpty()) {
+      return thumb.toJPEG(75).toString("base64");
+    }
+  } catch {}
+  try {
+    const buf = await media("frame");
+    if (buf && (Buffer.isBuffer(buf) || ArrayBuffer.isView(buf))) {
+      return Buffer.from(buf.buffer, buf.byteOffset, buf.byteLength).toString(
+        "base64",
+      );
+    }
+    return buf?.imageBase64 || null;
+  } catch {
+    return null;
+  }
+}
+
+function collectSystemHealth() {
+  const osMod = require("node:os");
+  const totalMem = osMod.totalmem();
+  const freeMem = osMod.freemem();
+  const ramPercent = totalMem
+    ? Math.round(((totalMem - freeMem) / totalMem) * 100)
+    : 0;
+  let storagePercent = 0;
+  try {
+    const st = fs.statfsSync(app.getPath("home"));
+    if (st.blocks > 0) {
+      storagePercent = Math.round(((st.blocks - st.bfree) / st.blocks) * 100);
+    }
+  } catch {}
+  const active = frontApp();
+  const activeName = active?.name || active?.id || active?.file || "Desktop";
+  return {
+    name: osMod.hostname(),
+    os:
+      process.platform === "win32"
+        ? "Windows"
+        : process.platform === "darwin"
+          ? "macOS"
+          : "Linux",
+    online: true,
+    ramPercent,
+    storagePercent,
+    runningApps: [activeName, "MidSky Desktop"].filter(Boolean),
+  };
+}
 function startCompanionServer() {
   if (companionServer) return;
   const tokenPath = path.join(app.getPath("userData"), "companion-token.txt");
@@ -6931,7 +7041,10 @@ function startCompanionServer() {
         }
       },
       onTypeText: (text) => driver.type?.(text),
-      onRunPrompt: (text) => void run(text),
+      onRunPrompt: (text) => {
+        lastCompanionPrompt = String(text || "");
+        void run(text);
+      },
       onKillAll: () => {
         cancel();
         stop("Stopped from MidSky Companion");
@@ -6974,16 +7087,149 @@ function startCompanionServer() {
         const dir = path.join(app.getPath("documents"), "MidSky", "Uploads");
         fs.mkdirSync(dir, { recursive: true });
         const dst = path.join(dir, safeName);
-        fs.writeFileSync(dst, String(content || ""), "utf8");
+        if (Buffer.isBuffer(content)) {
+          fs.writeFileSync(dst, content);
+        } else {
+          fs.writeFileSync(dst, String(content || ""), "utf8");
+        }
         return { name: safeName, folder: "MidSky/Uploads" };
       },
       onSetVolume: (level) => {
         const clamped = Math.max(0, Math.min(100, Math.round(level)));
         void run(`set volume to ${clamped}%`);
       },
+      onToggleStream: (enabled) => {
+        if (companionStreamTimer) {
+          clearInterval(companionStreamTimer);
+          companionStreamTimer = null;
+        }
+        if (!enabled) return;
+        const pushFrame = () => {
+          void captureDesktopJpegBase64()
+            .then((b64) => {
+              if (b64) {
+                companionServer?.broadcast({ screenFrame: b64 });
+                backendClient?.broadcast({ screenFrame: b64 });
+              }
+            })
+            .catch(() => {});
+        };
+        pushFrame();
+        companionStreamTimer = setInterval(pushFrame, 900);
+      },
+      onPointer: async (payload) => {
+        const bounds = screen.getPrimaryDisplay().bounds;
+        const px = Math.round(
+          bounds.x + Math.max(0, Math.min(1, Number(payload.x ?? 0.5))) * bounds.width,
+        );
+        const py = Math.round(
+          bounds.y + Math.max(0, Math.min(1, Number(payload.y ?? 0.5))) * bounds.height,
+        );
+        const act = String(payload.action || "move");
+        if (act === "move") {
+          await driver.move?.(px, py);
+        } else if (act === "click") {
+          await driver.move?.(px, py);
+          await driver.click?.(px, py, "left");
+        } else if (act === "doubleClick") {
+          await driver.move?.(px, py);
+          await driver.click?.(px, py, "left", 2);
+        } else if (act === "rightClick") {
+          await driver.move?.(px, py);
+          await driver.click?.(px, py, "right");
+        } else if (act === "scroll") {
+          await driver.scroll?.(px, py, Number(payload.dx || 0), Number(payload.dy || 0));
+        }
+      },
+      onSnapFrame: async () => {
+        const b64 = await captureDesktopJpegBase64();
+        if (b64) {
+          companionServer?.broadcast({ screenFrame: b64 });
+          backendClient?.broadcast({ screenFrame: b64 });
+        }
+      },
+      onPressKey: async (key) => {
+        const allowed = new Set([
+          "enter",
+          "escape",
+          "tab",
+          "backspace",
+          "space",
+          "up",
+          "down",
+          "left",
+          "right",
+          "ctrl+c",
+          "ctrl+v",
+          "ctrl+z",
+          "ctrl+s",
+          "alt+tab",
+          "meta+d",
+        ]);
+        const clean = String(key || "").toLowerCase();
+        if (allowed.has(clean)) {
+          await driver.press?.(clean);
+        }
+      },
+      onReadFile: (fileId) => {
+        const root = path.resolve(app.getPath("documents"), "MidSky");
+        const target = path.resolve(String(fileId || ""));
+        if (!target.startsWith(root + path.sep) && target !== root) return null;
+        if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) return null;
+        const st = fs.statSync(target);
+        if (st.size > 3.5 * 1024 * 1024) return null;
+        const ext = path.extname(target).toLowerCase();
+        const mime =
+          ext === ".png"
+            ? "image/png"
+            : ext === ".jpg" || ext === ".jpeg"
+              ? "image/jpeg"
+              : ext === ".mp4"
+                ? "video/mp4"
+                : ext === ".pdf"
+                  ? "application/pdf"
+                  : "text/plain; charset=utf-8";
+        return {
+          name: path.basename(target),
+          mime,
+          base64: fs.readFileSync(target).toString("base64"),
+        };
+      },
+      onApprovalDecision: (id, approved) => {
+        const resolve = pendingRemoteApprovals.get(id);
+        if (resolve) {
+          pendingRemoteApprovals.delete(id);
+          resolve(!!approved);
+        }
+      },
+      onGetHealth: () => collectSystemHealth(),
+      onVoiceAudio: async (payload) => {
+        try {
+          const buf = Buffer.from(String(payload.audioBase64 || ""), "base64");
+          if (!buf.length) return { error: "Empty audio" };
+          const text = await whisper?.transcribe?.(buf, {
+            mimeType: payload.mimeType || "audio/webm",
+          });
+          if (text && text.trim()) {
+            lastCompanionPrompt = text.trim();
+            void run(text.trim());
+            return { transcript: text.trim() };
+          }
+          return { error: "No speech detected" };
+        } catch (err) {
+          return { error: err?.message || "Transcription failed" };
+        }
+      },
     },
   });
   const info = companionServer.start();
+  if (!companionHealthTimer) {
+    companionHealthTimer = setInterval(() => {
+      const health = { device: collectSystemHealth() };
+      companionServer?.broadcast(health);
+      backendClient?.broadcast(health);
+    }, 5000);
+  }
   console.log(
     `[MidSky Companion] Web UI: ${info.webUrl} | Pairing code: ${info.code}`,
   );

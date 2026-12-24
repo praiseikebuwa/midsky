@@ -17,3 +17,17 @@ PlatformSocket createPlatformSocket() => impl.createSocket();
 Future<Map<String, dynamic>> postJson(String url, Map<String, dynamic> body) =>
     impl.postJson(url, body);
 void openExternalUrl(String url) => impl.openExternalUrl(url);
+Future<bool> startMicRecording() => impl.startMicRecording();
+Future<Map<String, String>?> stopMicRecording() => impl.stopMicRecording();
+Future<void> saveAuthSession(Map<String, String> session) =>
+    impl.saveAuthSession(session);
+Future<Map<String, String>?> loadAuthSession() => impl.loadAuthSession();
+Future<void> clearAuthSession() => impl.clearAuthSession();
+Future<Map<String, dynamic>> postJsonWithAuth(
+  String url,
+  Map<String, dynamic> body,
+  String token,
+) =>
+    impl.postJsonWithAuth(url, body, token);
+Future<Map<String, String>?> pickLocalFile({String accept = '*/*'}) =>
+    impl.pickLocalFile(accept: accept);

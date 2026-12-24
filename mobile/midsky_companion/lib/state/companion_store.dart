@@ -19,9 +19,11 @@ class CompanionStore extends ChangeNotifier {
           kind: 'disconnect',
         );
         notifyListeners();
+        _scheduleReconnect();
       },
     );
     _initDefaults();
+    restoreSession();
   }
 
   late final MidSkyRemoteClient _client;
@@ -38,8 +40,10 @@ class CompanionStore extends ChangeNotifier {
   String? _accountEmail;
   String? get accountEmail => _accountEmail;
   bool get isSignedIn => _accountEmail != null;
+  String? _authToken;
   bool _desktopInRoom = false;
   bool get desktopInRoom => _desktopInRoom;
+  bool _reconnecting = false;
 
   String _selectedMic = 'Phone Built-in Mic';
   String get selectedMic => _selectedMic;
@@ -95,6 +99,13 @@ class CompanionStore extends ChangeNotifier {
   double get cursorX => _cursorX;
   double get cursorY => _cursorY;
 
+  String? _screenFrameBase64;
+  String? get screenFrameBase64 => _screenFrameBase64;
+  bool _screenStreamEnabled = false;
+  bool get screenStreamEnabled => _screenStreamEnabled;
+  Map<String, dynamic>? _previewFileData;
+  Map<String, dynamic>? get previewFileData => _previewFileData;
+
   void _initDefaults() {
     _devices.add(
       CompanionDevice(
@@ -132,6 +143,67 @@ class CompanionStore extends ChangeNotifier {
     ]);
   }
 
+  Future<void> restoreSession() async {
+    final saved = await loadAuthSession();
+    if (saved == null) return;
+    final token = saved['token'] ?? '';
+    final email = saved['email'] ?? '';
+    final url = saved['backendUrl'] ?? 'http://127.0.0.1:9555';
+    if (token.isEmpty || email.isEmpty) return;
+
+    _backendUrl = url;
+    _accountEmail = email;
+    _authToken = token;
+    _connectionStatus = 'Reconnecting...';
+    notifyListeners();
+
+    try {
+      final wsUrl = url.replaceFirst('http', 'ws');
+      await _client.connect(url: wsUrl, token: token, accountRoom: true);
+      _connectionStatus = 'Account Connected';
+      activeDevice.online = true;
+    } catch (_) {
+      _connectionStatus = 'Offline (Signed in)';
+    }
+    notifyListeners();
+  }
+
+  void _scheduleReconnect() {
+    if (_reconnecting || _authToken == null || _accountEmail == null) return;
+    _reconnecting = true;
+    Future.delayed(const Duration(seconds: 3), () async {
+      _reconnecting = false;
+      if (_client.isConnected || _authToken == null) return;
+      try {
+        final wsUrl = _backendUrl.replaceFirst('http', 'ws');
+        await _client.connect(
+          url: wsUrl,
+          token: _authToken!,
+          accountRoom: true,
+        );
+        _connectionStatus = 'Account Connected';
+        activeDevice.online = true;
+        notifyListeners();
+      } catch (_) {}
+    });
+  }
+
+  Future<String?> uploadImageToCloud(String base64Data, {String? name}) async {
+    if (_authToken == null) return null;
+    final res = await postJsonWithAuth(
+      '$_backendUrl/api/storage/upload',
+      {
+        'fileDataUri': 'data:image/jpeg;base64,$base64Data',
+        if (name != null) 'publicId': name,
+      },
+      _authToken!,
+    );
+    if (res['ok'] == true && res['url'] != null) {
+      return res['url'].toString();
+    }
+    return null;
+  }
+
   Future<void> loginAccount({
     required String email,
     required String password,
@@ -151,10 +223,16 @@ class CompanionStore extends ChangeNotifier {
       if (res['ok'] == true && res['token'] != null) {
         final user = res['user'] as Map<String, dynamic>?;
         _accountEmail = (user?['email'] ?? email.trim()).toString();
+        _authToken = res['token'].toString();
+        await saveAuthSession({
+          'token': _authToken!,
+          'email': _accountEmail!,
+          'backendUrl': clean,
+        });
         final wsUrl = clean.replaceFirst('http', 'ws');
         await _client.connect(
           url: wsUrl,
-          token: res['token'].toString(),
+          token: _authToken!,
           accountRoom: true,
         );
         _connectionStatus = 'Account Connected';
@@ -170,7 +248,9 @@ class CompanionStore extends ChangeNotifier {
 
   Future<void> logoutAccount() async {
     _accountEmail = null;
+    _authToken = null;
     _desktopInRoom = false;
+    await clearAuthSession();
     await disconnect();
   }
 
@@ -249,10 +329,19 @@ class CompanionStore extends ChangeNotifier {
     }
   }
 
+  void togglePinConversation(String id) {
+    final idx = _conversations.indexWhere((c) => c.id == id);
+    if (idx != -1) {
+      _conversations[idx].pinned = !_conversations[idx].pinned;
+      notifyListeners();
+    }
+  }
+
   void sendChatMessage(
     String text, {
     String? attachmentName,
     String? attachmentKind,
+    String? attachmentBase64,
     bool isVoice = false,
   }) {
     final trimmed = text.trim();
@@ -267,11 +356,12 @@ class CompanionStore extends ChangeNotifier {
       ChatMessage(
         id: 'msg-${DateTime.now().millisecondsSinceEpoch}',
         role: 'user',
-        text: trimmed.isEmpty ? 'Sent attachment: $attachmentName' : trimmed,
+        text: trimmed.isEmpty ? 'Sent $attachmentKind: $attachmentName' : trimmed,
         timestamp: DateTime.now(),
         isVoice: isVoice,
         attachmentName: attachmentName,
         attachmentKind: attachmentKind,
+        imageBase64: attachmentKind == 'image' ? attachmentBase64 : null,
       ),
     );
 
@@ -288,6 +378,7 @@ class CompanionStore extends ChangeNotifier {
           trimmed,
           attachmentName: attachmentName,
           attachmentKind: attachmentKind,
+          attachmentBase64: attachmentBase64,
         );
       }
     } else {
@@ -303,9 +394,38 @@ class CompanionStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  void toggleVoiceListening() {
-    _voiceListening = !_voiceListening;
+  Future<void> toggleVoiceListening() async {
+    if (!_voiceListening) {
+      final started = await startMicRecording();
+      _voiceListening = started || true;
+      notifyListeners();
+      return;
+    }
+    _voiceListening = false;
     notifyListeners();
+    final recorded = await stopMicRecording();
+    if (recorded != null && recorded['base64'] != null && _client.isConnected) {
+      if (activeConversation == null) {
+        createConversation('Voice Session');
+      }
+      final conv = activeConversation!;
+      conv.messages.add(
+        ChatMessage(
+          id: 'msg-v-${DateTime.now().millisecondsSinceEpoch}',
+          role: 'user',
+          text: 'Sent voice audio to Desktop Whisper',
+          timestamp: DateTime.now(),
+          isVoice: true,
+        ),
+      );
+      _client.sendVoiceAudio(
+        recorded['base64']!,
+        mimeType: recorded['mimeType'] ?? 'audio/webm',
+        conversationId: conv.id,
+        micId: _selectedMic,
+      );
+      notifyListeners();
+    }
   }
 
   void interruptVoice() {
@@ -389,6 +509,48 @@ class CompanionStore extends ChangeNotifier {
       _client.refreshStatus();
       _client.requestFiles();
     }
+  }
+
+  void toggleScreenStream() {
+    _screenStreamEnabled = !_screenStreamEnabled;
+    if (_client.isConnected) {
+      _client.toggleScreenStream(_screenStreamEnabled);
+    }
+    notifyListeners();
+  }
+
+  void snapScreenFrame() {
+    _lastControlAction = 'Capturing live frame from ${activeDevice.name}';
+    if (_client.isConnected) {
+      _client.snapScreenFrame();
+    }
+    notifyListeners();
+  }
+
+  void pressDesktopKey(String key, {String? label}) {
+    _lastControlAction = 'Pressed ${label ?? key} on ${activeDevice.name}';
+    if (_client.isConnected) {
+      _client.pressKey(key);
+    }
+    notifyListeners();
+  }
+
+  void runQuickAction(String prompt) {
+    sendChatMessage(prompt);
+  }
+
+  void requestFilePreview(String id) {
+    _previewFileData = null;
+    if (_client.isConnected) {
+      _client.readFile(id);
+    }
+    notifyListeners();
+  }
+
+  String fileDownloadUrl(String id) {
+    final tok = Uri.encodeQueryComponent(_client.token ?? '');
+    final fid = Uri.encodeQueryComponent(id);
+    return 'http://127.0.0.1:8085/api/file?id=$fid&token=$tok';
   }
 
   void setDesktopVolume(int level) {
@@ -476,11 +638,95 @@ class CompanionStore extends ChangeNotifier {
       final peers = (msg['peers'] as List?)?.map((e) => e.toString()).toList() ?? [];
       _desktopInRoom = peers.contains('desktop');
       activeDevice.online = _desktopInRoom || isConnected;
-      if (msg['type'] == 'room.joined' && _conversations.isEmpty) {
-        createConversation(_accountEmail ?? 'MidSky Room');
+      if (msg['type'] == 'room.joined') {
+        if (_conversations.isEmpty) {
+          createConversation(_accountEmail ?? 'MidSky Room');
+        }
+        final conv = activeConversation;
+        final history = msg['history'] as List?;
+        if (conv != null && conv.messages.isEmpty && history != null) {
+          for (final item in history) {
+            if (item is Map<String, dynamic>) {
+              if (item['command'] == 'chat.send' && item['payload'] is Map) {
+                final text = (item['payload']['text'] ?? '').toString();
+                if (text.isNotEmpty) {
+                  conv.messages.add(
+                    ChatMessage(
+                      id: 'hist-u-${conv.messages.length}',
+                      role: 'user',
+                      text: text,
+                      timestamp: DateTime.now(),
+                    ),
+                  );
+                }
+              } else if (item['chatReply'] is Map) {
+                final r = item['chatReply'] as Map;
+                final text = (r['text'] ?? '').toString();
+                if (text.isNotEmpty || r['imageBase64'] != null) {
+                  conv.messages.add(
+                    ChatMessage(
+                      id: 'hist-a-${conv.messages.length}',
+                      role: 'assistant',
+                      text: text,
+                      timestamp: DateTime.now(),
+                      imageBase64: r['imageBase64']?.toString(),
+                    ),
+                  );
+                }
+              }
+            }
+          }
+        }
       }
       notifyListeners();
       return;
+    }
+    if (msg['screenFrame'] != null) {
+      _screenFrameBase64 = msg['screenFrame'].toString();
+    }
+    if (msg['fileData'] is Map<String, dynamic>) {
+      _previewFileData = msg['fileData'] as Map<String, dynamic>;
+    }
+    if (msg['taskUpdate'] is Map<String, dynamic>) {
+      final t = msg['taskUpdate'] as Map<String, dynamic>;
+      final id = (t['id'] ?? '').toString();
+      final statusStr = (t['status'] ?? 'running').toString();
+      final status = statusStr == 'completed'
+          ? AgentTaskStatus.completed
+          : statusStr == 'paused'
+              ? AgentTaskStatus.paused
+              : statusStr == 'failed'
+                  ? AgentTaskStatus.failed
+                  : AgentTaskStatus.running;
+      final stepsRaw = (t['steps'] as List?) ?? [];
+      final steps = stepsRaw.whereType<Map<String, dynamic>>().map((s) {
+        final ss = (s['status'] ?? 'pending').toString();
+        return AgentStep(
+          title: (s['title'] ?? '').toString(),
+          status: ss == 'completed'
+              ? AgentStepStatus.completed
+              : ss == 'working'
+                  ? AgentStepStatus.working
+                  : ss == 'failed'
+                      ? AgentStepStatus.failed
+                      : AgentStepStatus.pending,
+        );
+      }).toList();
+      final idx = _tasks.indexWhere((x) => x.id == id);
+      final updated = AgentTask(
+        id: id,
+        title: (t['title'] ?? 'Desktop Task').toString(),
+        category: (t['category'] ?? 'Agent').toString(),
+        status: status,
+        elapsedSeconds: (t['elapsedSeconds'] as num?)?.toInt() ?? 0,
+        steps: steps,
+        errorRecovery: t['errorRecovery']?.toString(),
+      );
+      if (idx == -1) {
+        _tasks.insert(0, updated);
+      } else {
+        _tasks[idx] = updated;
+      }
     }
     if (msg['activeTask'] != null) {
       _activeTaskStatus = msg['activeTask'].toString();
@@ -492,6 +738,12 @@ class CompanionStore extends ChangeNotifier {
       dev.online = d['online'] == true;
       dev.cpuPercent = (d['cpuPercent'] as num?)?.toDouble() ?? dev.cpuPercent;
       dev.ramPercent = (d['ramPercent'] as num?)?.toDouble() ?? dev.ramPercent;
+      dev.storagePercent =
+          (d['storagePercent'] as num?)?.toDouble() ?? dev.storagePercent;
+      if (d['runningApps'] is List) {
+        dev.runningApps =
+            (d['runningApps'] as List).map((e) => e.toString()).toList();
+      }
     }
     if (msg['files'] is List) {
       _files.clear();
@@ -534,6 +786,7 @@ class CompanionStore extends ChangeNotifier {
             role: 'assistant',
             text: (reply['text'] ?? '').toString(),
             timestamp: DateTime.now(),
+            imageBase64: reply['imageBase64']?.toString(),
           ),
         );
       }

@@ -609,12 +609,7 @@ const pages = {
         refresh();
         return;
       }
-      const urlInput = h("input", {
-        class: "field",
-        type: "text",
-        value: info.backendUrl || "http://127.0.0.1:9555",
-        placeholder: "http://127.0.0.1:9555",
-      });
+      const backendUrl = info.backendUrl || "http://127.0.0.1:9555";
       const emailInput = h("input", {
         class: "field",
         type: "email",
@@ -632,8 +627,6 @@ const pages = {
             "Log in with the same MidSky account on Desktop and Flutter Companion to connect without a pairing code.",
           ),
         ),
-        h(".lab", null, tr("Backend URL")),
-        urlInput,
         h(".lab", null, tr("Email")),
         emailInput,
         h(".lab", null, tr("Password")),
@@ -648,7 +641,7 @@ const pages = {
                 "account",
                 "login",
                 {
-                  backendUrl: urlInput.value,
+                  backendUrl,
                   email: emailInput.value,
                   password: passInput.value,
                 },
@@ -666,7 +659,7 @@ const pages = {
                 "account",
                 "register",
                 {
-                  backendUrl: urlInput.value,
+                  backendUrl,
                   email: emailInput.value,
                   password: passInput.value,
                 },
@@ -680,7 +673,7 @@ const pages = {
         two(
           btn("sec", tr("Open Web Portal"), async () => {
             await sky.invoke("featureAction", "account", "openPortal", {
-              backendUrl: urlInput.value,
+              backendUrl,
             });
           }),
         ),

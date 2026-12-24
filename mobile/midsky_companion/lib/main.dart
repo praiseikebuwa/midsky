@@ -11,6 +11,7 @@ import 'tabs/files_tab.dart';
 import 'tabs/home_tab.dart';
 import 'tabs/settings_tab.dart';
 import 'theme/midsky_tokens.dart';
+import 'widgets/chat_sidebar.dart';
 import 'widgets/midsky_logo.dart';
 
 void main() {
@@ -97,6 +98,7 @@ class CompanionShellPage extends StatefulWidget {
 class _CompanionShellPageState extends State<CompanionShellPage> {
   CompanionStore get _store => widget.store;
   int _tabIndex = 0;
+  bool _sidebarOpen = true;
 
   void _openNotificationsSheet() {
     _store.markAllNotificationsRead();
@@ -194,8 +196,32 @@ class _CompanionShellPageState extends State<CompanionShellPage> {
           SettingsTab(store: _store),
         ];
 
+        final isWide = MediaQuery.of(context).size.width >= 900;
+
         return Scaffold(
+          drawer: isWide
+              ? null
+              : Drawer(
+                  backgroundColor: MidskyColors.deepCharcoal,
+                  child: ChatSidebar(
+                    store: _store,
+                    onSelectConversation: (id) {
+                      _store.selectConversation(id);
+                      setState(() => _tabIndex = 1);
+                      Navigator.pop(context);
+                    },
+                    onClose: () => Navigator.pop(context),
+                  ),
+                ),
           appBar: AppBar(
+            leading: isWide
+                ? IconButton(
+                    icon: const Icon(CupertinoIcons.sidebar_left),
+                    tooltip: 'Toggle Sidebar',
+                    onPressed: () =>
+                        setState(() => _sidebarOpen = !_sidebarOpen),
+                  )
+                : null,
             title: Row(
               children: [
                 const MidskyLogo(size: 30),
@@ -255,18 +281,40 @@ class _CompanionShellPageState extends State<CompanionShellPage> {
               ),
             ],
           ),
-          body: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
-              child: AnimatedSwitcher(
-                duration: MidskyDurations.quick,
-                switchInCurve: Curves.easeOutCubic,
-                child: KeyedSubtree(
-                  key: ValueKey<int>(_tabIndex),
-                  child: pages[_tabIndex],
+          body: Row(
+            children: [
+              if (isWide && _sidebarOpen)
+                Container(
+                  decoration: const BoxDecoration(
+                    border: Border(
+                      right: BorderSide(color: MidskyColors.slateBorder),
+                    ),
+                  ),
+                  child: ChatSidebar(
+                    store: _store,
+                    onSelectConversation: (id) {
+                      _store.selectConversation(id);
+                      setState(() => _tabIndex = 1);
+                    },
+                    onClose: () => setState(() => _sidebarOpen = false),
+                  ),
+                ),
+              Expanded(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 760),
+                    child: AnimatedSwitcher(
+                      duration: MidskyDurations.quick,
+                      switchInCurve: Curves.easeOutCubic,
+                      child: KeyedSubtree(
+                        key: ValueKey<int>(_tabIndex),
+                        child: pages[_tabIndex],
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
           bottomNavigationBar: NavigationBar(
             selectedIndex: _tabIndex,

@@ -41,6 +41,7 @@ class ChatMessage {
     this.attachmentName,
     this.attachmentKind,
     this.linkedTaskId,
+    this.imageBase64,
   });
 
   final String id;
@@ -51,6 +52,7 @@ class ChatMessage {
   final String? attachmentName;
   final String? attachmentKind; // 'image' | 'document' | 'voice'
   final String? linkedTaskId;
+  final String? imageBase64;
 }
 
 class ChatConversation {
@@ -61,6 +63,7 @@ class ChatConversation {
     required this.updatedAt,
     this.memorySummary = '',
     this.projectTag,
+    this.pinned = false,
     List<ChatMessage>? messages,
   }) : messages = messages ?? [];
 
@@ -70,6 +73,7 @@ class ChatConversation {
   DateTime updatedAt;
   String memorySummary;
   String? projectTag;
+  bool pinned;
   final List<ChatMessage> messages;
 }
 

@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../models.dart';
+import '../remote_socket.dart';
 import '../state/companion_store.dart';
+import '../widgets/image_viewer.dart';
 
 class FilesTab extends StatefulWidget {
   const FilesTab({super.key, required this.store});
@@ -106,9 +110,7 @@ class _FilesTabState extends State<FilesTab> {
                     icon: const Icon(CupertinoIcons.cloud_download),
                     tooltip: 'Download / Share',
                     onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Prepared ${f.name} for download')),
-                      );
+                      openExternalUrl(store.fileDownloadUrl(f.id));
                     },
                   ),
                 ],
@@ -121,19 +123,51 @@ class _FilesTabState extends State<FilesTab> {
   }
 
   void _previewFile(BuildContext context, DesktopFileItem f) {
+    widget.store.requestFilePreview(f.id);
     showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(f.name),
-        content: Text(
-          'Folder: ${f.folder}\nSize: ${f.sizeLabel}\n\n${f.previewText ?? "Ready to download or open on desktop."}',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close'),
-          ),
-        ],
+      builder: (ctx) => ListenableBuilder(
+        listenable: widget.store,
+        builder: (context, _) {
+          final data = widget.store.previewFileData;
+          final b64 = data?['base64']?.toString();
+          final mime = data?['mime']?.toString() ?? '';
+          Widget body;
+          if (b64 != null && mime.startsWith('image/')) {
+            body = GestureDetector(
+              onTap: () => showZoomableImage(
+                context,
+                base64Data: b64,
+                title: f.name,
+              ),
+              child: Image.memory(base64Decode(b64), fit: BoxFit.contain),
+            );
+          } else if (b64 != null && mime.startsWith('text/')) {
+            body = SingleChildScrollView(
+              child: Text(utf8.decode(base64Decode(b64), allowMalformed: true)),
+            );
+          } else {
+            body = Text(
+              'Folder: ${f.folder}\nSize: ${f.sizeLabel}\n\n${f.previewText ?? "Ready to download."}',
+            );
+          }
+          return AlertDialog(
+            title: Text(f.name),
+            content: body,
+            actions: [
+              TextButton(
+                onPressed: () => openExternalUrl(
+                  widget.store.fileDownloadUrl(f.id),
+                ),
+                child: const Text('Download'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Close'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

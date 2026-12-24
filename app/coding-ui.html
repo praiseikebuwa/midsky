@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'"
+    />
+    <title>MidSky · Coding</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="coding-ui.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="header">
+        <div>
+          <h1 id="project-name">Coding workspace</h1>
+          <p id="project-meta" class="subtitle">Select or inspect a project</p>
+        </div>
+        <div class="controls">
+          <input id="test-cmd" class="input" type="text" value="npm test" />
+          <button id="run-tests" class="btn primary" type="button">
+            Run approved tests
+          </button>
+          <button id="refresh-git" class="btn" type="button">
+            Refresh Git
+          </button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Symbol search</h2>
+        <div class="controls">
+          <input
+            id="symbol-query"
+            class="input grow"
+            type="search"
+            placeholder="Search functions, classes, structs…"
+          />
+          <button id="search-btn" class="btn" type="button">Find</button>
+        </div>
+        <ul id="symbols" class="list"></ul>
+      </section>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>Files</h2>
+          <ul id="files" class="list"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>Git changes</h2>
+          <pre id="git-diff" class="code"></pre>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>Test results & activity</h2>
+        <pre id="test-output" class="code"></pre>
+      </section>
+    </main>
+    <script src="coding-ui.js"></script>
+  </body>
+</html>

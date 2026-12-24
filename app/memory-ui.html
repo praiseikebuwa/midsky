@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'"
+    />
+    <title>MidSky · Memory</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="memory-ui.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <h1>Approved memory</h1>
+          <p class="subtitle">
+            Stored locally on this computer. Never stores keys or passwords.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="export" class="btn" type="button">Export JSON</button>
+          <button id="clear" class="btn danger" type="button">Clear all</button>
+        </div>
+      </header>
+
+      <section class="panel toolbar">
+        <input
+          id="search"
+          class="input"
+          type="search"
+          placeholder="Search memories…"
+        />
+        <select id="category" class="input">
+          <option value="">All categories</option>
+        </select>
+      </section>
+
+      <section class="panel add-form">
+        <h2>Save approved memory</h2>
+        <div class="row">
+          <select id="new-category" class="input"></select>
+          <input
+            id="new-key"
+            class="input"
+            type="text"
+            placeholder="Topic key (optional)"
+          />
+          <input
+            id="new-content"
+            class="input grow"
+            type="text"
+            placeholder="What should MidSky remember?"
+          />
+          <button id="add" class="btn primary" type="button">Save</button>
+        </div>
+        <p id="notice" class="subtitle"></p>
+      </section>
+
+      <section id="conflicts-panel" class="panel" hidden>
+        <h2>Conflicting memories</h2>
+        <ul id="conflicts" class="list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Stored items</h2>
+        <ul id="items" class="list"></ul>
+      </section>
+    </main>
+    <script src="memory-ui.js"></script>
+  </body>
+</html>

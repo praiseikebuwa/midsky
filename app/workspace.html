@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'"
+    />
+    <title>MidSky · Workspace</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="sidebar" aria-label="Workspace sections">
+        <div class="brand">
+          <img src="../assets/icon.svg" alt="MidSky" width="26" height="26" />
+          <span>MidSky</span>
+        </div>
+        <div id="nav-list" class="nav-list"></div>
+        <div class="sidebar-footer">
+          <button id="open-bar-btn" class="btn" type="button">
+            Show Command Bar
+          </button>
+        </div>
+      </nav>
+
+      <div class="main">
+        <header class="topbar" aria-label="Top navigation">
+          <form id="global-search-form" class="search-wrap" role="search">
+            <input
+              id="global-search-input"
+              class="input grow"
+              type="search"
+              placeholder="Search conversations, files, tasks, memories, KB… (Ctrl+K)"
+              aria-label="Global search"
+            />
+            <select
+              id="global-search-source"
+              class="input"
+              aria-label="Search source"
+            >
+              <option value="all">All sources</option>
+              <option value="conversations">Conversations</option>
+              <option value="files">Files</option>
+              <option value="tasks">Tasks</option>
+              <option value="workflows">Workflows</option>
+              <option value="memories">Memory</option>
+              <option value="kb">Knowledge Base</option>
+              <option value="activity">Activity</option>
+            </select>
+            <button class="btn" type="submit">Search</button>
+          </form>
+          <div class="topbar-actions">
+            <button
+              id="refresh-btn"
+              class="btn"
+              type="button"
+              title="Refresh workspace data"
+            >
+              Refresh
+            </button>
+            <button
+              id="notif-btn"
+              class="btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="notif-panel"
+            >
+              Notifications (0)
+            </button>
+            <button id="profile-settings-btn" class="btn" type="button">
+              Settings
+            </button>
+          </div>
+        </header>
+
+        <section class="command-center" aria-label="Command Center">
+          <form id="cc-form" class="cc-row">
+            <select id="cc-mode" class="input" aria-label="Execution mode">
+              <option value="quick">Quick command</option>
+              <option value="conversation">Conversation</option>
+              <option value="agent">Agent task</option>
+              <option value="workflow">Workflow execution</option>
+            </select>
+            <input
+              id="cc-input"
+              class="input grow"
+              type="text"
+              placeholder="Ask MidSky or run a task…"
+              aria-label="Command Center input"
+            />
+            <button id="cc-run" class="btn primary" type="submit">Run</button>
+            <button id="cc-stop" class="btn danger" type="button">Stop</button>
+          </form>
+          <div id="status-strip" class="status-strip"></div>
+          <div id="live-exec" class="live-exec" hidden aria-live="polite"></div>
+        </section>
+
+        <section
+          id="notif-panel"
+          class="drawer-panel"
+          hidden
+          aria-label="Notifications"
+        ></section>
+        <section
+          id="search-panel"
+          class="drawer-panel"
+          hidden
+          aria-label="Search results"
+        ></section>
+        <section
+          id="proactive-banner"
+          class="drawer-panel"
+          hidden
+          aria-label="Proactive suggestions"
+        ></section>
+
+        <main id="view" class="content" tabindex="-1"></main>
+      </div>
+    </div>
+    <script src="workspace.js"></script>
+  </body>
+</html>

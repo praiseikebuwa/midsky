@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-top),
+    var(--color-surface-bottom)
+  );
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--size-label);
+  margin: 0;
+  min-height: 100vh;
+  padding: var(--space-4);
+}
+.page {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 auto;
+  max-width: 860px;
+}
+.header {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+h1 {
+  font-size: var(--size-heading);
+  margin: 0 0 var(--space-1);
+}
+h2 {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+  text-transform: uppercase;
+}
+.subtitle {
+  color: var(--color-text-2);
+  margin: 0;
+}
+.actions,
+.row,
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.grow {
+  flex: 1;
+}
+.panel {
+  background: var(--color-well);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+.input {
+  background: var(--color-fill);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font-size: var(--size-label);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+}
+.input::placeholder {
+  color: var(--color-text-3);
+}
+select.input option {
+  background: var(--color-surface-solid);
+  color: var(--color-text);
+}
+.btn {
+  background: var(--color-fill);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--size-label);
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--color-fill-hover);
+}
+.btn.primary {
+  background: var(--color-primary);
+  color: var(--color-on-light);
+}
+.btn.danger {
+  color: var(--color-stop);
+}
+.list {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item-row {
+  align-items: center;
+  background: var(--color-fill);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-tile);
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+}
+.meta {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+}

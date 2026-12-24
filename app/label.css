@@ -1,0 +1,307 @@
+/* Marks drawn over other apps. The white edge keeps them clear on any page. */
+.mark {
+  animation: arrive 500ms var(--ease-out);
+  box-sizing: border-box;
+  position: absolute;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    animation: none;
+  }
+}
+.number,
+.mark span {
+  background: var(--color-accent);
+  box-shadow:
+    0 0 0 2px var(--color-primary),
+    0 5px 14px -3px var(--color-shadow);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--size-label);
+}
+.mark span {
+  border-radius: var(--radius-tile);
+  box-sizing: border-box;
+  font-weight: 600;
+  left: 0;
+  line-height: 1.35;
+  max-height: calc(100vh - 16px);
+  max-width: 280px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  padding: 7px 13px;
+  position: absolute;
+  top: 0;
+  width: max-content;
+}
+/* A pointer has no size of its own. Its tip ends at the exact coordinate. */
+.label {
+  height: 0;
+  transform-origin: 0 0;
+  width: 0;
+}
+.label svg {
+  bottom: 0;
+  filter: drop-shadow(0 2px 3px var(--color-shadow));
+  height: 31px;
+  left: -20px;
+  overflow: visible;
+  position: absolute;
+  transform: rotate(180deg);
+  width: 40px;
+}
+.label.below svg {
+  bottom: auto;
+  top: 0;
+  transform: none;
+}
+.label path {
+  fill: var(--color-accent);
+  stroke: var(--color-primary);
+  stroke-linejoin: round;
+  stroke-width: 8;
+}
+.box {
+  border: 3px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  box-shadow:
+    0 0 0 2px var(--color-primary),
+    0 0 24px var(--color-glow);
+}
+.ring {
+  animation: ring-settle var(--motion-quick) var(--ease-out);
+  border: 3px solid var(--color-sky);
+  border-radius: var(--radius-control);
+  box-shadow: 0 0 24px var(--color-glow);
+}
+.error {
+  animation: ring-settle var(--motion-quick) var(--ease-out);
+  border: 3px solid var(--color-warn, #ff6b6b);
+  border-radius: var(--radius-control);
+  box-shadow: 0 0 24px rgba(255, 107, 107, 0.35);
+}
+.translate {
+  align-items: center;
+  background: rgba(15, 20, 30, 0.9);
+  border: 1px solid rgba(130, 190, 255, 0.45);
+  border-radius: 6px;
+  color: #f4f7fb;
+  display: inline-flex;
+  font:
+    500 12px/1.25 system-ui,
+    -apple-system,
+    sans-serif;
+  max-width: 280px;
+  padding: 3px 8px;
+  width: auto !important;
+  height: auto !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.pointer.listening {
+  filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.95))
+    drop-shadow(0 0 22px rgba(96, 165, 250, 0.7));
+  animation: cursor-pulse 1.2s ease-in-out infinite;
+}
+@keyframes cursor-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+.cursor-card {
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: rgba(15, 22, 36, 0.94);
+  border: 1px solid rgba(130, 190, 255, 0.32);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: #f3f6fb;
+  font:
+    450 12.5px/1.35 system-ui,
+    -apple-system,
+    sans-serif;
+  max-width: 260px;
+  min-width: 150px;
+  padding: 9px 11px;
+  pointer-events: auto;
+  transition: transform var(--motion-quick) var(--ease-out);
+  z-index: 20;
+}
+.cursor-q {
+  font-weight: 560;
+  margin-bottom: 6px;
+}
+.cursor-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cursor-opt {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: #f3f6fb;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 9px;
+  text-align: left;
+  transition: background 0.15s;
+}
+.cursor-opt:hover {
+  background: rgba(96, 165, 250, 0.28);
+  border-color: rgba(130, 190, 255, 0.55);
+}
+@keyframes ring-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+/* A level line is thinner than its stroke. */
+.line svg {
+  display: block;
+  filter: drop-shadow(0 0 1px var(--color-primary))
+    drop-shadow(0 0 1px var(--color-primary));
+  overflow: visible;
+}
+.line line {
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+.number {
+  border-radius: var(--radius-control);
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  height: 27px;
+  min-width: 27px;
+  place-items: center;
+  /* Centered with margins, so arriving can still scale it. */
+  margin: -13.5px 0 0 -13.5px;
+}
+/* MidSky's own pointer. It points up and to the left, like the one people
+   know. The margins put its tip on the exact coordinate. Leave transform
+   to movePointer so the first fade cannot move it to the window origin. */
+.pointer {
+  animation: pointer-fade var(--motion-quick) var(--ease-out);
+  filter: drop-shadow(0 2px 4px var(--color-shadow))
+    drop-shadow(0 0 10px var(--color-glow));
+  height: 28px;
+  left: 0;
+  margin: -3px 0 0 -3px;
+  position: absolute;
+  top: 0;
+  transition: transform var(--motion-quick) var(--ease-out);
+  width: 28px;
+}
+.pointer.slow {
+  transition-duration: var(--motion-arrive);
+}
+.pointer svg {
+  display: block;
+  overflow: visible;
+  transform-origin: 3px 3px;
+  width: 28px;
+  height: 28px;
+}
+.pointer.hover svg {
+  transform: scale(1.08);
+}
+.pointer.dragging svg {
+  transform: scale(0.94);
+  filter: drop-shadow(0 0 8px var(--color-ice));
+}
+.pointer.ai {
+  filter: drop-shadow(0 2px 5px var(--color-shadow))
+    drop-shadow(0 0 12px var(--color-ice));
+}
+.pointer-badge {
+  display: none;
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ice);
+  border: 1px solid var(--color-primary);
+}
+.pointer.loading .pointer-badge {
+  display: block;
+  animation: cursor-pulse 900ms ease-in-out infinite;
+}
+.pointer-ripple {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-ice);
+  box-shadow: 0 0 0 1px var(--color-primary);
+  pointer-events: none;
+  animation: pointer-ripple 320ms var(--ease-out) forwards;
+}
+.target-indicator {
+  border: 2px solid var(--color-ice);
+  border-radius: var(--radius-control);
+  box-shadow:
+    0 0 0 1px var(--color-primary),
+    0 0 14px var(--color-glow);
+  pointer-events: none;
+}
+.pointer.tap svg {
+  animation: tap var(--motion-quick);
+}
+.pointer path {
+  fill: var(--color-accent);
+  fill-opacity: 0.94;
+  stroke: var(--color-primary);
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+@keyframes pointer-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pointer-ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+@keyframes tap {
+  50% {
+    transform: scale(0.84);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer,
+  .pointer.tap svg,
+  .pointer-ripple,
+  .pointer.loading .pointer-badge {
+    animation: none;
+    transition: none;
+  }
+}

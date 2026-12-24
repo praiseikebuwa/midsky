@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MidSky · Cloud Relay & Account Portal</title>
+    <style>
+      :root {
+        --bg: #050506;
+        --card: #14161a;
+        --border: #282c34;
+        --text: #f5f7fa;
+        --muted: #b8bec8;
+        --ok: #4fd1a5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(900px 420px at 50% -10%, #1c1f24, var(--bg) 70%);
+        color: var(--text);
+        font-family: system-ui, -apple-system, sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 540px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(79, 209, 165, 0.12);
+        border: 1px solid rgba(79, 209, 165, 0.4);
+        color: var(--ok);
+        font-size: 12px;
+        margin-bottom: 18px;
+      }
+      .row {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      input {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #0b0c0e;
+        color: var(--text);
+        font: inherit;
+      }
+      .btns {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      button {
+        flex: 1;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pri {
+        background: var(--text);
+        color: var(--bg);
+      }
+      .sec {
+        background: #1c1f24;
+        color: var(--text);
+      }
+      .status {
+        margin-top: 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="brand">
+        <div class="mark">M</div>
+        <div>
+          <h1>MidSky Backend Portal</h1>
+          <p style="margin: 2px 0 0; font-size: 12px">
+            Account Authentication & Desktop-to-Mobile Room Relay
+          </p>
+        </div>
+      </div>
+      <div class="pill">Online · Ready for MidSky Desktop &amp; Companion</div>
+      <p>
+        Sign in with the same MidSky account on your desktop app and your
+        Flutter mobile app to connect your devices from anywhere.
+      </p>
+      <div class="row">
+        <input id="email" type="email" placeholder="Email address" />
+        <input
+          id="password"
+          type="password"
+          placeholder="Password (min 6 characters)"
+        />
+      </div>
+      <div class="btns">
+        <button class="pri" id="loginBtn" type="button">Log In</button>
+        <button class="sec" id="regBtn" type="button">Create Account</button>
+      </div>
+      <div id="out" class="status"></div>
+    </main>
+    <script>
+      async function auth(endpoint) {
+        const out = document.getElementById("out");
+        out.textContent = "Connecting...";
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: document.getElementById("email").value,
+              password: document.getElementById("password").value,
+            }),
+          });
+          const data = await res.json();
+          out.textContent = data.ok
+            ? "Signed in as " + data.user.email + ". Use this same account in MidSky Desktop & Flutter Companion."
+            : "Error: " + (data.error || "Failed");
+        } catch (e) {
+          out.textContent = "Connection error: " + e.message;
+        }
+      }
+      document.getElementById("loginBtn").onclick = () => auth("/api/auth/login");
+      document.getElementById("regBtn").onclick = () => auth("/api/auth/register");
+    </script>
+  </body>
+</html>

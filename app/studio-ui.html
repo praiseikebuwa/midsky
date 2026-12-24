@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'"
+    />
+    <title>MidSky · Document Studio</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="studio-ui.css" />
+  </head>
+  <body>
+    <main class="studio">
+      <header class="header">
+        <div>
+          <h1 id="doc-title">Document Studio</h1>
+          <p id="doc-status" class="subtitle">
+            Create, edit, preview, and export safely
+          </p>
+        </div>
+        <div class="controls">
+          <select id="doc-type" class="input"></select>
+          <input
+            id="new-title"
+            class="input"
+            type="text"
+            placeholder="Document title"
+          />
+          <button id="create" class="btn primary" type="button">New</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="bar">
+            <h2>Editor</h2>
+            <div class="controls">
+              <button id="format" class="btn" type="button">Format</button>
+              <button id="save" class="btn primary" type="button">
+                Save revision
+              </button>
+            </div>
+          </div>
+          <textarea id="editor" class="editor"></textarea>
+        </section>
+
+        <section class="panel">
+          <div class="bar">
+            <h2>Preview</h2>
+            <div class="controls">
+              <button id="exp-md" class="btn" type="button">MD</button>
+              <button id="exp-pdf" class="btn" type="button">PDF</button>
+              <button id="exp-docx" class="btn" type="button">DOCX</button>
+            </div>
+          </div>
+          <pre id="preview" class="preview"></pre>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>Revision history</h2>
+        <ul id="revisions" class="list"></ul>
+      </section>
+    </main>
+    <script src="studio-ui.js"></script>
+  </body>
+</html>

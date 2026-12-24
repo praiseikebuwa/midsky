@@ -1,0 +1,47 @@
+name: midsky_companion
+description: Lightweight mobile companion for MidSky remote task monitoring and HIGH-risk approvals.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_native_splash: ^2.4.4
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "../../assets/midsky-logo.png"
+  adaptive_icon_background: "#050506"
+  adaptive_icon_foreground: "../../assets/midsky-logo.png"
+  web:
+    generate: true
+    image_path: "../../assets/midsky-logo.png"
+    background_color: "#050506"
+    theme_color: "#050506"
+  windows:
+    generate: true
+    image_path: "../../assets/midsky-logo.png"
+  macos:
+    generate: true
+    image_path: "../../assets/midsky-logo.png"
+
+flutter:
+  uses-material-design: true
+
+flutter_native_splash:
+  color: "#050506"
+  image: ../../assets/midsky-logo.png
+  android_12:
+    color: "#050506"
+    image: ../../assets/midsky-logo.png
+  web: true

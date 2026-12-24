@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'"
+    />
+    <title>MidSky · Agents</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="agent-board.css" />
+  </head>
+  <body>
+    <main class="board">
+      <header class="header">
+        <div>
+          <h1 id="objective">Waiting for an objective</h1>
+          <p id="status" class="subtitle">Idle</p>
+        </div>
+        <div class="controls">
+          <button id="pause" class="btn" type="button">Pause</button>
+          <button id="resume" class="btn" type="button">Resume</button>
+          <button id="stop" class="btn primary" type="button">Stop</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Agents</h2>
+        <div id="agents" class="agents"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Delegated tasks</h2>
+        <ul id="tasks" class="tasks"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Results & messages</h2>
+        <ul id="messages" class="messages"></ul>
+      </section>
+    </main>
+    <script src="agent-board.js"></script>
+  </body>
+</html>

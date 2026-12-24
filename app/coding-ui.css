@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-top),
+    var(--color-surface-bottom)
+  );
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--size-label);
+  margin: 0;
+  min-height: 100vh;
+  padding: var(--space-4);
+}
+.workspace {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 auto;
+  max-width: 960px;
+}
+.header {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+h1 {
+  font-size: var(--size-heading);
+  margin: 0 0 var(--space-1);
+}
+h2 {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+  text-transform: uppercase;
+}
+.subtitle {
+  color: var(--color-text-2);
+  margin: 0;
+}
+.controls {
+  display: flex;
+  gap: var(--space-2);
+}
+.grow {
+  flex: 1;
+}
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr 1fr;
+}
+.panel {
+  background: var(--color-well);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+.input {
+  background: var(--color-fill);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font-size: var(--size-label);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+}
+.btn {
+  background: var(--color-fill);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--size-label);
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+}
+.btn:hover {
+  background: var(--color-fill-hover);
+}
+.btn.primary {
+  background: var(--color-primary);
+  color: var(--color-on-light);
+}
+.list {
+  display: grid;
+  gap: var(--space-1);
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  max-height: 220px;
+  overflow: auto;
+  padding: 0;
+}
+.list li {
+  background: var(--color-fill);
+  border-radius: var(--radius-tile);
+  font-size: var(--size-caption);
+  padding: var(--space-1) var(--space-2);
+}
+.code {
+  color: var(--color-text-2);
+  font-family: ui-monospace, monospace;
+  font-size: var(--size-caption);
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+}

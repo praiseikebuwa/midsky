@@ -1,0 +1,1607 @@
+// Settings, one page at a time inside the bar. Changes apply at once. If one
+// can't be saved, the control goes back and the page says why.
+let page = "";
+const followsWindow = () =>
+  prefs.screens?.some((s) => s.id === "auto" && s.selected);
+const here = () =>
+  tr(
+    prefs.platform === "darwin"
+      ? "this Mac"
+      : prefs.platform === "win32"
+        ? "this PC"
+        : "this computer",
+  );
+const set = async (name, value) =>
+  applyPrefs(await sky.invoke("set", name, value));
+// Run something from a page and show its problem there, not over it.
+const attempt = (fn) => async (value) => {
+  $("settings").querySelector(".problem")?.remove();
+  try {
+    await fn(value);
+  } catch (error) {
+    const text = tr(reason(error));
+    $("settings").append(h("p.problem", { role: "alert" }, text));
+    throw error;
+  }
+};
+const quietly = (fn) => (value) => attempt(fn)(value).catch(() => {});
+const languageName = (id) => {
+  const entry = prefs.languages.find((l) => l.id === id);
+  return entry?.native || entry?.label || tr("Automatic");
+};
+const askNames = {
+  matters: "Moving, sending, buying, deleting",
+  all: "Every click and keystroke",
+  never: "Never asks",
+};
+function accessRows() {
+  const { input, screen, mic } = prefs.permissions;
+  const fix = (action) => () =>
+    prefs.platform === "darwin" && action !== "mic"
+      ? sky.invoke("openSetup", "access").catch(fail)
+      : sky.invoke("permissions", action).then(watchAccess, fail);
+  const rows = [];
+  const add = (title, detail, state, action) => {
+    const off = ["allow", "settings", "help", "restricted"].includes(state);
+    rows.push({
+      off,
+      node: off
+        ? h(
+            "button.ln",
+            { onclick: fix(action), disabled: state === "restricted" },
+            h("span.st.no"),
+            words(
+              title,
+              state === "restricted"
+                ? tr("Turned off by whoever manages this computer")
+                : detail,
+            ),
+            h(
+              "span.r",
+              null,
+              h(
+                "span.btn.sec.sm",
+                null,
+                tr(state === "help" ? "Help" : "Turn on"),
+              ),
+            ),
+          )
+        : row(title, detail, tr("On"), "ok"),
+    });
+  };
+  if (prefs.voice) add(tr("Microphone"), tr("To hear you"), mic, "mic");
+  if (prefs.platform === "win32") return rows;
+  const action = prefs.platform === "linux" ? "help" : "input";
+  add(
+    tr("Click and type"),
+    tr("Only when you ask for something"),
+    input,
+    action,
+  );
+  add(
+    tr("See your screen"),
+    tr("To find the right button"),
+    screen,
+    prefs.platform === "linux" ? "help" : "screen",
+  );
+  return rows;
+}
+// Access changes in System Settings. Notice when people come back.
+async function watchAccess() {
+  applyPrefs(await sky.invoke("settings"));
+}
+window.addEventListener("focus", () => {
+  if (page === "access" || page === "main") watchAccess().catch(() => {});
+});
+
+function aiLine() {
+  if (!prefs.configured) return tr("Not set up yet");
+  const name = modelName(prefs.model);
+  return tr(serviceName(prefs.provider)) + (name ? ", " + name : "");
+}
+function aiStatus() {
+  const id = prefs.provider;
+  if (id === "chatgpt") return tr("Signed in");
+  if (["here", "ollama", "studio", "minicpm"].includes(id))
+    return tr("On {computer}", { computer: here() });
+  const saved = prefs.credentials[id];
+  if (id === "custom") return prefs.customBaseUrl;
+  return saved?.env
+    ? tr("Key from {variable}", { variable: saved.env })
+    : tr("Key saved on {computer}", { computer: here() });
+}
+// Where the sound goes. Only ChatGPT works both ways without a live
+// conversation, so only there it's a choice.
+function hearing() {
+  const computer = { computer: here() };
+  if (prefs.provider !== "chatgpt")
+    return tip(
+      prefs.hears === "ai"
+        ? tr("{service} hears you directly while you talk.", {
+            service: tr(serviceName(prefs.provider)),
+          })
+        : tr(
+            "Speech is turned into text on {computer}. The sound is never saved or sent.",
+            computer,
+          ),
+    );
+  return (
+    prefs.voice &&
+    toggles(
+      tr("Turn speech into text on {computer}", computer),
+      tr(
+        prefs.hears === "here"
+          ? "The sound is never saved or sent"
+          : "Off. ChatGPT hears you directly.",
+      ),
+      prefs.hears === "here",
+      attempt((on) => set("localVoice", on)),
+    )
+  );
+}
+const connect = async (connection, model) => {
+  const saved = await sky.invoke("connect", { connection, model });
+  if (saved) applyPrefs(saved);
+  return saved;
+};
+
+// Identify the destination even when a model or permission changes the rows.
+const section = (name, title, detail, props) =>
+  opens(title, detail, () => go(name), { ...props, "data-page": name });
+
+let checkResults = [],
+  checking = false,
+  checkError = false,
+  navigation = 0;
+function checkButton(label) {
+  const button = btn("sec", tr(checking ? "Testing…" : label), async () => {
+    if (checking) return;
+    const visit = navigation;
+    let shown = false;
+    checkError = false;
+    checking = button.disabled = true;
+    button.textContent = tr("Testing…");
+    try {
+      const result = await sky.invoke("testAccess");
+      if (visit !== navigation) return;
+      checkResults = result;
+      checking = false;
+      go("checks");
+      shown = true;
+    } catch {
+      if (visit === navigation) checkError = true;
+    } finally {
+      checking = false;
+      if (!shown && ["access", "checks"].includes(page)) applyPrefs(prefs);
+    }
+  });
+  button.disabled = checking;
+  return button;
+}
+const pages = {
+  main() {
+    const off = accessRows().some((r) => r.off);
+    const places =
+      prefs.platform === "darwin" ? ["Menu bar", "Dock"] : ["Tray", "Taskbar"];
+    return [
+      section("ai", tr("Your AI"), aiLine()),
+      section(
+        "voice",
+        tr("Voice"),
+        !prefs.voice
+          ? tr("Off")
+          : prefs.hears === "ai"
+            ? tr("Heard by {service}", {
+                service: tr(serviceName(prefs.provider)),
+              })
+            : tr("Turned into text on {computer}", { computer: here() }),
+      ),
+      section("ask", tr("Ask before"), tr(askNames[prefs.reviewMode])),
+      section(
+        "access",
+        tr("Access"),
+        tr(off ? "Something is off" : "Everything is on"),
+        { warn: off },
+      ),
+      section(
+        "shortcut",
+        tr("Shortcut"),
+        prefs.shortcutKeys.join(" ") || tr("Not set"),
+        { warn: !prefs.shortcutKeys.length && !prefs.shortcutFixed },
+      ),
+      prefs.platform !== "linux" &&
+        row(
+          tr("Show MidSky in"),
+          "",
+          segments(
+            tr("Show MidSky in"),
+            [
+              ["bar", tr(places[0])],
+              ["dock", tr(places[1])],
+              ["both", tr("Both")],
+            ],
+            prefs.show,
+            attempt((value) => set("show", value)),
+          ),
+        ),
+      prefs.startAtLoginAvailable &&
+        toggles(
+          tr("Open at login"),
+          "",
+          prefs.startAtLogin,
+          attempt((on) => sky.invoke("startAtLogin", on).then(applyPrefs)),
+        ),
+      section("more", tr("More"), "", {
+        value: tr("Version {version}", { version: prefs.version }),
+      }),
+    ];
+  },
+  ai() {
+    const service = serviceFor(prefs.provider);
+    const chat = prefs.provider === "chatgpt";
+    const list = chat
+      ? chatModels.map((m) => ({ ...m, connection: "chatgpt" }))
+      : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
+    const current = prefs.provider + " " + prefs.model;
+    const key = (m) => m.connection + " " + m.id;
+    if (prefs.model && !list.some((m) => key(m) === current))
+      list.push({
+        connection: prefs.provider,
+        id: prefs.model,
+        name: modelName(prefs.model),
+        detail: tr("The one you chose"),
+      });
+    const pair = livePair(prefs.provider);
+    const live = isLive(prefs.provider);
+    const name = tr(serviceName(prefs.provider));
+    return [
+      section(
+        "switch",
+        name,
+        prefs.configured ? aiStatus() : tr("Not set up yet"),
+        { value: tr("Switch") },
+      ),
+      list.length > 0 && h(".lab", null, tr("Model")),
+      list.length > 0 &&
+        choices(
+          tr("Model"),
+          list.map((m, i) => ({
+            value: key(m),
+            title: m.name,
+            detail: tr(m.detail),
+            badge: !i && list.length > 1 && !live && tr("Suggested"),
+          })),
+          current,
+          attempt((value) => {
+            const at = value.indexOf(" ");
+            return connect(value.slice(0, at), value.slice(at + 1));
+          }),
+        ),
+      (chat ||
+        browsable.includes(prefs.provider) ||
+        ["custom", "ollama"].includes(prefs.provider)) &&
+        section("models", tr("More models"), ""),
+      chat &&
+        row(
+          tr("Speed"),
+          tr("Fast uses more of your plan"),
+          segments(
+            tr("Speed"),
+            [
+              ["", tr("Normal")],
+              ["priority", tr("Fast")],
+            ],
+            prefs.speed === "ultrafast" ? "priority" : prefs.speed,
+            attempt((value) => set("speed", value)),
+          ),
+        ),
+      pair &&
+        toggles(
+          tr("Live conversation"),
+          live
+            ? followsWindow()
+              ? tr(
+                  "Your voice and the screen with the active window go to {service} until you stop.",
+                  { service: name },
+                )
+              : tr("Your voice and screen go to {service} while you talk", {
+                  service: name,
+                })
+            : tr("Follows along as you talk. Costs more."),
+          live,
+          attempt((on) => {
+            const next = on ? pair.live : pair.quiet;
+            return connect(next.connection, next.id);
+          }),
+        ),
+    ];
+  },
+  models() {
+    const list = h("div", null, tip(tr("Looking…")));
+    const find = h("input.find", {
+      placeholder: tr("Search models"),
+      "aria-label": tr("Search models"),
+    });
+    sky.invoke("models").then(
+      (models) => {
+        find.oninput = () => {
+          const query = find.value.trim().toLowerCase();
+          const shown = models
+            .filter((m) => m.id.toLowerCase().includes(query))
+            .slice(0, 60);
+          list.replaceChildren(
+            shown.length
+              ? choices(
+                  tr("Model"),
+                  shown.map((m) => ({
+                    value: m.id,
+                    title: modelName(m.id),
+                    detail: modelName(m.id) === m.id ? "" : m.id,
+                  })),
+                  prefs.model,
+                  attempt(async (id) => {
+                    if (await connect(prefs.provider, id)) go("ai");
+                  }),
+                )
+              : tip(
+                  prefs.provider === "custom"
+                    ? tr("Nothing found. Try another name.")
+                    : tr("Nothing found. Only models that can see are listed."),
+                ),
+          );
+        };
+        find.oninput();
+      },
+      (error) => list.replaceChildren(tip(tr(reason(error)), "warn")),
+    );
+    return [find, list];
+  },
+  switch() {
+    const setup = (step) => () => sky.invoke("openSetup", step).catch(fail);
+    const variable = prefs.credentials.openrouter?.env;
+    const router =
+      variable &&
+      !["openrouter", "routerlive"].includes(prefs.provider) &&
+      opens(
+        "OpenRouter",
+        tr("Key from {variable}", { variable }),
+        quietly(async () => {
+          router.disabled = true;
+          try {
+            if (
+              (await connect("openrouter", prefs.models.openrouter)) &&
+              page === "switch"
+            )
+              go("ai");
+          } finally {
+            router.disabled = false;
+          }
+        }),
+      );
+    return [
+      opens("ChatGPT", tr("Uses the plan you already have"), setup("chatgpt")),
+      opens(
+        tr("On {computer}", { computer: here() }),
+        tr("Private and free. One 1.9 GB download."),
+        setup("local"),
+      ),
+      router,
+      opens(
+        tr("API key"),
+        tr("OpenAI, Google, OpenRouter, Vercel and more"),
+        setup("key"),
+      ),
+      opens(
+        tr("Your own server"),
+        tr("On your network or online"),
+        setup("server"),
+      ),
+      tip(tr("Your current AI stays connected until the new one works.")),
+    ];
+  },
+  voice() {
+    return [
+      toggles(
+        tr("Voice"),
+        tr(prefs.voice ? "Say it instead of typing" : "You can still type"),
+        prefs.voice,
+        attempt((on) => set("voice", on)),
+      ),
+      section("language", tr("Language"), languageName(prefs.language)),
+      prefs.voice &&
+        toggles(
+          tr("Start listening when MidSky opens"),
+          prefs.hears === "ai" &&
+            (followsWindow()
+              ? tr(
+                  "Your voice and the screen with the active window go to {service} until you stop. This can cost money.",
+                  { service: tr(serviceName(prefs.provider)) },
+                )
+              : tr(
+                  "Your voice and screen go to {service} until you stop. This can cost money.",
+                  { service: tr(serviceName(prefs.provider)) },
+                )),
+          prefs.autoListen,
+          attempt((on) => set("autoListen", on)),
+        ),
+      hearing(),
+    ];
+  },
+  language() {
+    const find = h("input.find", {
+      placeholder: tr("Search {count} languages", {
+        count: prefs.languages.length,
+      }),
+      "aria-label": tr("Search languages"),
+    });
+    const list = h("div");
+    const all = [
+      {
+        value: "auto",
+        title: tr("Automatic"),
+        detail: tr("Switches as you do"),
+        badge: tr("Suggested"),
+      },
+      ...prefs.languages.map((l) => ({
+        value: l.id,
+        title: l.native || l.label,
+        detail:
+          l.whisper === false && prefs.hears === "here"
+            ? tr("Typing only")
+            : l.native && l.native !== l.label
+              ? l.label
+              : "",
+      })),
+    ];
+    find.oninput = () => {
+      const query = find.value.trim().toLowerCase();
+      const shown = all.filter(
+        (l) =>
+          // Some have no name on this computer. A search by code finds them.
+          (query || l.title !== l.value) &&
+          (l.value + " " + l.title + " " + l.detail)
+            .toLowerCase()
+            .includes(query),
+      );
+      list.replaceChildren(
+        shown.length
+          ? choices(
+              tr("Language"),
+              shown,
+              prefs.language,
+              attempt((id) => set("language", id)),
+            )
+          : tip(tr("No language with that name.")),
+      );
+    };
+    find.oninput();
+    return [find, list];
+  },
+  ask() {
+    const never = prefs.reviewMode === "never";
+    return [
+      choices(
+        tr("Permission profile"),
+        [
+          {
+            value: "standard",
+            title: tr("Standard"),
+            detail: tr("Review actions requiring permission."),
+          },
+          {
+            value: "smart",
+            title: tr("Smart Permission"),
+            detail: tr(
+              "Auto-approve trusted low-risk actions; ask when needed.",
+            ),
+            badge: tr("Suggested"),
+          },
+          {
+            value: "turbo",
+            title: tr("Turbo"),
+            detail: tr(
+              "Execute permitted multi-step workflows continuously without repeated prompts.",
+            ),
+          },
+        ],
+        prefs.permissionProfile || "standard",
+        attempt((profile) => set("permissionProfile", profile)),
+      ),
+      choices(
+        tr("Ask before"),
+        [
+          {
+            value: "matters",
+            title: tr("Only when it matters"),
+            detail: tr("Moving, sending, buying, deleting or recording."),
+            badge: tr("Suggested"),
+          },
+          {
+            value: "all",
+            title: tr("Every click and keystroke"),
+            detail: tr("Slower. You approve each step."),
+          },
+          {
+            value: "never",
+            title: tr("Never"),
+            detail: tr("MidSky acts without checking with you."),
+          },
+        ],
+        prefs.reviewMode,
+        attempt((mode) => set("reviewMode", mode)),
+      ),
+      tip(
+        tr(
+          never
+            ? "A wrong click could send, buy or delete something. Stop still works at any time."
+            : "You can always say or press Stop.",
+        ),
+        never && "warn",
+      ),
+    ];
+  },
+  access() {
+    return [
+      ...accessRows().map((r) => r.node),
+      tip(tr("The test stays on {computer}.", { computer: here() })),
+      checkError && tip(tr("Stop the current task and check again.")),
+      two(checkButton("Check my computer")),
+    ];
+  },
+  checks() {
+    return [
+      ...checkResults.map(({ name, detail, ok, skipped }) =>
+        row(
+          tr(name),
+          tr(detail),
+          tr(skipped ? "Skipped" : ok ? "Ready" : "Check"),
+          skipped ? "" : ok ? "ok" : "no",
+        ),
+      ),
+      tip(
+        tr("No typing, clicks or recording. Results stay on {computer}.", {
+          computer: here(),
+        }),
+      ),
+      checkError && tip(tr("Stop the current task and check again.")),
+      two(checkButton("Check again")),
+    ];
+  },
+  shortcut() {
+    if (prefs.shortcutFixed)
+      return [
+        tip(
+          tr(
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens MidSky.",
+          ),
+        ),
+      ];
+    return [
+      caps(prefs.shortcutKeys),
+      prefs.shortcutKeys.length
+        ? tip(tr("Opens and hides MidSky from any app."))
+        : tip(tr("Not set"), "warn"),
+      two(btn("sec", tr("Change"), () => recordShortcut())),
+    ];
+  },
+  account() {
+    const info = featureData.account || {
+      signedIn: false,
+      backendUrl: "http://127.0.0.1:9555",
+    };
+    if (info.signedIn) {
+      return [
+        tip(
+          tr(
+            `Signed in as ${info.email} (${info.connected ? "Connected" : "Connecting…"})`,
+          ),
+        ),
+        two(
+          btn("pri", tr("Open Web Portal"), async () => {
+            await loadFeature("account", "openPortal", {
+              backendUrl: info.backendUrl,
+            });
+          }),
+          btn("sec", tr("Log Out"), async () => {
+            await loadFeature("account", "logout");
+          }),
+        ),
+      ];
+    }
+    const urlInput = h("input", {
+      class: "field",
+      type: "text",
+      value: info.backendUrl || "http://127.0.0.1:9555",
+      placeholder: "http://127.0.0.1:9555",
+    });
+    const emailInput = h("input", {
+      class: "field",
+      type: "email",
+      placeholder: "Email",
+    });
+    const passInput = h("input", {
+      class: "field",
+      type: "password",
+      placeholder: "Password (min 6 chars)",
+    });
+    const statusLine = h(".tip", null, "");
+    return [
+      tip(
+        tr(
+          "Log in with the same MidSky account on Desktop and Flutter Companion to connect without a pairing code.",
+        ),
+      ),
+      h(".lab", null, tr("Backend URL")),
+      urlInput,
+      h(".lab", null, tr("Email")),
+      emailInput,
+      h(".lab", null, tr("Password")),
+      passInput,
+      statusLine,
+      two(
+        btn("pri", tr("Log In"), async () => {
+          try {
+            await loadFeature("account", "login", {
+              backendUrl: urlInput.value,
+              email: emailInput.value,
+              password: passInput.value,
+            });
+          } catch (e) {
+            statusLine.textContent = e?.message || "Login failed";
+          }
+        }),
+        btn("sec", tr("Create Account"), async () => {
+          try {
+            await loadFeature("account", "register", {
+              backendUrl: urlInput.value,
+              email: emailInput.value,
+              password: passInput.value,
+            });
+          } catch (e) {
+            statusLine.textContent = e?.message || "Registration failed";
+          }
+        }),
+      ),
+      two(
+        btn("sec", tr("Open Web Portal"), async () => {
+          await loadFeature("account", "openPortal", {
+            backendUrl: urlInput.value,
+          });
+        }),
+      ),
+    ];
+  },
+  more() {
+    return [
+      section(
+        "account",
+        tr("MidSky Account"),
+        tr("Log in to connect Desktop & Companion"),
+      ),
+      section(
+        "commands",
+        tr("What you can say"),
+        tr("Quick commands that skip your AI"),
+      ),
+      section(
+        "instructions",
+        tr("Instructions"),
+        tr("How MidSky should work with you"),
+      ),
+      prefs.screens?.length > 0 &&
+        h(".lab", null, tr("Screen to share until you quit")),
+      prefs.screens?.length > 0 &&
+        choices(
+          tr("Screen to share until you quit"),
+          prefs.screens.map(({ id, main, label, width, height }, i) =>
+            id === "auto"
+              ? {
+                  value: id,
+                  title: tr("The screen I’m using"),
+                  detail: tr("Follows the window you work in"),
+                }
+              : {
+                  value: id,
+                  // The first one in the list is the choice above.
+                  title: main
+                    ? tr("Main screen")
+                    : tr("Screen {number}", { number: i }),
+                  detail: [label, width + " × " + height]
+                    .filter(Boolean)
+                    .join(" · "),
+                },
+          ),
+          prefs.screens.find((s) => s.selected)?.id,
+          attempt((id) => set("workScreen", id)),
+        ),
+      // Linux shares the pointer, so movement there can pause a task.
+      prefs.platform === "linux" &&
+        row(
+          tr("Pause when I move the mouse"),
+          "",
+          segments(
+            tr("Pause when I move the mouse"),
+            [
+              ["sensitive", tr("Easily")],
+              ["standard", tr("Normal")],
+              ["controller", tr("Less")],
+            ],
+            prefs.pointerMode,
+            attempt((mode) => set("pointerMode", mode)),
+          ),
+        ),
+      (prefs.windowSupported || prefs.oneWindow) &&
+        toggles(
+          tr("One window only"),
+          prefs.oneWindow
+            ? tr(
+                "Focus the window, open the bar with your shortcut and type “use this window”.",
+              )
+            : tr("Keep other windows out of view."),
+          prefs.oneWindow,
+          attempt((on) => set("oneWindow", on)),
+        ),
+      toggles(
+        tr("Slower mouse"),
+        tr("So you can follow along"),
+        prefs.slow,
+        attempt((on) => set("slow", on)),
+      ),
+      toggles(
+        tr("Speak replies"),
+        tr("Read answers aloud using your computer’s voice."),
+        prefs.speakReplies,
+        attempt((on) => set("speakReplies", on)),
+      ),
+      toggles(
+        tr("Wake word (“Hey MidSky”)"),
+        tr("Start listening when you call out “Hey MidSky”."),
+        prefs.wakeWord,
+        attempt((on) => set("wakeWord", on)),
+      ),
+      toggles(
+        tr("Background noise suppression"),
+        tr("Filter ambient hum and fan noise before transcription."),
+        prefs.noiseSuppression !== false,
+        attempt((on) => set("noiseSuppression", on)),
+      ),
+      toggles(
+        tr("Conversation mode"),
+        tr("Continue natural voice follow-ups and spoken answers."),
+        prefs.voiceMode === "conversation",
+        attempt((on) => set("voiceMode", on ? "conversation" : "command")),
+      ),
+      toggles(
+        tr("Smart shortcut trainer"),
+        tr("Show keyboard shortcut tips when you repeat menu clicks."),
+        !!prefs.shortcutTrainer,
+        attempt((on) => set("shortcutTrainer", on)),
+      ),
+      toggles(
+        tr("On-screen cursor companion"),
+        tr("Keep MidSky’s cursor on screen with listening & option menus."),
+        !!prefs.cursorCompanion,
+        attempt((on) => set("cursorCompanion", on)),
+      ),
+      toggles(
+        tr("Target highlight preview"),
+        tr(
+          "Show a subtle highlight ring before clicking an identified target.",
+        ),
+        prefs.cursorPreview !== false,
+        attempt((on) => set("cursorPreview", on)),
+      ),
+      opens(
+        tr("Cursor speed & curve"),
+        `${prefs.cursorSpeed || "normal"} · ${prefs.cursorAcceleration || "ease_out"}`,
+        attempt(() => {
+          const speeds = ["slow", "normal", "fast"];
+          const next =
+            speeds[(speeds.indexOf(prefs.cursorSpeed || "normal") + 1) % 3];
+          return set("cursorSpeed", next);
+        }),
+      ),
+      prefs.controlNames &&
+        prefs.provider !== "minicpm" &&
+        toggles(
+          tr("Share button names"),
+          tr("Helps your AI find things. Names can include private text."),
+          prefs.shareControls,
+          attempt((on) => set("shareControls", on)),
+        ),
+      section("updates", tr("Updates"), ""),
+      section(
+        "voiceSettings",
+        tr("Voice & Audio"),
+        tr("Personality, speaking speed, Piper & mic"),
+      ),
+      section(
+        "searchKb",
+        tr("Search & Knowledge Base"),
+        tr("Approved folders & local indexing"),
+      ),
+      section("monitors", tr("Webpage Monitors"), tr("Tracked pages & alerts")),
+      section(
+        "accounts",
+        tr("Email & Calendar"),
+        tr("Connected accounts & approvals"),
+      ),
+      section(
+        "syncPlugins",
+        tr("Sync & Plugins"),
+        tr("Encrypted sync & extensions"),
+      ),
+      section(
+        "trustControl",
+        tr("Trust, Cost & Data"),
+        tr("Activity log, AI budget & delete all data"),
+      ),
+      section(
+        "privacyDashboard",
+        tr("Privacy & Permissions"),
+        tr("Active provider, mic/screen & 11 permissions"),
+      ),
+      toggles(
+        tr("Privacy mode"),
+        tr("Pause screen capture, wake word, and microphone."),
+        !!prefs.privacyMode,
+        attempt((on) => set("privacyMode", on)),
+      ),
+      toggles(
+        tr("Pause only on Escape / Stop"),
+        tr("Keep running even if you move the mouse or the screen updates."),
+        prefs.pauseOnlyOnHotkey !== false,
+        attempt((on) => set("pauseOnlyOnHotkey", on)),
+      ),
+      opens(tr("Set up again"), "", () =>
+        sky.invoke("openSetup", "welcome").catch(fail),
+      ),
+    ];
+  },
+  commands() {
+    const own = prefs.languages.find((l) => l.id === prefs.language)?.examples;
+    return [
+      h(
+        ".cmds",
+        null,
+        ...[
+          ...(own && prefs.language !== "en"
+            ? own.map((text) => ["“" + text + "”", ""])
+            : []),
+          ["“Scroll down”", "Any page"],
+          ["“Open Calculator”", "Any app"],
+          ["“Press Command A”", "Any keys"],
+          ["“Type Hello”", "Where you’re typing"],
+          ["“Show numbers”", "Then “Click 6”"],
+          ["“Point to the Search button”", ""],
+          ["“Take a screenshot”", "To the clipboard"],
+          ["“Record 10”", "Seconds of video"],
+        ].map(([say, what]) =>
+          h("div", null, h("bdi", null, say), h("span", null, tr(what))),
+        ),
+      ),
+      tip(tr("These happen right away, without your AI.")),
+    ];
+  },
+  instructions() {
+    const area = h("textarea.area", {
+      "aria-label": tr("Instructions"),
+      placeholder: tr("For example: use metric units, and keep emails short."),
+      maxlength: 3000,
+      dir: "auto",
+    });
+    area.value = prefs.preferences;
+    return [
+      area,
+      tip(
+        tr("Sent to {service} with your requests. Don’t put passwords here.", {
+          service: tr(serviceName(prefs.provider)),
+        }),
+      ),
+      two(
+        btn(
+          "pri",
+          tr("Save"),
+          quietly(async () => {
+            await set("preferences", area.value);
+            go("more");
+          }),
+        ),
+      ),
+    ];
+  },
+  updates() {
+    return [
+      row("MidSky " + prefs.version, prefs.updateProgress, ""),
+      prefs.packaged &&
+        toggles(
+          tr(prefs.updatesItself ? "Update automatically" : "Check every day"),
+          "",
+          prefs.automaticUpdates,
+          attempt((on) => set("automaticUpdates", on)),
+        ),
+      two(
+        btn(
+          "sec",
+          tr("Check now"),
+          quietly(() => sky.invoke("checkUpdates")),
+        ),
+      ),
+    ];
+  },
+  voiceSettings() {
+    const personalities = [
+      ["professional", "Professional"],
+      ["friendly", "Friendly"],
+      ["concise", "Concise"],
+      ["technical", "Technical"],
+      ["research", "Research"],
+      ["coding", "Coding"],
+      ["creative", "Creative"],
+    ];
+    const rates = [0.75, 1, 1.25, 1.5];
+    const piperBox = h("div");
+    const micBox = h("div");
+    sky
+      .invoke("featureAction", "voiceSettings")
+      .then((data) => {
+        if (page !== "voiceSettings" || !data?.piperVoices?.length) return;
+        piperBox.replaceChildren(
+          h(".lab", null, tr("Piper neural voice")),
+          choices(
+            tr("Piper neural voice"),
+            [
+              { value: "", title: tr("Automatic") },
+              ...data.piperVoices.map((v) => ({ value: v, title: v })),
+            ],
+            prefs.voiceName || "",
+            attempt((v) => set("voiceName", v)),
+          ),
+        );
+        refresh();
+      })
+      .catch(() => {});
+    navigator.mediaDevices
+      ?.enumerateDevices?.()
+      .then((devices) => {
+        if (page !== "voiceSettings") return;
+        const mics = devices.filter((d) => d.kind === "audioinput");
+        if (!mics.length) return;
+        micBox.replaceChildren(
+          h(".lab", null, tr("Microphone device")),
+          choices(
+            tr("Microphone device"),
+            [
+              { value: "", title: tr("System default") },
+              ...mics.map((m, i) => ({
+                value: m.deviceId,
+                title: m.label || tr("Microphone {n}", { n: i + 1 }),
+              })),
+            ],
+            prefs.micDeviceId || "",
+            attempt((v) => set("micDeviceId", v)),
+          ),
+        );
+        refresh();
+      })
+      .catch(() => {});
+    return [
+      row(
+        tr("Speech engine"),
+        prefs.piperInstalled ? tr("Piper neural TTS") : tr("System voice"),
+        prefs.piperInstalled ? tr("Active") : tr("Fallback"),
+        prefs.piperInstalled ? "ok" : "",
+      ),
+      h(".lab", null, tr("Voice personality")),
+      choices(
+        tr("Voice personality"),
+        personalities.map(([value, title]) => ({ value, title: tr(title) })),
+        prefs.voicePersonality || "professional",
+        attempt((v) => set("voicePersonality", { profile: v })),
+      ),
+      h(".lab", null, tr("Speaking speed")),
+      choices(
+        tr("Speaking speed"),
+        rates.map((r) => ({ value: r, title: r + "×" })),
+        prefs.voiceRate ?? 1,
+        attempt((v) => set("voiceRate", Number(v))),
+      ),
+      piperBox,
+      micBox,
+    ];
+  },
+  searchKb() {
+    const listBox = h("div");
+    const renderFolders = (data) => {
+      if (page !== "searchKb") return;
+      const folders = data?.folders || [];
+      listBox.replaceChildren(
+        ...(folders.length
+          ? folders.map((folder) =>
+              row(
+                folder.split(/[\\/]/).pop() || folder,
+                folder,
+                tr("Indexed"),
+                "ok",
+              ),
+            )
+          : [tip(tr("No folders added yet. Click Add folder to choose one."))]),
+      );
+      refresh();
+    };
+    sky
+      .invoke("featureAction", "searchKb")
+      .then(renderFolders)
+      .catch(() => {});
+    return [
+      listBox,
+      two(
+        btn(
+          "sec",
+          tr("Add folder…"),
+          quietly(async () => {
+            const data = await sky.invoke("pickFolder");
+            renderFolders(data);
+          }),
+        ),
+        btn(
+          "pri",
+          tr("Index now"),
+          quietly(async () => {
+            const data = await sky.invoke(
+              "featureAction",
+              "searchKb",
+              "reindex",
+            );
+            renderFolders(data);
+          }),
+        ),
+      ),
+    ];
+  },
+  monitors() {
+    const listBox = h("div");
+    const loadMonitors = (action, id) => {
+      sky
+        .invoke("featureAction", "monitors", action, id)
+        .then((data) => {
+          if (page !== "monitors") return;
+          const items = data?.monitors || [];
+          if (!items.length) {
+            listBox.replaceChildren(
+              tip(
+                tr("No webpage monitors yet. Type “monitor <url>” in the bar."),
+              ),
+            );
+          } else {
+            listBox.replaceChildren(
+              ...items.map((m) =>
+                h(
+                  ".row",
+                  null,
+                  words(m.url || m.id, m.paused ? tr("Paused") : tr("Active")),
+                  h(
+                    "span.r",
+                    null,
+                    btn(
+                      "sec",
+                      tr(m.paused ? "Resume" : "Pause"),
+                      quietly(() =>
+                        loadMonitors(m.paused ? "resume" : "pause", m.id),
+                      ),
+                    ),
+                    btn(
+                      "sec",
+                      tr("Delete"),
+                      quietly(() => loadMonitors("remove", m.id)),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }
+          refresh();
+        })
+        .catch(() => {});
+    };
+    loadMonitors();
+    return [
+      listBox,
+      two(
+        btn("sec", tr("Check now"), () => {
+          closeSettings();
+          sky.send("command", "monitor list");
+        }),
+      ),
+    ];
+  },
+  accounts() {
+    const statusBox = h("div");
+    sky
+      .invoke("featureAction", "accounts")
+      .then((data) => {
+        if (page !== "accounts") return;
+        statusBox.replaceChildren(
+          row(
+            tr("Email"),
+            data?.emailConnected ? tr("Connected") : tr("Not connected"),
+            data?.emailConnected ? tr("On") : tr("Off"),
+            data?.emailConnected ? "ok" : "",
+          ),
+          row(
+            tr("Calendar"),
+            data?.calendarConnected ? tr("Connected") : tr("Not connected"),
+            data?.calendarConnected ? tr("On") : tr("Off"),
+            data?.calendarConnected ? "ok" : "",
+          ),
+        );
+        refresh();
+      })
+      .catch(() => {});
+    return [
+      statusBox,
+      tip(
+        tr("Sending email or changing events always asks for your approval."),
+      ),
+      two(
+        btn("sec", tr("Check inbox"), () => {
+          closeSettings();
+          sky.send("command", "email list");
+        }),
+        btn("sec", tr("Upcoming events"), () => {
+          closeSettings();
+          sky.send("command", "calendar upcoming");
+        }),
+      ),
+      two(
+        btn("pri", tr("Sign in with Gmail"), () =>
+          quietly(async () => {
+            await sky.invoke("featureAction", "accounts", "oauth", {
+              provider: "gmail",
+            });
+            go("accounts");
+          }),
+        ),
+        btn("sec", tr("Sign in with Outlook"), () =>
+          quietly(async () => {
+            await sky.invoke("featureAction", "accounts", "oauth", {
+              provider: "outlook",
+            });
+            go("accounts");
+          }),
+        ),
+      ),
+    ];
+  },
+  syncPlugins() {
+    const infoBox = h("div");
+    sky
+      .invoke("featureAction", "syncPlugins")
+      .then((data) => {
+        if (page !== "syncPlugins") return;
+        infoBox.replaceChildren(
+          row(
+            tr("Encrypted sync"),
+            data?.syncEnabled ? tr("Enabled") : tr("Local only"),
+            data?.syncEnabled ? tr("On") : tr("Off"),
+            data?.syncEnabled ? "ok" : "",
+          ),
+          row(
+            tr("Plugins folder"),
+            data?.pluginsDir || "",
+            tr("Sandboxed"),
+            "ok",
+          ),
+        );
+        refresh();
+      })
+      .catch(() => {});
+    return [
+      infoBox,
+      tip(tr("Plugins run in a restricted process and cannot read API keys.")),
+      two(
+        btn(
+          "sec",
+          tr(prefs.encryptedSync ? "Disable sync" : "Enable encrypted sync"),
+          quietly(async () => {
+            await sky.invoke("featureAction", "syncPlugins", "toggleSync");
+            go("syncPlugins");
+          }),
+        ),
+        btn("pri", tr("Try 1-min task"), () => {
+          closeSettings();
+          sky.send("command", "dry-run Organize my Downloads folder");
+        }),
+      ),
+    ];
+  },
+  trustControl() {
+    const box = h("div");
+    const load = (action, payload) => {
+      sky
+        .invoke("featureAction", "trustControl", action, payload)
+        .then((data) => {
+          if (page !== "trustControl") return;
+          const u = data?.usage || { spentUsd: 0, limitUsd: 5, requests: 0 };
+          const acts = data?.activity || [];
+          box.replaceChildren(
+            row(
+              tr("AI spending"),
+              `${u.requests} requests · $${u.spentUsd.toFixed(4)} / $${u.limitUsd}`,
+              u.limitUsd > 0 && u.spentUsd >= u.limitUsd
+                ? tr("Limit reached")
+                : tr("OK"),
+              u.limitUsd > 0 && u.spentUsd >= u.limitUsd ? "warn" : "ok",
+            ),
+            ...(acts.length
+              ? acts
+                  .slice(0, 4)
+                  .map((a) => row(a.type, a.summary, a.status, "ok"))
+              : [tip(tr("No recent activity recorded yet."))]),
+          );
+          refresh();
+        })
+        .catch(() => {});
+    };
+    load();
+    return [
+      box,
+      h(".lab", null, tr("Monthly spending limit")),
+      choices(
+        tr("Spending limit"),
+        [1, 5, 20, 0].map((v) => ({
+          value: v,
+          title: v === 0 ? tr("Unlimited") : `$${v}`,
+        })),
+        prefs.spendingLimitUsd ?? 5,
+        quietly((v) => load("setLimit", Number(v))),
+      ),
+      two(
+        btn(
+          "sec",
+          tr("Clear activity"),
+          quietly(() => load("clearActivity")),
+        ),
+        btn(
+          "sec",
+          tr("Delete all my data"),
+          quietly(() => load("deleteAllData")),
+        ),
+      ),
+    ];
+  },
+  privacyDashboard() {
+    const box = h("div");
+    const load = (action, payload) => {
+      sky
+        .invoke("featureAction", "privacyDashboard", action, payload)
+        .then((snap) => {
+          if (page !== "privacyDashboard" || !snap) return;
+          if (snap.exportedFile) {
+            box.prepend(
+              tip(tr("Exported to {file}", { file: snap.exportedFile })),
+            );
+            refresh();
+            return;
+          }
+          box.replaceChildren(
+            row(
+              tr("Active AI"),
+              `${snap.provider} (${snap.processingMode})`,
+              snap.processingMode === "local" ? tr("Local") : tr("Remote"),
+              snap.processingMode === "local" ? "ok" : "warn",
+            ),
+            row(
+              tr("Capture status"),
+              `Mic: ${snap.micActive ? "On" : "Off"} · Screen: ${snap.screenActive ? "On" : "Off"}`,
+              snap.micActive || snap.screenActive ? tr("Active") : tr("Idle"),
+              snap.micActive || snap.screenActive ? "warn" : "ok",
+            ),
+            tip(snap.outboundNotice),
+            tip(snap.liveVoiceNotice),
+            ...(snap.allPermissions || []).map((p) =>
+              toggles(
+                tr(p.label),
+                `${p.whatItAllows} (${p.scope})`,
+                p.enabled,
+                quietly((on) => load("togglePerm", { id: p.id, enabled: on })),
+              ),
+            ),
+          );
+          refresh();
+        })
+        .catch(() => {});
+    };
+    load();
+    return [
+      box,
+      two(
+        btn(
+          "sec",
+          tr("Export my data"),
+          quietly(() => load("exportData")),
+        ),
+        btn(
+          "sec",
+          tr("End active session"),
+          quietly(() => load("terminateSession")),
+        ),
+      ),
+    ];
+  },
+};
+const titles = {
+  ai: ["Your AI", "main"],
+  models: ["More models", "ai"],
+  switch: ["Switch AI", "ai"],
+  voice: ["Voice", "main"],
+  language: ["Language", "voice"],
+  ask: ["Ask before", "main"],
+  access: ["Access", "main"],
+  checks: ["Computer check", "access"],
+  shortcut: ["Shortcut", "main"],
+  more: ["More", "main"],
+  account: ["MidSky Account", "more"],
+  commands: ["What you can say", "more"],
+  instructions: ["Instructions", "more"],
+  updates: ["Updates", "more"],
+  voiceSettings: ["Voice & Audio", "more"],
+  searchKb: ["Search & Knowledge Base", "more"],
+  monitors: ["Webpage Monitors", "more"],
+  accounts: ["Email & Calendar", "more"],
+  syncPlugins: ["Sync & Plugins", "more"],
+  trustControl: ["Trust, Cost & Data", "more"],
+  privacyDashboard: ["Privacy & Permissions", "more"],
+};
+
+let recording;
+function stopRecording(action = "cancel") {
+  if (!recording) return;
+  recording = null;
+  window.removeEventListener("keydown", onShortcutKey, true);
+  // Leaving the page resumes the old shortcut. A change registers its own.
+  if (action === "cancel") sky.invoke("shortcut", "cancel").catch(fail);
+}
+// Electron's names for the keys. The physical key counts, so the shortcut
+// stays the same on every keyboard layout.
+function keyOf({ code }) {
+  if (code === "Space") return "Space";
+  if (/^Key[A-Z]$/.test(code)) return code.slice(3);
+  if (/^Digit\d$/.test(code)) return code.slice(5);
+  if (/^F\d{1,2}$/.test(code)) return code;
+  return {
+    ArrowUp: "Up",
+    ArrowDown: "Down",
+    ArrowLeft: "Left",
+    ArrowRight: "Right",
+    Enter: "Enter",
+    Tab: "Tab",
+  }[code];
+}
+function shortcutHint(retry = false) {
+  if (prefs.platform !== "darwin")
+    return tr("Use Ctrl or Alt with another key.");
+  return retry
+    ? tr("Hold Control, Option or Command and press another key with it.")
+    : tr("Use Control, Option or Command with another key.");
+}
+async function onShortcutKey(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.code === "Escape") return go("shortcut");
+  const key = keyOf(event);
+  if (!key || event.repeat) return;
+  const held = [
+    event.metaKey && (prefs.platform === "darwin" ? "Command" : "Super"),
+    event.ctrlKey && "Control",
+    event.altKey && "Alt",
+    event.shiftKey && "Shift",
+  ].filter(Boolean);
+  stopRecording("change");
+  const result = await sky
+    .invoke("shortcut", "change", [...held, key].join("+"))
+    .catch(() => ({ error: "unsaved" }));
+  if (!result?.error) return go("shortcut");
+  const owner =
+    result.owner === "input"
+      ? tr("switching keyboards")
+      : result.owner === "system" || !result.owner
+        ? ""
+        : result.owner;
+  let warning;
+  if (result.error === "unsuitable") warning = shortcutHint(true);
+  else if (result.error === "unsaved") warning = tr("That didn’t work");
+  else
+    warning = owner
+      ? tr("{app} already uses this one. Pick another.", { app: owner })
+      : tr("Another app already uses this one. Pick another.");
+  draw1(
+    "Shortcut",
+    "shortcut",
+    caps(result.keys || []),
+    tip(warning, "warn"),
+    two(
+      btn(
+        "sec",
+        prefs.shortcutKeys.length
+          ? tr("Keep {keys}", { keys: prefs.shortcutKeys.join(" ") })
+          : tr("Cancel"),
+        () => go("shortcut"),
+      ),
+      btn("pri", tr("Try again"), () => recordShortcut()),
+    ),
+  );
+}
+async function recordShortcut() {
+  if (recording) return;
+  const request = (recording = sky.invoke("shortcut", "record"));
+  try {
+    await request;
+  } catch (error) {
+    if (recording !== request) return;
+    recording = null;
+    return fail(error);
+  }
+  // Back or Close may already have cancelled this particular recording.
+  if (recording !== request) return;
+  const box = caps([], "rec");
+  box.append(tr("Press the keys you want"));
+  draw1(
+    "Shortcut",
+    "shortcut",
+    box,
+    tip(shortcutHint()),
+    two(btn("sec", tr("Cancel"), () => go("shortcut"))),
+  );
+  window.addEventListener("keydown", onShortcutKey, true);
+}
+
+// Draw a page under its title. The main page keeps the bar on top instead.
+function draw1(title, back, ...nodes) {
+  const main = !title;
+  panel.classList.toggle("paged", !main);
+  $("settings").replaceChildren(
+    ...(main
+      ? []
+      : [
+          h(
+            ".head",
+            null,
+            round("", tr("Back"), "back", () => go(back)),
+            h(
+              "span",
+              { role: "heading", "aria-level": "1", tabindex: "-1" },
+              tr(title),
+            ),
+            round("", tr("Close"), "close", closeSettings),
+          ),
+        ]),
+    ...nodes.flat().filter(Boolean),
+  );
+}
+const positions = new Map();
+function go(next) {
+  navigation++;
+  checkError = false;
+  stopRecording();
+  const settings = $("settings");
+  const from = page;
+  const [title, back] = titles[next] || [];
+  if (back === from) positions.set(from, settings.scrollTop);
+  page = next;
+  draw1(title, back, pages[next]());
+  // Fit the page with or without the command bar before scrollTop is clamped.
+  refresh();
+  const opener = settings.querySelector(`[data-page="${from}"]`);
+  if (opener) {
+    opener.focus({ preventScroll: true });
+    // scrollIntoView can move the whole document while the native window
+    // is growing. Only scroll Settings, keeping the row in the visible area.
+    const view = settings.getBoundingClientRect();
+    const row = opener.getBoundingClientRect();
+    const first = Math.ceil(settings.scrollTop + row.bottom - view.bottom);
+    const last = Math.floor(settings.scrollTop + row.top - view.top);
+    const saved = positions.get(next) ?? 0;
+    settings.scrollTop = Math.min(last, Math.max(first, saved));
+    return;
+  }
+  settings.scrollTop = 0;
+  // Start at the search field or the title, so Tab reaches the controls next.
+  if (next !== "main")
+    settings.querySelector("input.find, [role=heading]").focus();
+}
+function openSettings(next = "main") {
+  if (prefs?.wayland) return;
+  closeSheet();
+  positions.clear();
+  page = "";
+  $("settings").hidden = false;
+  go(Object.hasOwn(pages, next) ? next : "main");
+}
+function closeSettings() {
+  navigation++;
+  checkResults = [];
+  stopRecording();
+  $("settings").hidden = true;
+  $("settings").replaceChildren();
+  panel.classList.remove("paged");
+  page = "";
+  refresh();
+  input.focus();
+}
+function settingsBack() {
+  const back = titles[page]?.[1];
+  if (back) go(back);
+  else closeSettings();
+}
+// Draw the open page again when something changed, but keep the place, what
+// is being typed and the focused control.
+function applyPrefs(next) {
+  prefs = next;
+  input.lang = prefs.language === "auto" ? "" : prefs.language;
+  if (
+    typeof startWakeCapture === "function" &&
+    typeof stopWakeCapture === "function"
+  ) {
+    if (prefs.wakeWord && !voice) startWakeCapture();
+    else if (!prefs.wakeWord) stopWakeCapture();
+  }
+  refresh();
+  if (
+    !page ||
+    recording ||
+    ["instructions", "models", "language"].includes(page)
+  )
+    return;
+  const top = $("settings").scrollTop;
+  const list = () => [...$("settings").querySelectorAll("button, input")];
+  const at = list().indexOf(document.activeElement);
+  const [title, back] = titles[page] || [];
+  draw1(title, back, pages[page]());
+  $("settings").scrollTop = top;
+  list()[at]?.focus({ preventScroll: true });
+}
+
+$("gear").onclick = () =>
+  $("settings").hidden ? openSettings() : closeSettings();
+// Clicking anywhere else closes Settings, in the bar or in another app. Not
+// while that would lose something: text that isn't saved, keys being recorded
+// or a permission people are turning on in the system's own settings.
+function leaveSettings() {
+  if (
+    $("settings").hidden ||
+    recording ||
+    (checking && ["access", "checks"].includes(page))
+  )
+    return;
+  const area = $("settings").querySelector("textarea");
+  if (area && area.value !== prefs.preferences) return;
+  if (page === "access" && accessRows().some((r) => r.off)) return;
+  closeSettings();
+}
+window.addEventListener("blur", leaveSettings);
+panel.addEventListener("pointerdown", ({ target }) => {
+  if (!$("settings").contains(target) && !$("gear").contains(target))
+    leaveSettings();
+});
+sky
+  .invoke("settings")
+  .then(async (saved) => {
+    setPlatform(saved.platform);
+    setUiLanguage(saved.locale);
+    applyPrefs(saved);
+    // A login launch stays quiet: no microphone, screen or ChatGPT process
+    // until the bar is opened and the person asks.
+    if (
+      !saved.wayland &&
+      !saved.startedAtLogin &&
+      saved.onboarded &&
+      !saved.autoListen &&
+      saved.provider === "chatgpt"
+    )
+      sky.send("warm");
+    settled = true;
+    offer();
+    await listenOnOpen();
+  })
+  .catch(fail);

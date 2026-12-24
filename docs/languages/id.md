@@ -1,17 +1,17 @@
 [← Bahasa](README.md) · Bahasa Indonesia · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Alternatif sumber terbuka terbaik untuk OpenAI Skydive
 
 **MidSky adalah agen AI desktop gratis untuk macOS, Windows, dan Linux.** Minta lewat suara atau teks untuk membuka aplikasi, mengeklik tombol, atau mengetik di berbagai jendela. Gunakan [ChatGPT](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja tanpa internet, gunakan [Ollama](#local) dan [Whisper](#local).
 
-**[Unduh](#download)** · [Belanja dengan suara · 33 s](https://saadkamal.github.io/midsky/#demo) · [Mulai cepat](#quick-start) · [Perbandingan MidSky dan OpenAI Skydive](#compare)
+**[Unduh](#download)** · [Belanja dengan suara · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Mulai cepat](#quick-start) · [Perbandingan MidSky dan OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Belanja dengan suara · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Belanja dengan suara · 33 s"></a>
 </p>
 
 **“Bisa tampilkan ulasannya?”** MidSky menemukan satu ulasan di halaman kamera merah muda dan menunjukkan bahwa ulasan itu membahas model putih.
@@ -22,15 +22,15 @@
 
 ## Unduh
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 Cari pembaruan dari tray atau di **Settings → More → Updates**. MidSky mengambil versi baru dari GitHub sekali sehari dan memasangnya saat Anda menutupnya. Perbarui sendiri berkas `tar.gz`.
 
 | OS | Unduh | Pemasangan |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Buka DMG dan seret MidSky ke **Applications**. |
-| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Jalankan pemasang. Untuk ZIP, ekstrak seluruh folder dan jalankan `MidSky.exe`. |
-| Linux · x64 · 0.9.12 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Untuk AppImage `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · Pasang [alat desktop](../linux.md), ekstrak arsip, lalu jalankan `./midsky`. |
+| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Buka DMG dan seret MidSky ke **Applications**. |
+| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Jalankan pemasang. Untuk ZIP, ekstrak seluruh folder dan jalankan `MidSky.exe`. |
+| Linux · x64 · 0.9.12 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Untuk AppImage `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · Pasang [alat desktop](../linux.md), ekstrak arsip, lalu jalankan `./midsky`. |
 
 Paket Mac dan Windows sudah ditandatangani. Apple juga menotariskan aplikasi dan citra disk Mac. Saat memakai Omarchy dengan Hyprland, aktifkan satu layar saja. X11 memakai `xdotool`.
 
@@ -38,13 +38,13 @@ Paket Mac dan Windows sudah ditandatangani. Apple juga menotariskan aplikasi dan
 
 ## Belanja dengan suara
 
-Saya meminta MidSky mencari Instax Mini 13 merah muda di JB Hi-Fi, membuka ulasan, lalu menambahkannya ke keranjang. Sesi berhenti sebelum pembelian. Video berteks berdurasi 33 detik. Pengujian di Linux dengan ChatGPT dan GPT-6.3 Astra **Fast** berjalan 73 detik. Saya memotong jeda serta menambahkan narasi sintetis dan musik. [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+Saya meminta MidSky mencari Instax Mini 13 merah muda di JB Hi-Fi, membuka ulasan, lalu menambahkannya ke keranjang. Sesi berhenti sebelum pembelian. Video berteks berdurasi 33 detik. Pengujian di Linux dengan ChatGPT dan GPT-6.3 Astra **Fast** berjalan 73 detik. Saya memotong jeda serta menambahkan narasi sintetis dan musik. [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Belanja dengan suara](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![Belanja dengan suara](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[![Demo desktop · 3 menit 40 detik · 2048 → LibreOffice → Excalidraw → latar belakang](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Demo desktop · 3 menit 40 detik · 2048 → LibreOffice → Excalidraw → latar belakang](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Demo desktop · 3 menit 40 detik · 2048 → LibreOffice → Excalidraw → latar belakang](https://saadkamal.github.io/midsky/#stargazing)
+[Demo desktop · 3 menit 40 detik · 2048 → LibreOffice → Excalidraw → latar belakang](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -129,7 +129,7 @@ Buka **Settings → Voice → Language**. Pilih **Automatic** untuk berganti bah
 - **Connect your own server** — Di Linux, atau untuk model Anda sendiri, jalankan server lalu masukkan alamatnya. Suara di Linux memerlukan Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -141,7 +141,7 @@ npm run midsky -- whisper
 
 ## Kecepatan respons
 
-Saya menulis tentang kapan aplikasi mengambil tangkapan layar, mengapa beberapa model melewatkan kotak centang yang sama, dan apa yang saya pelajari dari pengujian audio dan video langsung. [Artikel teknis](https://saadkamal.github.io/midsky/inside-midsky/)
+Saya menulis tentang kapan aplikasi mengambil tangkapan layar, mengapa beberapa model melewatkan kotak centang yang sama, dan apa yang saya pelajari dari pengujian audio dan video langsung. [Artikel teknis](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Skydive terus melihat dan mendengar ketika bertindak. Saya tidak menemukan API publik OpenAI untuk sesi desktop lengkap saat membuat proyek ini. Gemini Live tetap menerima pembaruan saat bertindak, dengan batas satu bingkai per detik. MidSky memeriksa perintah bawaan dahulu dan menangkap layar sesuai kebutuhan.
 
@@ -190,9 +190,9 @@ Coba `next tab`, `zoom in`, `open downloads`, `select all`, atau `bold the selec
 
 ## Pemecahan masalah
 
-Suara sudah termasuk di Mac dan Windows. Di sana, ucapan Anda secara bawaan diubah menjadi teks di komputer Anda. Dalam percakapan langsung, suara Anda dikirim ke AI tersebut. ChatGPT juga mendengar Anda langsung jika **Turn speech into text on this computer** nonaktif, seperti kondisi awal di Linux. Periksa **Settings → Voice** sebelum berbicara. Jika mikrofon nonaktif, buka **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Suara sudah termasuk di Mac dan Windows. Di sana, ucapan Anda secara bawaan diubah menjadi teks di komputer Anda. Dalam percakapan langsung, suara Anda dikirim ke AI tersebut. ChatGPT juga mendengar Anda langsung jika **Turn speech into text on this computer** nonaktif, seperti kondisi awal di Linux. Periksa **Settings → Voice** sebelum berbicara. Jika mikrofon nonaktif, buka **Settings → Access**. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
-[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,7 +203,7 @@ Aplikasi, pengujian, dan paket tiga platform dibuat dengan [GPT-6.3 Astra](https
 Pakai Node.js 24 dan npm. Di Linux pasang [alat desktop](../linux.md) dulu.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start

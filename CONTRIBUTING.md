@@ -1,18 +1,18 @@
 # Contributing to MidSky
 
-If a click lands a few pixels off on your display or MidSky cuts you off mid-sentence, I’d like to hear about it. A [bug report](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) with a command I can try is a good place to start.
+If a click lands a few pixels off on your display or MidSky cuts you off mid-sentence, I’d like to hear about it. A [bug report](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) with a command I can try is a good place to start.
 
 ## What helps most right now
 
 Thank you for wanting to help. Until 31 December 2026 we’re focusing on fixing bugs, so that anyone can install MidSky and start using it. [My announcement](ANNOUNCEMENT.md) explains why.
 
-- **Found a bug?** [Open an issue](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) with your system, your version and what you did just before it happened. If you know the cause or the fix, explain that too.
-- **Want a new feature?** [Open an issue](https://github.com/saadkamal/midsky/issues/new?template=proposal.yml) and tell me what you’re trying to do and why it’s hard today. I’ll build new features myself for now, so that everything fits together.
+- **Found a bug?** [Open an issue](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) with your system, your version and what you did just before it happened. If you know the cause or the fix, explain that too.
+- **Want a new feature?** [Open an issue](https://github.com/praiseikebuwa/midsky/issues/new?template=proposal.yml) and tell me what you’re trying to do and why it’s hard today. I’ll build new features myself for now, so that everything fits together.
 - **Want to send a bug fix as a PR?** Open or find the issue first and link it. I may write the fix myself based on your idea, and I’ll credit you when I do.
 
 ## Find work and coordinate
 
-Check the [roadmap](ROADMAP.md), [issues](https://github.com/saadkamal/midsky/issues) and [open PRs](https://github.com/saadkamal/midsky/pulls) first. A reproduction, test or review on a second desktop is a contribution. If work is underway, offer a specific test on that thread. Small documentation and translation corrections can go straight to a PR.
+Check the [roadmap](ROADMAP.md), [issues](https://github.com/praiseikebuwa/midsky/issues) and [open PRs](https://github.com/praiseikebuwa/midsky/pulls) first. A reproduction, test or review on a second desktop is a contribution. If work is underway, offer a specific test on that thread. Small documentation and translation corrections can go straight to a PR.
 
 Use [private reporting](SECURITY.md) for vulnerabilities. If a coding assistant helps, have it read [AGENTS.md](AGENTS.md). Review every line yourself and be ready to explain the change. The same safety and testing requirements apply to all contributions.
 

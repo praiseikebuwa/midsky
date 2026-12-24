@@ -1225,7 +1225,7 @@ The [Windows launch check](scripts/test-windows-launch.ps1) uses a fresh tempora
 
 ## What isn’t done yet
 
-Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the open issues](https://github.com/saadkamal/midsky/issues) have the bugs.
+Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the open issues](https://github.com/praiseikebuwa/midsky/issues) have the bugs.
 
 | Gap | Where |
 | --- | --- |
@@ -1274,6 +1274,6 @@ A guide like this is only useful if you can trust it, so it changes together wit
 - **You changed how something behaves?** Update its rule and table here in the same pull request.
 - **You built something new?** Give it a section with the same parts, a row in [everything at a glance](#everything-at-a-glance) and its files in [the list](#the-files).
 - **You fixed a gap?** Remove it from [what isn’t done yet](#what-isnt-done-yet).
-- **You found something here that isn’t true?** That’s a bug, either in the guide or in the app. [Tell us](https://github.com/saadkamal/midsky/issues/new?template=bug.yml).
+- **You found something here that isn’t true?** That’s a bug, either in the guide or in the app. [Tell us](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml).
 
 `npm run check` makes sure that every screen is in this guide, that every link to a file works and that no two rules share a name. It can’t tell whether a sentence is still right. That’s up to us.

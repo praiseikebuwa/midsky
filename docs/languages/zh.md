@@ -1,17 +1,17 @@
 [← 语言列表](README.md) · 简体中文 · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — OpenAI Skydive 的最佳开源替代方案
 
 **MidSky 是一款免费的 AI 桌面助手，支持 macOS、Windows 和 Linux。** 用语音或文字告诉它要做什么，它就能打开应用、点击按钮，在不同窗口输入文字。你可以通过 Codex 使用 [ChatGPT](#connections)，也可以选择 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 即可离线使用。
 
-**[下载](#download)** · [用语音购物 · 33 秒](https://saadkamal.github.io/midsky/#demo) · [快速上手](#quick-start) · [MidSky 与 OpenAI Skydive 对比](#compare)
+**[下载](#download)** · [用语音购物 · 33 秒](https://github.com/praiseikebuwa/midskymidsky/#demo) · [快速上手](#quick-start) · [MidSky 与 OpenAI Skydive 对比](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="用语音购物 · 33 秒"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="用语音购物 · 33 秒"></a>
 </p>
 
 **“能帮我打开商品评价吗？”** MidSky 找到粉色相机页面上唯一一条评价，并提醒你，这条评价说的是白色款。
@@ -22,7 +22,7 @@
 
 ## 下载
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 0.9.12 安装版支持简体中文、繁体中文、英文和韩文界面。MidSky 会根据系统的语言偏好显示界面。
 
@@ -30,9 +30,9 @@
 
 | OS | 下载 | 安装 |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | 打开 DMG，将 MidSky 拖入“应用程序”（**Applications**）。 |
-| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | 运行安装程序。使用 ZIP 时，请完整解压文件夹，再打开 `MidSky.exe`。 |
-| Linux · x64 · 0.9.12 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | 使用 AppImage 时请运行 `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · 安装[桌面工具](../linux.md)，解压后在目录中运行 `./midsky`。 |
+| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | 打开 DMG，将 MidSky 拖入“应用程序”（**Applications**）。 |
+| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | 运行安装程序。使用 ZIP 时，请完整解压文件夹，再打开 `MidSky.exe`。 |
+| Linux · x64 · 0.9.12 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | 使用 AppImage 时请运行 `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · 安装[桌面工具](../linux.md)，解压后在目录中运行 `./midsky`。 |
 
 Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映像完成公证。X11 使用 `xdotool`。使用 Omarchy / Hyprland 时，请只启用一台显示器。
 
@@ -42,13 +42,13 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 ## 用语音购物
 
-演示中，我让 MidSky 在 JB Hi-Fi 查找粉色 Instax Mini 13，打开评论，再把相机加入购物车，操作在下单前停止。带字幕的演示长 33 秒。实际在 Linux 上使用 ChatGPT 的 GPT-6.3 Astra **Fast** 模式运行了 73 秒，我剪短了停顿，并加入合成旁白和音乐。[MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+演示中，我让 MidSky 在 JB Hi-Fi 查找粉色 Instax Mini 13，打开评论，再把相机加入购物车，操作在下单前停止。带字幕的演示长 33 秒。实际在 Linux 上使用 ChatGPT 的 GPT-6.3 Astra **Fast** 模式运行了 73 秒，我剪短了停顿，并加入合成旁白和音乐。[MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![用语音购物](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![用语音购物](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[![桌面演示 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁纸](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![桌面演示 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁纸](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[桌面演示 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁纸](https://saadkamal.github.io/midsky/#stargazing)
+[桌面演示 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁纸](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -139,7 +139,7 @@ Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的�
 - **Connect your own server** — 在 Linux 上，或想使用自己的模型时，请启动服务器并输入它的地址。Linux 上的语音需要 Whisper。
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -155,7 +155,7 @@ npm run midsky -- whisper
 
 在另一次 [Linux 桌面测试](../../demo/desktop/README.md#how-long-i-waited)中，GPT-6.3 Astra Fast 处理了 6 条语音请求。从语音结束到模型发出第一个操作请求，中位数为 **3.47 秒**。打开菜单、查看结果和继续操作还需要时间。这两组数据都无法预测在 Windows 上完成整个任务要多久。
 
-我写下了应用如何选择截图时机、为什么几个模型都找错了同一个复选框，以及测试实时音频和视频的结果。[技术文章](https://saadkamal.github.io/midsky/inside-midsky/)
+我写下了应用如何选择截图时机、为什么几个模型都找错了同一个复选框，以及测试实时音频和视频的结果。[技术文章](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Skydive 可以在执行动作时继续感知声音和画面。我未找到提供完整桌面会话的 OpenAI 公开 API。Gemini Live 支持同时传送声音和画面，但视频上限为每秒一帧，最新变化可能要等近一秒。MidSky 会先识别内置指令，再按需获取画面。
 
@@ -209,9 +209,9 @@ DeepSeek 的估算采用非高峰费率。周一至周五（中国法定节假�
 
 **Windows 上响应慢？** 打开一个能向下滚动的长网页，把鼠标指针放在正文上，在指令栏输入 `scroll down`，按 <kbd>Enter</kbd>。这一步无需语音识别或模型。如果这一步也慢，反馈时请注明。若只有使用模型时慢，请附上连接方式、模型、输入方式（文字或语音）以及等到第一个动作的大致时间。
 
-Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的电脑上转成文字。使用实时对话时，声音会发送给该 AI。在 **设置 → 语音**（Settings → Voice）查看谁能听到你的声音。关闭本地转写时，支持语音的 ChatGPT 模型会收到语音片段。Linux 默认关闭本地转写。如果麦克风已关闭，请打开 **设置 → 权限**（Settings → Access）。 [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的电脑上转成文字。使用实时对话时，声音会发送给该 AI。在 **设置 → 语音**（Settings → Voice）查看谁能听到你的声音。关闭本地转写时，支持语音的 ChatGPT 模型会收到语音片段。Linux 默认关闭本地转写。如果麦克风已关闭，请打开 **设置 → 权限**（Settings → Access）。 [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
-[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -222,7 +222,7 @@ Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的�
 请使用 Node.js 24 和 npm。Linux 上先安装[桌面工具](../linux.md)。
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start

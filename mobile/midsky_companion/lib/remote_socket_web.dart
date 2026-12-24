@@ -69,14 +69,42 @@ Future<Map<String, dynamic>> postJson(
   String url,
   Map<String, dynamic> body,
 ) async {
-  final req = await html.HttpRequest.request(
-    url,
-    method: 'POST',
-    requestHeaders: {'Content-Type': 'application/json'},
-    sendData: jsonEncode(body),
-  );
-  final decoded = jsonDecode(req.responseText ?? '{}');
-  return decoded is Map<String, dynamic> ? decoded : {'ok': false};
+  final completer = Completer<Map<String, dynamic>>();
+  final req = html.HttpRequest();
+  req.open('POST', url);
+  req.setRequestHeader('Content-Type', 'application/json');
+  req.onLoadEnd.listen((_) {
+    if (completer.isCompleted) return;
+    if (req.status == 0) {
+      completer.complete({
+        'ok': false,
+        'error':
+            'Cannot reach MidSky Backend ($url). Start MidSky Desktop or backend/server.js.',
+      });
+      return;
+    }
+    try {
+      final decoded = jsonDecode(req.responseText ?? '{}');
+      completer.complete(
+        decoded is Map<String, dynamic>
+            ? decoded
+            : {'ok': false, 'error': 'HTTP ${req.status}'},
+      );
+    } catch (_) {
+      completer.complete({'ok': false, 'error': 'HTTP ${req.status}'});
+    }
+  });
+  req.onError.listen((_) {
+    if (!completer.isCompleted) {
+      completer.complete({
+        'ok': false,
+        'error':
+            'Cannot reach MidSky Backend ($url). Start MidSky Desktop or backend/server.js.',
+      });
+    }
+  });
+  req.send(jsonEncode(body));
+  return completer.future;
 }
 
 void openExternalUrl(String url) {

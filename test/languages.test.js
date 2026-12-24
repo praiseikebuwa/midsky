@@ -230,7 +230,7 @@ test("README animations and play previews link to their own players", () => {
       ["shopping", "demo"],
       ["stargazing", "stargazing"],
     ]) {
-      const link = `/demo/${demo}-preview.jpg)](https://saadkamal.github.io/midsky/#${anchor})`;
+      const link = `/demo/${demo}-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#${anchor})`;
       assert.ok(page.includes(link), file + " → " + demo);
     }
   }

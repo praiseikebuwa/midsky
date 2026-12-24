@@ -51,7 +51,7 @@
     "npmRebuild": false,
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/saadkamal/midsky/releases/latest/download/",
+      "url": "https://github.com/praiseikebuwa/midsky/releases/latest/download/",
       "publisherName": [
         "Monstar Lab Pte Ltd"
       ]
@@ -218,11 +218,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadkamal/midsky.git"
+    "url": "git+https://github.com/praiseikebuwa/midsky.git"
   },
-  "homepage": "https://github.com/saadkamal/midsky",
+  "homepage": "https://github.com/praiseikebuwa/midsky",
   "bugs": {
-    "url": "https://github.com/saadkamal/midsky/issues"
+    "url": "https://github.com/praiseikebuwa/midsky/issues"
   },
   "engines": {
     "node": ">=22.13.0"

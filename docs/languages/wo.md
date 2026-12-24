@@ -1,17 +1,17 @@
 [← Làkk yi](README.md) · Wolof · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Porogaraam bi gën ci yi man a wuutu OpenAI Skydive te seen kóod ubbeeku
 
 **MidSky ndimbal la bu AI bu ñuy jëfandikoo ci macOS, Windows ak Linux te doo fey dara.** Waxal walla nga bind ngir mu ubbi porogaraam yi, bës ci butoŋ yi te bind ci palanteer yu wuute. Jëfandikool [ChatGPT](#connections) jaarale ko ci Codex walla tànnal [Gemini Live](#connections). Boo amul internet, jëfandikool [Ollama](#local) ak [Whisper](#local).
 
-**[Yebbil MidSky](#download)** · [Jënd ak sa baat · 33 s](https://saadkamal.github.io/midsky/#demo) · [Tàmbali liggéey](#quick-start) · [Wuute gi nekk ci diggante MidSky ak OpenAI Skydive](#compare)
+**[Yebbil MidSky](#download)** · [Jënd ak sa baat · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Tàmbali liggéey](#quick-start) · [Wuute gi nekk ci diggante MidSky ak OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Jënd ak sa baat · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Jënd ak sa baat · 33 s"></a>
 </p>
 
 **“Mën nga ma won li jëndkat yi wax?”** MidSky gis na ne benn xalaat bi ci xëtu kamera bu ros bi, ci kamera bu weex bi lañu koy wax.
@@ -22,13 +22,13 @@
 
 ## Yebbil MidSky
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sistem | Yebbil MidSky | Samp |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [**DMG**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Ubbil DMG te diri MidSky ci **Applications**. |
-| Windows · x64 · 0.9.12 | [**EXE**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Tambalil `Setup.exe`. Soo tànnee ZIP, génnel dosiye bi bépp te ubbi `MidSky.exe`. |
-| Linux · x64 · 0.9.12 | [**AppImage**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Sampal [jumtukaayi biro bi](../linux.md), génne dencukaay yi te tambali `./midsky`. Ngir tàmbali AppImage (`chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.9.12 | [**DMG**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Ubbil DMG te diri MidSky ci **Applications**. |
+| Windows · x64 · 0.9.12 | [**EXE**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Tambalil `Setup.exe`. Soo tànnee ZIP, génnel dosiye bi bépp te ubbi `MidSky.exe`. |
+| Linux · x64 · 0.9.12 | [**AppImage**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [**tar.gz**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Sampal [jumtukaayi biro bi](../linux.md), génne dencukaay yi te tambali `./midsky`. Ngir tàmbali AppImage (`chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`). |
 
 Ñu xaatim nañu pake Mac ak Windows yi. Apple nangu na porogaraamu Mac ak nataalu disk bi. X11 dafay jëfandikoo `xdotool`. Ci Omarchy toppal tegtalu Hyprland ngir barr bi toog ci kaw te nga tëral gàttal yi. Hyprland soxla na benn seetu buy dox.
 
@@ -77,13 +77,13 @@ Bësal **Stop** ci barr bi walla ci bérabu màndarga yi ngir taxawal séddoo la
 
 Ci wideo bi MidSky gis na Instax Mini 13 bu roos ci JB Hi-Fi, ubbi xalaati jëfandikukat yi, teg kamera bi ci pañe bi ba ñu ko ko waxee. Nattu bi ci Linux ak GPT-6.3 Astra ak **Fast** jël na 73 saa. Ñu wàññi négandiku yi, dolli leeral ak misik.
 
-[![Jënd ak sa baat · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![Jënd ak sa baat · 33 s](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[**Jënd ak sa baat · 33 s**](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+[**Jënd ak sa baat · 33 s**](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → nataalu biro bu bees](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → nataalu biro bu bees](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → nataalu biro bu bees**](https://saadkamal.github.io/midsky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → nataalu biro bu bees**](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 ### Palanteeri MidSky
 
@@ -145,7 +145,7 @@ Ci wideo bi MidSky gis na Instax Mini 13 bu roos ci JB Hi-Fi, ubbi xalaati jëfa
 - **Connect your own server** — Ci Linux, walla ngir sa modèle bopp, taalal serwër te bind adrees bi. Baat ci Linux dafa soxla Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -175,7 +175,7 @@ Ci M3 Max bu am 48 GB, Whisper bu waaj na laaj yëngal xët wi 369 ms gannaaw ba
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[MidSky](https://saadkamal.github.io/midsky/inside-midsky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
@@ -196,7 +196,7 @@ MidSky amul pey. Ndigeel ak model yi dox ci ordinatër bi amuñu peyu API. ChatG
 
 ## Saafara jafe-jafe
 
-Baat bi mingi ci Mac ak Windows. Foofu, li ngay wax dafay nekk mbind ci sa ordinatëer, su fekkee soppiwoo ko. Ci waxtaan wu jub, sa baat dafay dem ci AI boobu. ChatGPT itam dina la dégg ci saasi su **Turn speech into text on this computer** fayee, ni mu nekke ci njàlbéen ci Linux. Xoolal **Settings → Voice** bala ngay wax. Su mikro bi fayee, ubbil **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Baat bi mingi ci Mac ak Windows. Foofu, li ngay wax dafay nekk mbind ci sa ordinatëer, su fekkee soppiwoo ko. Ci waxtaan wu jub, sa baat dafay dem ci AI boobu. ChatGPT itam dina la dégg ci saasi su **Turn speech into text on this computer** fayee, ni mu nekke ci njàlbéen ci Linux. Xoolal **Settings → Voice** bala ngay wax. Su mikro bi fayee, ubbil **Settings → Access**. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
 <a id="build-from-source"></a>
 
@@ -207,7 +207,7 @@ Defar nañu porogaraam bi, nattu yi ak pake yi ci Codex ak [GPT-6.3 Astra](https
 Jëfandikool Node.js 24 ak npm. Ci Linux sampal [jumtukaayi biro bi](../linux.md) ba noppi.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -217,6 +217,6 @@ Tambalil `npm run check` ngir nattu yu soxlawul internet, `npm run smoke` ngir n
 
 ## Wall ak sañ-sañ
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 MidSky liggéey bu moom boppam la ci sañ-sañu MIT. Mën nga ko jëfandikoo, soppi walla am sa royu bopp. Soxlawul kont MidSky walla server bu sutura. Model ak sarwiisi ñeneen am nañu seen sàrt. Sañ-sañu bind 2026 Saad Kamal ak ñi jàppale ci MidSky.

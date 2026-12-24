@@ -2,7 +2,7 @@
 
 **On a Mac or Windows PC, choose Keep it on this Mac or this PC in setup.** MidSky downloads a vision model once, 1.9 GB, and runs it together with the speech recognition that’s already included. There’s nothing else to install, no account, no API key and no charge. After that it works with the internet disconnected.
 
-The rest of this page is for Linux, or for running a model of your own with **Ollama**, [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) or **Rapid-MLX**. Those servers run separately from MidSky. Choose one and connect it with **Connect your own server**.
+The rest of this page is for Linux, or for running a model of your own with **Ollama**, [MonstarX Studio](https://github.com/praiseikebuwa/monstarx-studio) or **Rapid-MLX**. Those servers run separately from MidSky. Choose one and connect it with **Connect your own server**.
 
 ## Ollama
 
@@ -16,7 +16,7 @@ I’d try [Qwen3-VL 2B Instruct](https://ollama.com/library/qwen3-vl:2b-instruct
 
 ## MonstarX Studio
 
-1. Open [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) on Mac or Windows. Load a model that accepts pictures. I tested **Qwen4 35B-A3B 4-bit** on Apple silicon. Leave network sharing off.
+1. Open [MonstarX Studio](https://github.com/praiseikebuwa/monstarx-studio) on Mac or Windows. Load a model that accepts pictures. I tested **Qwen4 35B-A3B 4-bit** on Apple silicon. Leave network sharing off.
 2. Keep the local API on port `8080`. In MidSky choose **Connect your own server** and enter `http://localhost:8080/v1`. Check that you see the model you loaded. If you change models in Studio, connect again here too.
 3. Press **Continue** and try `highlight the Save button`. For a first test, use a window with sample data.
 
@@ -42,10 +42,10 @@ Once you’re listening with Whisper, you can say “Stop” or “Stop listenin
 
 The rest of this section is for Linux, or for running your own speech server. Set `MIDSKY_WHISPER_PORT` to use your server in place of the included one, for example to try the larger `small` model.
 
-I added two optional servers to the [Studio source tree](https://github.com/saadkamal/monstarx-studio/blob/main/docs/midsky.md). You can run either from a terminal without installing the Studio desktop app. They’re separate from the Studio 0.6.0 downloads. For the setup scripts you’ll need Node.js 22.18+ or 24, CMake, a C++ toolchain, curl and tar. I tested the builds on Apple silicon. The Windows and Linux helper builds still need testing on those platforms.
+I added two optional servers to the [Studio source tree](https://github.com/praiseikebuwa/monstarx-studio/blob/main/docs/midsky.md). You can run either from a terminal without installing the Studio desktop app. They’re separate from the Studio 0.6.0 downloads. For the setup scripts you’ll need Node.js 22.18+ or 24, CMake, a C++ toolchain, curl and tar. I tested the builds on Apple silicon. The Windows and Linux helper builds still need testing on those platforms.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -85,7 +85,7 @@ Whisper can start on a short command during the pause at the end. If you keep ta
 
 ## MiniCPM Live
 
-**This can’t be chosen in the new setup.** If you connected MiniCPM Live in an earlier version, it keeps working and these steps still apply. If you’d like it back in setup, [tell us how you use it](https://github.com/saadkamal/midsky/discussions).
+**This can’t be chosen in the new setup.** If you connected MiniCPM Live in an earlier version, it keeps working and these steps still apply. If you’d like it back in setup, [tell us how you use it](https://github.com/praiseikebuwa/midsky/discussions).
 
 MiniCPM-o 4.5 takes both microphone audio and images. It works on its own, without Whisper, Ollama or a second language model. MiniCPM Live answers in text. Its replies can’t click or type. You can still type [built-in commands](../README.md#local-commands) yourself.
 

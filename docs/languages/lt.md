@@ -1,17 +1,17 @@
 [← Kalbos](README.md) · lietuvių · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Geriausia atvirojo kodo alternatyva „OpenAI Skydive“
 
 **„MidSky“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
 
-**[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://saadkamal.github.io/midsky/#demo) · [Pirmasis paleidimas](#quick-start) · [„MidSky“ ir „OpenAI Skydive“ palyginimas](#compare)
+**[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Pirmasis paleidimas](#quick-start) · [„MidSky“ ir „OpenAI Skydive“ palyginimas](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Demonstracija · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Demonstracija · 33 s"></a>
 </p>
 
 **„Ar gali parodyti atsiliepimus?”** „MidSky“ pastebi, kad vienintelis atsiliepimas rožinio fotoaparato puslapyje yra apie baltą modelį.
@@ -22,13 +22,13 @@
 
 ## Atsisiuntimas ir diegimas
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Kompiliavimas iš pirminio kodo](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Kompiliavimas iš pirminio kodo](#build-from-source)
 
 | Platforma | Atsisiųsti | Įstatymas |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | „Mac“ kompiuteryje atverkite DMG failą ir nuvilkite „MidSky“ į aplanką **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | „Windows“ sistemoje paleiskite `Setup.exe`. Jei norite naudoti nešiojamą ZIP adresą, ištraukite visą laptą ir paleiskite `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — „Linux“ sistemoje įdiekite reikiamus įrankius, išpakuokite archyvą ir paleiskite `./midsky`. [Linux vadovas](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | „Mac“ kompiuteryje atverkite DMG failą ir nuvilkite „MidSky“ į aplanką **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | „Windows“ sistemoje paleiskite `Setup.exe`. Jei norite naudoti nešiojamą ZIP adresą, ištraukite visą laptą ir paleiskite `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — „Linux“ sistemoje įdiekite reikiamus įrankius, išpakuokite archyvą ir paleiskite `./midsky`. [Linux vadovas](../linux.md) |
 
 Naujinimų ieškokite sistemos dėkle arba **Settings → More → Updates**. MidSky kartą per dieną atsisiunčia naujas versijas iš GitHub ir jas įdiegia, kai jį uždarote. `tar.gz` archyvą atnaujinkite patys.
 
@@ -38,13 +38,13 @@ Naujinimų ieškokite sistemos dėkle arba **Settings → More → Updates**. Mi
 
 ## Demonstracija
 
-[!["MidSky" prekyba balsais "Linux"](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[!["MidSky" prekyba balsais "Linux"](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-Demonstracijoje „MidSky“ randa rožinį „Instax Mini 13“ parduotuvėje „JB Hi-Fi“, atveria apžvalgą ir paprašytas įdeda fotoaparatą į krepšelį. Įrašas padarytas „Linux“ sistemoje su „ChatGPT“ ir „GPT-6.3 Astra“ režimu **Fast**. Vykdymas truko 73 sekundes. 33 sekundžių klipe iškirptos pauzės, pridėtas sintetinis balsas ir muzika. [Žiūrėti su subtitrais](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+Demonstracijoje „MidSky“ randa rožinį „Instax Mini 13“ parduotuvėje „JB Hi-Fi“, atveria apžvalgą ir paprašytas įdeda fotoaparatą į krepšelį. Įrašas padarytas „Linux“ sistemoje su „ChatGPT“ ir „GPT-6.3 Astra“ režimu **Fast**. Vykdymas truko 73 sekundes. 33 sekundžių klipe iškirptos pauzės, pridėtas sintetinis balsas ir muzika. [Žiūrėti su subtitrais](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](https://saadkamal.github.io/midsky/#stargazing)
+[Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 - **Connect your own server** — Linux sistemoje arba savo modeliui paleiskite serverį ir įveskite jo adresą. Balsui Linux sistemoje reikia Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Delsa ir architektūra
 
-MidSky tiesiogiai tvarko pripažintus vietinius komandus. Kitiems prašymams jis užfiksuoja ekraną, kai pasirinktam ryšiui reikalingas vaizdas. Inžinerijos straipsnyje paaiškinamas ekrano nuotraukos sprendimas, kodėl keli modeliai, kaip atrodė, praleido tą pačią patikrinimo dėžutę ir kaip buvo atliekami gyvi garso ir vaizdo bandymai. [Viduje MidSky](https://saadkamal.github.io/midsky/inside-midsky/)
+MidSky tiesiogiai tvarko pripažintus vietinius komandus. Kitiems prašymams jis užfiksuoja ekraną, kai pasirinktam ryšiui reikalingas vaizdas. Inžinerijos straipsnyje paaiškinamas ekrano nuotraukos sprendimas, kodėl keli modeliai, kaip atrodė, praleido tą pačią patikrinimo dėžutę ir kaip buvo atliekami gyvi garso ir vaizdo bandymai. [Viduje MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Imituojamo darbalaukio fonas įpusėjus balso įrašui pasikeitė iš mėlyno į raudoną. „Gemini Live“ visus aštuonis kartus atsakė „raudona“, po keturis kartus kiekvienam modeliui. Lentelėje pateikiamos tikrų API užklausų su sintetiniu balsu laiko medianos. Prisijungiama kartą per seansą. Antras laikas skaičiuojamas nuo balso pabaigos iki pirmos veiksmo užklausos, prieš spustelėjant ar spaudžiant klavišą.
 
@@ -215,7 +215,7 @@ Programa, testai ir paketai sukurti naudojant „[GPT-6.3 Astra](https://develop
 Naudokite Node.js 24 ir npm. "Linux" programėje pirmiausia įdiegtumėte kompiuterio įrankius. [Linux vadovas](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Sukurkite ir patikrinkite nepakeptą programą dabartinei operacinės sistemai. |
 | `npm run dist` | Sukurkite taikomosios sistemos įrenginius ir archyvus. |
 
-Kai pranešate apie klaidą, įtraukite savo operacinę sistemą, bandytą įvedimą ir tai, kas atsitiko. Dalyvaujantis vadovas paaiškina stafo valdiklius, komandų atpažinimą, modelių sesijas ir išleidimo patikrinimus. [Pranešimas apie problemą](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Dalyvaujantis vadovas](../../CONTRIBUTING.md)
+Kai pranešate apie klaidą, įtraukite savo operacinę sistemą, bandytą įvedimą ir tai, kas atsitiko. Dalyvaujantis vadovas paaiškina stafo valdiklius, komandų atpažinimą, modelių sesijas ir išleidimo patikrinimus. [Pranešimas apie problemą](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Dalyvaujantis vadovas](../../CONTRIBUTING.md)
 
 ## Licencija
 

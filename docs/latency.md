@@ -4,7 +4,7 @@
 
 **A changing screen.** In eight tests with Gemini Live, MidSky had its first action ready **0.91 to 1.58 seconds after the voice clip ended**. I used real API calls, a computer-generated voice and a simulated desktop. A real app still needs time to respond to the click or keystroke.
 
-[Read the engineering post](https://saadkamal.github.io/midsky/inside-midsky/) · [Local models](#local-models) · [Run the test](#run-it-yourself) · [Raw timings](#raw-timings) · [What MidSky streams](#what-midsky-streams) · [API costs](costs.md)
+[Read the engineering post](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/) · [Local models](#local-models) · [Run the test](#run-it-yourself) · [Raw timings](#raw-timings) · [What MidSky streams](#what-midsky-streams) · [API costs](costs.md)
 
 ## A browser, a file copy and a new wallpaper
 
@@ -12,7 +12,7 @@ I tested six requests on a real Linux desktop using GPT-6.3 Astra Fast through m
 
 ## Ten commands on a recipe page
 
-[Watch the full minute with timings](https://saadkamal.github.io/midsky/demo/replay.mp4) · [Compare all five setups and inspect the event logs](../demo/README.md)
+[Watch the full minute with timings](https://github.com/praiseikebuwa/midskymidsky/demo/replay.mp4) · [Compare all five setups and inspect the event logs](../demo/README.md)
 
 I asked MidSky to scroll through a recipe, read ingredient amounts and find the timer. On the final runs, Gemini 4 Live and Gemini 3.8 Live direct from Google each took about **1.26 seconds** at the median. Both completed all ten requests. OpenRouter’s Gemini 3.8 Live took **1.49 seconds**. The models had help from the app. MidSky used the spoken direction for scrolling and checked the text of the timer buttons locally.
 
@@ -146,7 +146,7 @@ MiniCPM-o 4.5 received 16 kHz audio and a JPEG once a second. I used six eight-s
 | [Memory Saver](benchmarks/minicpm-saver.jsonl) | 4.85 s | 1.35 s | 6/6 | 9.89 GiB | 146 MiB |
 | [Memory Saver repeat](benchmarks/minicpm-saver-repeat.jsonl) | 4.30 s | 1.41 s | 6/6 | 10.10 GiB | 164 MiB |
 
-I sampled the server’s resident memory every 250 ms with `ps` and measured again 2.5 seconds after closing the connection. Samples can miss short peaks. These numbers exclude the desktop app and other processes. [How Studio’s Memory Saver works](https://github.com/saadkamal/monstarx-studio/blob/main/docs/midsky.md)
+I sampled the server’s resident memory every 250 ms with `ps` and measured again 2.5 seconds after closing the connection. Samples can miss short peaks. These numbers exclude the desktop app and other processes. [How Studio’s Memory Saver works](https://github.com/praiseikebuwa/monstarx-studio/blob/main/docs/midsky.md)
 
 ### Reproduce the local runs
 

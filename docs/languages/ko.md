@@ -1,17 +1,17 @@
 [← 언어 목록](README.md) · 한국어 · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — OpenAI Skydive를 대체할 최고의 오픈 소스 앱
 
 **MidSky는 macOS, Windows, Linux에서 사용할 수 있는 무료 데스크톱 AI 에이전트입니다.** 음성이나 텍스트로 앱을 열거나 여러 창에서 버튼을 누르고 글자를 입력해 달라고 요청하세요. Codex를 통해 [ChatGPT](#connections)를 사용하거나 [Gemini Live](#connections)를 선택할 수 있습니다. [Ollama](#local)와 [Whisper](#local)를 함께 쓰면 인터넷 연결 없이도 작동합니다.
 
-**[다운로드](#download)** · [음성으로 쇼핑하기 · 33초](https://saadkamal.github.io/midsky/#demo) · [빠른 시작](#quick-start) · [MidSky와 OpenAI Skydive 비교](#compare)
+**[다운로드](#download)** · [음성으로 쇼핑하기 · 33초](https://github.com/praiseikebuwa/midskymidsky/#demo) · [빠른 시작](#quick-start) · [MidSky와 OpenAI Skydive 비교](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="음성으로 쇼핑하기 · 33초"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="음성으로 쇼핑하기 · 33초"></a>
 </p>
 
 **“리뷰 좀 보여 줄래?”** MidSky가 분홍색 카메라 페이지에서 리뷰를 하나 찾아, 흰색 모델에 대한 리뷰라고 알려 줍니다.
@@ -22,15 +22,15 @@
 
 ## 다운로드
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 업데이트는 트레이나 **Settings → More → Updates**에서 확인하세요. MidSky는 하루에 한 번 GitHub에서 새 버전을 받고, 종료할 때 설치합니다. `tar.gz`는 직접 업데이트하세요.
 
 | OS | 다운로드 | 설치 |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | DMG를 열어 MidSky를 **Applications** 폴더로 끌어다 놓습니다. |
-| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | 설치 파일을 실행합니다. ZIP은 폴더 전체를 압축 해제한 뒤 `MidSky.exe`를 실행합니다. |
-| Linux · x64 · 0.9.12 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | AppImage를 사용한다면 `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · [데스크톱 도구](../linux.md)를 설치하고 압축을 푼 디렉터리에서 `./midsky`를 실행합니다. |
+| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | DMG를 열어 MidSky를 **Applications** 폴더로 끌어다 놓습니다. |
+| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | 설치 파일을 실행합니다. ZIP은 폴더 전체를 압축 해제한 뒤 `MidSky.exe`를 실행합니다. |
+| Linux · x64 · 0.9.12 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | AppImage를 사용한다면 `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · [데스크톱 도구](../linux.md)를 설치하고 압축을 푼 디렉터리에서 `./midsky`를 실행합니다. |
 
 Mac과 Windows 다운로드 파일은 서명되었습니다. Apple은 Mac 앱과 디스크 이미지도 공증했습니다. Hyprland에서는 디스플레이를 하나만 활성화하세요. X11에는 `xdotool`이 필요합니다.
 
@@ -38,13 +38,13 @@ Mac과 Windows 다운로드 파일은 서명되었습니다. Apple은 Mac 앱과
 
 ## 음성으로 쇼핑하기
 
-저는 MidSky에 JB Hi-Fi에서 분홍색 Instax Mini 13을 찾고 리뷰를 연 다음 카메라를 장바구니에 담아 달라고 요청했습니다. 주문은 하지 않았습니다. 자막이 있는 영상은 33초입니다. Linux에서 ChatGPT와 GPT-6.3 Astra **Fast**로 실행하는 데 73초가 걸렸습니다. 영상에서는 대기 시간을 줄이고 합성 음성과 음악을 넣었습니다. [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+저는 MidSky에 JB Hi-Fi에서 분홍색 Instax Mini 13을 찾고 리뷰를 연 다음 카메라를 장바구니에 담아 달라고 요청했습니다. 주문은 하지 않았습니다. 자막이 있는 영상은 33초입니다. Linux에서 ChatGPT와 GPT-6.3 Astra **Fast**로 실행하는 데 73초가 걸렸습니다. 영상에서는 대기 시간을 줄이고 합성 음성과 음악을 넣었습니다. [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![음성으로 쇼핑하기](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![음성으로 쇼핑하기](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[![데스크톱 데모 · 3분 40초 · 2048 → LibreOffice → Excalidraw → 배경 화면](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![데스크톱 데모 · 3분 40초 · 2048 → LibreOffice → Excalidraw → 배경 화면](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[데스크톱 데모 · 3분 40초 · 2048 → LibreOffice → Excalidraw → 배경 화면](https://saadkamal.github.io/midsky/#stargazing)
+[데스크톱 데모 · 3분 40초 · 2048 → LibreOffice → Excalidraw → 배경 화면](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -129,7 +129,7 @@ Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 �
 - **Connect your own server** — Linux에서 또는 직접 고른 모델을 쓰려면 서버를 실행하고 주소를 입력하세요. Linux에서 음성을 쓰려면 Whisper가 필요합니다.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -141,7 +141,7 @@ npm run midsky -- whisper
 
 ## 응답 속도
 
-앱이 화면을 캡처하는 시점, 여러 모델이 같은 체크박스를 놓친 이유, 실시간 오디오와 영상을 시험하며 알아낸 내용을 글로 정리했습니다. [개발 이야기](https://saadkamal.github.io/midsky/inside-midsky/)
+앱이 화면을 캡처하는 시점, 여러 모델이 같은 체크박스를 놓친 이유, 실시간 오디오와 영상을 시험하며 알아낸 내용을 글로 정리했습니다. [개발 이야기](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Skydive는 작업 중에도 화면과 소리를 관찰합니다. 제작 당시 저는 OpenAI의 전체 데스크톱 세션용 공개 API를 찾지 못했습니다. Gemini Live는 작업 중에도 오디오와 화면을 전송하지만 영상은 초당 한 프레임이어서 변화가 도착하는 데 최대 약 1초가 걸립니다. MidSky는 먼저 내장 명령을 확인하고 필요한 경우에만 화면을 캡처합니다.
 
@@ -190,9 +190,9 @@ MidSky는 무료입니다. 내장 명령과 로컬 모델에는 API 비용이 �
 
 ## 문제 해결
 
-Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 기본적으로 말한 내용이 사용자의 컴퓨터에서 텍스트로 바뀝니다. 실시간 대화에서는 목소리가 해당 AI로 전송됩니다. **Turn speech into text on this computer**이 꺼져 있으면 ChatGPT도 목소리를 직접 듣습니다. Linux에서는 처음에 꺼져 있습니다. 말하기 전에 **Settings → Voice**를 확인하세요. 마이크가 꺼져 있으면 **Settings → Access**를 여세요. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 기본적으로 말한 내용이 사용자의 컴퓨터에서 텍스트로 바뀝니다. 실시간 대화에서는 목소리가 해당 AI로 전송됩니다. **Turn speech into text on this computer**이 꺼져 있으면 ChatGPT도 목소리를 직접 듣습니다. Linux에서는 처음에 꺼져 있습니다. 말하기 전에 **Settings → Voice**를 확인하세요. 마이크가 꺼져 있으면 **Settings → Access**를 여세요. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
-[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,7 +203,7 @@ Codex의 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-a
 Node.js 24와 npm을 사용합니다. Linux에서는 먼저 [데스크톱 도구](../linux.md)를 설치합니다.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start

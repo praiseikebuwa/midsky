@@ -1,17 +1,17 @@
 [← Limbi](README.md) · română · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Cea mai bună alternativă cu sursă deschisă la OpenAI Skydive
 
 **MidSky este un agent AI gratuit pentru macOS, Windows și Linux.** Spune-i sau scrie-i ce aplicații să deschidă, unde să dea clic și ce să tasteze în ferestre diferite. Folosește [ChatGPT](#connections) prin Codex sau alege [Gemini Live](#connections). Cu [Ollama](#local) și [Whisper](#local) poți lucra fără internet.
 
-**[Descărcare și instalare](#download)** · [Demonstrație · 33 s](https://saadkamal.github.io/midsky/#demo) · [Prima pornire](#quick-start) · [Comparație între MidSky și OpenAI Skydive](#compare)
+**[Descărcare și instalare](#download)** · [Demonstrație · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Prima pornire](#quick-start) · [Comparație între MidSky și OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Demonstrație · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Demonstrație · 33 s"></a>
 </p>
 
 **„Îmi poți arăta recenziile?”** MidSky găsește o singură recenzie pe pagina aparatului foto roz și observă că se referă la modelul alb.
@@ -22,13 +22,13 @@
 
 ## Descărcare și instalare
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Compilare din codul sursă](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Compilare din codul sursă](#build-from-source)
 
 | Platforma | Descărcați | Instalarea |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Pe Mac, deschide fișierul DMG și trage MidSky în **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Pe Windows, rulează `Setup.exe`. Pentru ZIP portabil, extrage întregul dosar și lansează `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Pe Linux, instalează instrumentele, dezarhivează fișierul și rulează `./midsky`. [Ghidul Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Pe Mac, deschide fișierul DMG și trage MidSky în **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Pe Windows, rulează `Setup.exe`. Pentru ZIP portabil, extrage întregul dosar și lansează `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Pe Linux, instalează instrumentele, dezarhivează fișierul și rulează `./midsky`. [Ghidul Linux](../linux.md) |
 
 Caută actualizări în zona de notificare sau în **Settings → More → Updates**. MidSky descarcă versiunile noi de pe GitHub o dată pe zi și le instalează când îl închizi. Arhiva `tar.gz` o actualizezi singur.
 
@@ -38,13 +38,13 @@ Fișierele pentru macOS și Windows sunt semnate digital. Apple a verificat apli
 
 ## Demonstrație
 
-[![MidSky cumpără prin voce pe Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![MidSky cumpără prin voce pe Linux](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-În demonstrație, MidSky găsește un aparat foto Instax Mini 13 roz la JB Hi-Fi, deschide o recenzie și adaugă aparatul în coș când i se cere. Înregistrarea a fost realizată pe Linux cu ChatGPT și GPT-6.3 Astra în modul Fast. Rularea a durat 73 de secunde. În clipul de 33 de secunde au fost tăiate pauzele și au fost adăugate o voce sintetică și muzică. [Vizionează cu subtitrări](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+În demonstrație, MidSky găsește un aparat foto Instax Mini 13 roz la JB Hi-Fi, deschide o recenzie și adaugă aparatul în coș când i se cere. Înregistrarea a fost realizată pe Linux cu ChatGPT și GPT-6.3 Astra în modul Fast. Rularea a durat 73 de secunde. În clipul de 33 de secunde au fost tăiate pauzele și au fost adăugate o voce sintetică și muzică. [Vizionează cu subtitrări](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![A doua demonstrație · 3:40 · 2048 → LibreOffice → Excalidraw → fundalul desktopului](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![A doua demonstrație · 3:40 · 2048 → LibreOffice → Excalidraw → fundalul desktopului](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[A doua demonstrație · 3:40 · 2048 → LibreOffice → Excalidraw → fundalul desktopului](https://saadkamal.github.io/midsky/#stargazing)
+[A doua demonstrație · 3:40 · 2048 → LibreOffice → Excalidraw → fundalul desktopului](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@ Cererile mai lungi depind de model. Pentru vorbirea offline folosiți Whisper mu
 - **Connect your own server** — Pe Linux, sau pentru propriul model, pornește un server și introdu adresa lui. Vocea pe Linux are nevoie de Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Latență și arhitectură
 
-MidSky se ocupă direct de comenzile locale recunoscute. Pentru alte solicitări captează ecranul atunci când conexiunea aleasă are nevoie de o imagine. Articolul de inginerie explică decizia de capturare a ecranului, de ce mai multe modele păreau să rateze aceeași cutie de verificare și cum au fost efectuate testele audio și video live. [În interiorul lui MidSky](https://saadkamal.github.io/midsky/inside-midsky/)
+MidSky se ocupă direct de comenzile locale recunoscute. Pentru alte solicitări captează ecranul atunci când conexiunea aleasă are nevoie de o imagine. Articolul de inginerie explică decizia de capturare a ecranului, de ce mai multe modele păreau să rateze aceeași cutie de verificare și cum au fost efectuate testele audio și video live. [În interiorul lui MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 În simulare, fundalul s-a schimbat din albastru în roșu la jumătatea înregistrării vocale. Gemini Live a răspuns „roșu” la toate cele opt încercări, câte patru pentru fiecare model. Valorile sunt mediane ale apelurilor API reale cu voce sintetică. Conectarea are loc o singură dată pe sesiune. Al doilea timp se măsoară de la finalul vorbirii până la prima cerere de acțiune, înainte de clic sau apăsarea unei taste.
 
@@ -215,7 +215,7 @@ Aplicația, testele și pachetele au fost realizate cu [GPT-6.3 Astra](https://d
 Foloseşte Node.js 24 şi npm. Pe Linux, instalaţi mai întâi instrumentele desktop. [Ghidul Linux](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Construiți și inspectați o aplicație despachetată pentru sistemul de operare actual. |
 | `npm run dist` | Construieşte instalatori şi arhive pentru sistemul ţintă. |
 
-Când raportezi o eroare, include sistemul de operare, intrarea pe care ai încercat-o și ce s-a întâmplat. Ghidul contributiv explică controalele desktop, recunoașterea de comenzi, sesiunile de model și verificările de eliberare. [Raportaţi o problemă](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Ghidul contributiv](../../CONTRIBUTING.md)
+Când raportezi o eroare, include sistemul de operare, intrarea pe care ai încercat-o și ce s-a întâmplat. Ghidul contributiv explică controalele desktop, recunoașterea de comenzi, sesiunile de model și verificările de eliberare. [Raportaţi o problemă](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Ghidul contributiv](../../CONTRIBUTING.md)
 
 ## Licență
 

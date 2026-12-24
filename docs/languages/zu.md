@@ -1,17 +1,17 @@
 [← Izilimi](README.md) · isiZulu · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Uhlelo olungcono kakhulu olunekhodi evulekile olungathatha indawo ye-OpenAI Skydive
 
 **I-MidSky ingumsizi we-AI wamahhala we-macOS, Windows ne-Linux.** Yicele ngezwi noma ngokubhala ukuthi ivule izinhlelo, ichofoze izinkinobho futhi ithayiphe emafasiteleni ahlukene. Sebenzisa i-[ChatGPT](#connections) nge-Codex noma ukhethe i-[Gemini Live](#connections). Uma ungenayo i-inthanethi, sebenzisa i-[Ollama](#local) ne-[Whisper](#local).
 
-**[Ukulanda](#download)** · [Ukuthenga ngezwi · 33 s](https://saadkamal.github.io/midsky/#demo) · [Ukuqalisa](#quick-start) · [Ukuqhathanisa i-MidSky ne-OpenAI Skydive](#compare)
+**[Ukulanda](#download)** · [Ukuthenga ngezwi · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Ukuqalisa](#quick-start) · [Ukuqhathanisa i-MidSky ne-OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Ukuthenga ngezwi · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Ukuthenga ngezwi · 33 s"></a>
 </p>
 
 **“Ungangibonisa imibono yabathengi?”** I-MidSky ibona ukuthi ukuphela kombono osekhasini lekhamera ephinki ukhuluma ngemodeli emhlophe.
@@ -22,13 +22,13 @@
 
 ## Ukulanda
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Uhlelo | Ukulanda | Ukufaka |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [**DMG**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Vula i-DMG bese uhudulela i-MidSky ku-**Applications**. |
-| Windows · x64 · 0.9.12 | [**EXE**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Qalisa i-`Setup.exe`. Nge-ZIP, khipha yonke ifolda bese uvula i-`MidSky.exe`. |
-| Linux · x64 · 0.9.12 | [**AppImage**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Faka [amathuluzi edeskithophu](../linux.md), khipha amafayela bese usebenzisa `./midsky`. Ukuqalisa i-AppImage (`chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.9.12 | [**DMG**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Vula i-DMG bese uhudulela i-MidSky ku-**Applications**. |
+| Windows · x64 · 0.9.12 | [**EXE**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Qalisa i-`Setup.exe`. Nge-ZIP, khipha yonke ifolda bese uvula i-`MidSky.exe`. |
+| Linux · x64 · 0.9.12 | [**AppImage**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [**tar.gz**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Faka [amathuluzi edeskithophu](../linux.md), khipha amafayela bese usebenzisa `./midsky`. Ukuqalisa i-AppImage (`chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`). |
 
 Amaphakheji e-Mac ne-Windows asayiniwe. I-Apple iqinisekise uhlelo lwe-Mac nesithombe sediski. I-X11 isebenzisa `xdotool`. Ku-Omarchy, landela umhlahlandlela we-Hyprland ukuze ibha intante futhi usethe izinqamuleli. I-Hyprland idinga isikrini esisodwa esisebenzayo.
 
@@ -77,13 +77,13 @@ Cindezela **Stop** kubha noma kuthreyi ukuze uqede ukusakaza ngaphambi kokuthayi
 
 Embukisweni i-MidSky ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavula izibuyekezo, yayifaka kubhasikidi lapho icelwa. Umsebenzi we-Linux nge-GPT-6.3 Astra nange-**Fast** uthathe imizuzwana engu-73. Izikhawu zisikiwe, kwafakwa ukulandisa nomculo.
 
-[![Ukuthenga ngezwi · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![Ukuthenga ngezwi · 33 s](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[**Ukuthenga ngezwi · 33 s**](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+[**Ukuthenga ngezwi · 33 s**](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → isithombe sangemuva esisha](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → isithombe sangemuva esisha](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → isithombe sangemuva esisha**](https://saadkamal.github.io/midsky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → isithombe sangemuva esisha**](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 ### Amawindi e-MidSky
 
@@ -145,7 +145,7 @@ Embukisweni i-MidSky ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavula
 - **Connect your own server** — Ku-Linux, noma kumodeli yakho, qala iseva bese ufaka ikheli layo. Izwi ku-Linux lidinga i-Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -175,7 +175,7 @@ Ku-M3 Max eno-48 GB, i-Whisper elungele ukusebenza icele ukuskrola ngemva kuka-3
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[MidSky](https://saadkamal.github.io/midsky/inside-midsky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
@@ -196,7 +196,7 @@ I-MidSky imahhala. Imiyalo namamodeli asendaweni awakhokhisi i-API. I-ChatGPT is
 
 ## Ukuxazulula izinkinga
 
-Izwi lifakiwe ku-Mac naku-Windows. Lapho, inkulumo yakho ngokuzenzakalela iguqulwa ibe umbhalo kukhompyutha yakho. Engxoxweni ebukhoma, izwi lakho liya kuleyo AI. I-ChatGPT nayo ikuzwa ngokuqondile uma i-**Turn speech into text on this computer** icishiwe, njengoba kunjalo ekuqaleni ku-Linux. Bheka i-**Settings → Voice** ngaphambi kokukhuluma. Uma imakrofoni icishiwe, vula i-**Settings → Access**. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Izwi lifakiwe ku-Mac naku-Windows. Lapho, inkulumo yakho ngokuzenzakalela iguqulwa ibe umbhalo kukhompyutha yakho. Engxoxweni ebukhoma, izwi lakho liya kuleyo AI. I-ChatGPT nayo ikuzwa ngokuqondile uma i-**Turn speech into text on this computer** icishiwe, njengoba kunjalo ekuqaleni ku-Linux. Bheka i-**Settings → Voice** ngaphambi kokukhuluma. Uma imakrofoni icishiwe, vula i-**Settings → Access**. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
 <a id="build-from-source"></a>
 
@@ -207,7 +207,7 @@ Uhlelo, izivivinyo namaphakheji kwakhiwe nge-[GPT-6.3 Astra](https://developers.
 Sebenzisa i-Node.js 24 ne-npm. Ku-Linux faka [amathuluzi edeskithophu](../linux.md) kuqala.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -217,6 +217,6 @@ Sebenzisa `npm run check` ukuhlola ukufometha nokusebenza ngaphandle kwe-inthane
 
 ## Umnikelo nelayisensi
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 I-MidSky yiphrojekthi ezimele enelayisensi ye-MIT. Ungayisebenzisa, uyiguqule noma wenze ikhophi yakho. Ayidingi i-akhawunti ye-MidSky noma iseva yangasese. Amamodeli namasevisi ezinkampani zangaphandle anemibandela yawo. Ilungelo lokushicilela 2026 Saad Kamal nabanikeli be-MidSky.

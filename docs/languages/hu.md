@@ -1,17 +1,17 @@
 [← Nyelvek](README.md) · magyar · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
 
 **Az MidSky ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
 
-**[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://saadkamal.github.io/midsky/#demo) · [Első indítás](#quick-start) · [Az MidSky és az OpenAI Skydive összehasonlítása](#compare)
+**[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Első indítás](#quick-start) · [Az MidSky és az OpenAI Skydive összehasonlítása](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Bemutató · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Bemutató · 33 s"></a>
 </p>
 
 **„Megmutatod az értékeléseket?”** Az MidSky észreveszi, hogy a rózsaszín fényképezőgép oldalán található egyetlen értékelés a fehér modellről szól.
@@ -22,13 +22,13 @@
 
 ## Letöltés és telepítés
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
 
 | Platform | Letöltés | Beépítés |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Macen húzd az MidSkyt a DMG-fájlból az **Applications** mappába. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./midsky` parancsot. [Linux útmutató](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Macen húzd az MidSkyt a DMG-fájlból az **Applications** mappába. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./midsky` parancsot. [Linux útmutató](../linux.md) |
 
 Frissítést a tálcán vagy itt kereshet: **Settings → More → Updates**. Az MidSky naponta egyszer letölti az új verziókat a GitHubról, és kilépéskor telepíti őket. A `tar.gz` archívumot kézzel kell frissíteni.
 
@@ -38,13 +38,13 @@ A macOS- és Windows-letöltések digitálisan alá vannak írva. A Mac-alkalmaz
 
 ## Bemutató
 
-[![MidSky hangbeli vásárlás Linuxon](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![MidSky hangbeli vásárlás Linuxon](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-A bemutatóban az MidSky talál egy rózsaszín Instax Mini 13 fényképezőgépet a JB Hi-Fi oldalán, megnyit egy értékelést, és kérésre a kosárba teszi. A felvétel Linuxon készült ChatGPT-vel és GPT-6.3 Astra modellel, Fast módban. A futás 73 másodpercig tartott. A 33 másodperces videóból kivágták a szüneteket, majd mesterséges narrációt és zenét adtak hozzá. [Megtekintés felirattal](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+A bemutatóban az MidSky talál egy rózsaszín Instax Mini 13 fényképezőgépet a JB Hi-Fi oldalán, megnyit egy értékelést, és kérésre a kosárba teszi. A felvétel Linuxon készült ChatGPT-vel és GPT-6.3 Astra modellel, Fast módban. A futás 73 másodpercig tartott. A 33 másodperces videóból kivágták a szüneteket, majd mesterséges narrációt és zenét adtak hozzá. [Megtekintés felirattal](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](https://saadkamal.github.io/midsky/#stargazing)
+[Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@ A hosszabb igények a modelltől függnek. Offline beszédhez használd a többn
 - **Connect your own server** — Linuxon vagy saját modellhez indítson el egy kiszolgálót, és adja meg a címét. Linuxon a hanghoz Whisper kell.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Késleltetés és architektúra
 
-MidSky közvetlenül kezel a helyi parancsnokságokat. A többi kérelemhez a képernyőt rögzíti, amikor a kiválasztott csatlakozásnak képre van szüksége. A mérnöki cikk megmagyarázza a képernyőfelvétel döntését, hogy miért tűnt, hogy több modell nem találta meg ugyanazt az ellenőrző dobozt, és hogyan futottak el az élő hang- és videótestek. [MidSky belsejében](https://saadkamal.github.io/midsky/inside-midsky/)
+MidSky közvetlenül kezel a helyi parancsnokságokat. A többi kérelemhez a képernyőt rögzíti, amikor a kiválasztott csatlakozásnak képre van szüksége. A mérnöki cikk megmagyarázza a képernyőfelvétel döntését, hogy miért tűnt, hogy több modell nem találta meg ugyanazt az ellenőrző dobozt, és hogyan futottak el az élő hang- és videótestek. [MidSky belsejében](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 A szimulált asztalon a hangfelvétel közben a háttér kékről pirosra váltott. A Gemini Live mind a nyolc próbában a pirosat nevezte meg, modellenként négy próbában. A számok szintetikus beszéddel végzett valódi API-hívások mediánjai. A kapcsolat munkamenetenként egyszer épül fel. A második idő a beszéd végétől az első műveletkérésig tart, a kattintás vagy billentyűleütés előtt.
 
@@ -215,7 +215,7 @@ Az alkalmazás, a tesztek és a csomagok a Codexben, [GPT-6.3 Astra](https://dev
 Használd a Node.js 24 és az npm. A Linuxon először telepítsd be az asztali eszközöket. [Linux útmutató](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Készítsen és ellenőrizze az aktuális operációs rendszer kipakoltatott alkalmazását. |
 | `npm run dist` | A célrendszer telepítésének és archívumának kiépítése. |
 
-Ha hibát jelentesz, szerezd be az operációs rendszert, a beadványt, amit megpróbáltál és mi történt. A hozzájáruló útmutató megmagyarázza az asztali vezérlőket, a parancsfelismerést, a modell üléseket és a kibocsátási ellenőrzést. [Jelentés](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Segítő útmutató](../../CONTRIBUTING.md)
+Ha hibát jelentesz, szerezd be az operációs rendszert, a beadványt, amit megpróbáltál és mi történt. A hozzájáruló útmutató megmagyarázza az asztali vezérlőket, a parancsfelismerést, a modell üléseket és a kibocsátási ellenőrzést. [Jelentés](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Segítő útmutató](../../CONTRIBUTING.md)
 
 ## Licenc
 

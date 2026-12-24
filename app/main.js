@@ -264,7 +264,7 @@ ipcMain.on("coding:ready", async (event) => {
     const project = inspectProject(codingRoot);
     const git = await reviewGitChanges(codingRoot);
     pushCodingData({ project, git });
-  } catch {}
+  } catch { }
 });
 ipcMain.on("coding:inspect", async (event, rootDir) => {
   if (event.sender !== codingWindow?.webContents) return;
@@ -273,7 +273,7 @@ ipcMain.on("coding:inspect", async (event, rootDir) => {
     const project = inspectProject(codingRoot);
     const git = await reviewGitChanges(codingRoot);
     pushCodingData({ project, git });
-  } catch {}
+  } catch { }
 });
 ipcMain.on("coding:symbol", (event, query) => {
   if (event.sender !== codingWindow?.webContents) return;
@@ -340,11 +340,11 @@ function getMemoryStore() {
   if (!memoryStore) {
     const cipher = safeStorage?.isEncryptionAvailable?.()
       ? {
-          encrypt: (plain) =>
-            safeStorage.encryptString(plain).toString("base64"),
-          decrypt: (b64) =>
-            safeStorage.decryptString(Buffer.from(b64, "base64")),
-        }
+        encrypt: (plain) =>
+          safeStorage.encryptString(plain).toString("base64"),
+        decrypt: (b64) =>
+          safeStorage.decryptString(Buffer.from(b64, "base64")),
+      }
       : null;
     memoryStore = new MemoryStore(app.getPath("userData"), { cipher });
   }
@@ -575,7 +575,7 @@ const visualLocator = new VisualTargetLocator({
     for (const a of annotations || []) {
       try {
         mark(a);
-      } catch {}
+      } catch { }
     }
   },
 });
@@ -1069,11 +1069,11 @@ const packagedPrograms = (name) =>
   app.isPackaged
     ? path.join(process.resourcesPath, name)
     : path.join(
-        __dirname,
-        "../vendor",
-        name,
-        (mac ? "mac" : "win") + "-" + process.arch,
-      );
+      __dirname,
+      "../vendor",
+      name,
+      (mac ? "mac" : "win") + "-" + process.arch,
+    );
 function packagedWhisper() {
   if (linux || process.env.MIDSKY_WHISPER_PORT) return;
   const server = new WhisperServer(packagedPrograms("whisper"));
@@ -1178,11 +1178,11 @@ function problem(message) {
       paused(
         workScreen.automatic
           ? // It follows the person to that window, on any screen.
-            tr("Click the window you want to use, then choose Carry on.")
+          tr("Click the window you want to use, then choose Carry on.")
           : tr(
-              "Click the window you want to use on {screen}, then choose Carry on.",
-              { screen: screenName() },
-            ),
+            "Click the window you want to use on {screen}, then choose Carry on.",
+            { screen: screenName() },
+          ),
       ),
     );
   // There is nothing to carry on, set up or switch to in local-only mode.
@@ -1435,8 +1435,8 @@ const guard = new Guard({
         display: shared(),
         anchor:
           driver.gnome ||
-          !workScreen.automatic ||
-          (multiple() && barDisplay().id !== shared().id)
+            !workScreen.automatic ||
+            (multiple() && barDisplay().id !== shared().id)
             ? undefined
             : layout.anchor(),
         globalKeys,
@@ -1616,17 +1616,17 @@ function tellNews() {
     return ui("offer", {
       ...(updates.installs()
         ? {
-            title: tr("MidSky keeps itself up to date"),
-            text: tr(
-              "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
-            ),
-          }
+          title: tr("MidSky keeps itself up to date"),
+          text: tr(
+            "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
+          ),
+        }
         : {
-            title: tr("MidSky checks for updates"),
-            text: tr(
-              "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
-            ),
-          }),
+          title: tr("MidSky checks for updates"),
+          text: tr(
+            "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
+          ),
+        }),
       seen: "daily:on",
       left: { label: tr("Turn off"), act: "daily:off" },
       right: { label: tr("Keep on"), act: "dismiss" },
@@ -1637,15 +1637,15 @@ function tellNews() {
   ui("offer", {
     ...(updates.ready
       ? {
-          title: tr("MidSky {version} is ready", { version }),
-          text: tr("It restarts in a few seconds and keeps your settings."),
-          right: { label: tr("Restart"), act: "update:restart" },
-        }
+        title: tr("MidSky {version} is ready", { version }),
+        text: tr("It restarts in a few seconds and keeps your settings."),
+        right: { label: tr("Restart"), act: "update:restart" },
+      }
       : {
-          title: tr("MidSky {version} is available", { version }),
-          text: tr("This copy can’t update itself. Download the new one."),
-          right: { label: tr("View release"), act: "update:page" },
-        }),
+        title: tr("MidSky {version} is available", { version }),
+        text: tr("This copy can’t update itself. Download the new one."),
+        right: { label: tr("View release"), act: "update:page" },
+      }),
     close: "update:later",
     left: { label: tr("Later"), act: "update:later" },
   });
@@ -1917,7 +1917,7 @@ handle("featureAction", async (kind, action, payload) => {
       const clientId =
         payload.clientId ||
         process.env[
-          `MIDSKY_${String(payload.provider).toUpperCase()}_CLIENT_ID`
+        `MIDSKY_${String(payload.provider).toUpperCase()}_CLIENT_ID`
         ];
       if (!clientId) {
         throw Error(
@@ -2117,7 +2117,7 @@ handle("connector", async () => {
           changed:
             "The ChatGPT connector didn’t arrive intact, so MidSky threw it away. Try again.",
         }[error.kind] ||
-          "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
+        "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
       );
     });
   }
@@ -2330,18 +2330,18 @@ handle("permissions", async (action) => {
     );
   // Ask with the system's own prompt. A “no” comes back as the new state.
   if (action === "askMic" && mac)
-    await requestMicrophone(systemPreferences, null).catch(() => {});
+    await requestMicrophone(systemPreferences, null).catch(() => { });
   if (action === "mic" && mac)
     // With the old entry gone, macOS can ask again in its own window.
     await requestMicrophone(
       systemPreferences,
       cleared && permissionState().mic === "allow" ? null : openMicrophone,
-    ).catch(() => {});
+    ).catch(() => { });
   if (action === "mic" && process.platform === "win32")
     shell.openExternal("ms-settings:privacy-microphone");
   if (action === "help" && linux)
     shell.openExternal(
-      "https://github.com/saadkamal/midsky/blob/main/docs/linux.md",
+      "https://github.com/praiseikebuwa/midsky/blob/main/docs/linux.md",
     );
   return permissionState();
 });
@@ -2410,11 +2410,11 @@ setupHandler("testAccess", async (event) => {
       focus: compositor
         ? undefined
         : () =>
-            mac
-              ? frontWindow()?.match(/:[1-9]\d*$/)
-              : linux
-                ? driver.keyboardTarget?.(signal)
-                : driver.active?.(),
+          mac
+            ? frontWindow()?.match(/:[1-9]\d*$/)
+            : linux
+              ? driver.keyboardTarget?.(signal)
+              : driver.active?.(),
       pointer: driver.gnome ? () => portalPointer : cursor,
       voice:
         config.voice === false ? "off" : hearsDirectly() ? "remote" : "local",
@@ -2555,7 +2555,7 @@ const lastApp =
 // Without this, the keyboard stays with MidSky after somebody clicked the bar.
 function hideBar() {
   bar.hide();
-  if (mac) lastApp.restore(guard.signal, 1).catch(() => {});
+  if (mac) lastApp.restore(guard.signal, 1).catch(() => { });
 }
 // The window that gets the keyboard back. A click on MidSky's icon puts the
 // taskbar in front, and text typed there would go to Windows Search. People mean
@@ -2865,9 +2865,9 @@ const sharing = createShare(async () => {
       sources,
       windows
         ? (display) =>
-            display.id === screen.getPrimaryDisplay().id
-              ? driver.primaryScreen()
-              : driver.screenNumber(monitorPixels(display))
+          display.id === screen.getPrimaryDisplay().id
+            ? driver.primaryScreen()
+            : driver.screenNumber(monitorPixels(display))
         : undefined,
     );
   return selected === driver.portal.bounds
@@ -2916,7 +2916,7 @@ async function windowDisplay(signal = guard.signal) {
       Math.max(
         0,
         Math.min(frame[start] + frame[size], rect[start] + rect[size]) -
-          Math.max(frame[start], rect[start]),
+        Math.max(frame[start], rect[start]),
       );
     return (
       2 * overlap("x", "width") * overlap("y", "height") >
@@ -3225,7 +3225,7 @@ function sawPointer(place) {
 // MidSky takes the pointer only once it rests, and gives up after 5 seconds.
 async function pointerRests(check) {
   const deadline = performance.now() + 5000;
-  for (;;) {
+  for (; ;) {
     const place = await check();
     const now = performance.now();
     if (now - mouseMoved >= 250) return place;
@@ -3336,9 +3336,9 @@ async function capture(signal) {
   signal?.throwIfAborted();
   const img = driver.gnome
     ? nativeImage.createFromBitmap(shot.image, {
-        width: shot.width,
-        height: shot.height,
-      })
+      width: shot.width,
+      height: shot.height,
+    })
     : nativeImage.createFromBuffer(shot);
   if (img.isEmpty()) throw Error("No screen image from the desktop.");
   return img;
@@ -3956,9 +3956,9 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
     const before = localOnly
       ? {}
       : await guard.before(s, check, {
-          requireReview: !!resolveStep,
-          background,
-        });
+        requireReview: !!resolveStep,
+        background,
+      });
     if (token !== epoch) throw Error("Cancelled");
     if (windowOnly.active && a === "click" && !before.pressed)
       throw Error(unsupported);
@@ -3974,19 +3974,19 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
         scroll:
           a === "scroll"
             ? {
-                x: s.x ?? ((last.x - bounds.x) * 1000) / bounds.width,
-                y: s.y ?? ((last.y - bounds.y) * 1000) / bounds.height,
-                // The person's own, which can be in the pictures too.
-                mouse: ownPointer
-                  ? () => {
-                      const at = pointer.cursor();
-                      return {
-                        x: ((at.x - bounds.x) * 1000) / bounds.width,
-                        y: ((at.y - bounds.y) * 1000) / bounds.height,
-                      };
-                    }
-                  : undefined,
-              }
+              x: s.x ?? ((last.x - bounds.x) * 1000) / bounds.width,
+              y: s.y ?? ((last.y - bounds.y) * 1000) / bounds.height,
+              // The person's own, which can be in the pictures too.
+              mouse: ownPointer
+                ? () => {
+                  const at = pointer.cursor();
+                  return {
+                    x: ((at.x - bounds.x) * 1000) / bounds.width,
+                    y: ((at.y - bounds.y) * 1000) / bounds.height,
+                  };
+                }
+                : undefined,
+            }
             : null,
         own,
         window: frontNow(),
@@ -4024,7 +4024,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
         // can between a click and the text for it.
         checkTakeover:
           !ownPointer &&
-          (a === "scroll" || (a.includes("click") && hand.keys && still))
+            (a === "scroll" || (a.includes("click") && hand.keys && still))
             ? check
             : null,
         still,
@@ -4433,7 +4433,7 @@ function connect() {
       languageInstructions(config.language),
       config.preferences,
       windowOnly.active &&
-        "Only the selected window is shared. Use single native buttons at their centers, plain text or navigation keys. Use Page Up and Page Down to scroll. No global shortcuts, pointer gestures, app launches, clipboard or recording.",
+      "Only the selected window is shared. Use single native buttons at their centers, plain text or navigation keys. Use Page Up and Page Down to scroll. No global shortcuts, pointer gestures, app launches, clipboard or recording.",
     ]
       .filter(Boolean)
       .join("\n"),
@@ -4540,7 +4540,7 @@ function connect() {
       if (!guard.uncertain || lesson || ranHere(request)) return end();
       const token = epoch;
       return lookLate(token)
-        .catch(() => {})
+        .catch(() => { })
         .then(() => token === epoch && end());
     },
     // A door or a cough isn't a request that went wrong.
@@ -4628,7 +4628,7 @@ const links = {
   deepseek: "https://platform.deepseek.com/api_keys",
   trustedrouter: "https://trustedrouter.com/console/api-keys",
   voiceGuide:
-    "https://github.com/saadkamal/midsky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/praiseikebuwa/midsky/blob/main/docs/local.md#add-voice-with-whisper",
 };
 function warmCli() {
   // Stop ended the reader that tells where keys go. Starting it reads nothing.
@@ -5001,15 +5001,15 @@ async function saveLesson(input, current) {
       "reply",
       error.message === "This workflow already exists."
         ? tr(
-            "That name is taken. Change it or press Escape to discard the draft.",
-          )
+          "That name is taken. Change it or press Escape to discard the draft.",
+        )
         : error.code
           ? tr(
-              "Couldn’t save the workflow. Check that MidSky can write to its data folder.",
-            )
+            "Couldn’t save the workflow. Check that MidSky can write to its data folder.",
+          )
           : tr(
-              "Check the name and steps. Use {{text}} for typing. Escape discards the draft.",
-            ),
+            "Check the name and steps. Use {{text}} for typing. Escape discards the draft.",
+          ),
     );
   }
 }
@@ -5044,10 +5044,10 @@ function manageLearning(input, editor) {
       "reply",
       configured()
         ? help +
-            "\n" +
-            tr("Other requests can share your screen with {service}.", {
-              service: tr(serviceName(provider())),
-            })
+        "\n" +
+        tr("Other requests can share your screen with {service}.", {
+          service: tr(serviceName(provider())),
+        })
         : help,
     );
   } else if (lesson && command?.action === "review") {
@@ -5062,8 +5062,8 @@ function manageLearning(input, editor) {
     end(
       "reply",
       tr("Edit the command above. Enter saves it. Escape discards it.") +
-        "\n" +
-        list,
+      "\n" +
+      list,
     );
     ui("lesson", { draft, editor: lesson.editor });
   } else {
@@ -5134,11 +5134,11 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       list.length
         ? list
-            .map(
-              (r) =>
-                `- **${r.id}**: ${r.text} (in ${Math.max(1, Math.round((r.dueAt - Date.now()) / 60000))}m)`,
-            )
-            .join("\n")
+          .map(
+            (r) =>
+              `- **${r.id}**: ${r.text} (in ${Math.max(1, Math.round((r.dueAt - Date.now()) / 60000))}m)`,
+          )
+          .join("\n")
         : "No active reminders.",
     );
   }
@@ -5187,7 +5187,7 @@ ipcMain.on("command", (event, input, editor) => {
         isWorkflow(text)
         ? text
         : "Carry on with this request. Part of it may already be done, so look at the screen first: " +
-            text,
+        text,
       number,
     );
   }
@@ -5214,7 +5214,7 @@ ipcMain.on("command", (event, input, editor) => {
     return end(
       "reply",
       `Stopped recording (${res.stepCount} steps).\n` +
-        preview.steps.join("\n"),
+      preview.steps.join("\n"),
     );
   }
   const buildWfMatch = /^build\s+workflow\s+([\s\S]+)$/i.exec(input.trim());
@@ -5272,11 +5272,11 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       tasks.length
         ? tasks
-            .map(
-              (t) =>
-                `- **${t.name}** (${t.id}, ${t.scheduleType}, ${t.paused ? "paused" : "active"}) — next: ${new Date(t.nextRunAt).toLocaleString()} · perms: ${t.permissions.join(", ") || "none"}`,
-            )
-            .join("\n")
+          .map(
+            (t) =>
+              `- **${t.name}** (${t.id}, ${t.scheduleType}, ${t.paused ? "paused" : "active"}) — next: ${new Date(t.nextRunAt).toLocaleString()} · perms: ${t.permissions.join(", ") || "none"}`,
+          )
+          .join("\n")
         : "No scheduled automations yet.",
     );
   }
@@ -5295,11 +5295,11 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       list.length
         ? list
-            .map(
-              (s) =>
-                `- **${s.name}** v${s.version} (${s.enabled ? "on" : "off"})`,
-            )
-            .join("\n")
+          .map(
+            (s) =>
+              `- **${s.name}** v${s.version} (${s.enabled ? "on" : "off"})`,
+          )
+          .join("\n")
         : "No skills installed yet.",
     );
   }
@@ -5357,7 +5357,7 @@ ipcMain.on("command", (event, input, editor) => {
     return end(
       "reply",
       `**${prev.topic}** (${prev.slideCount} slides)\n` +
-        prev.slides.join("\n"),
+      prev.slides.join("\n"),
     );
   }
   if (
@@ -5394,11 +5394,10 @@ ipcMain.on("command", (event, input, editor) => {
         });
         return end(
           "reply",
-          `**App:** ${intel.app || "Unknown"} (${intel.type})\n- **Commands:** ${intel.contextualCommands.join(", ")}\n- **UI elements:** ${
-            intel.uiElements
-              .map((u) => u.label)
-              .slice(0, 6)
-              .join(", ") || "none detected"
+          `**App:** ${intel.app || "Unknown"} (${intel.type})\n- **Commands:** ${intel.contextualCommands.join(", ")}\n- **UI elements:** ${intel.uiElements
+            .map((u) => u.label)
+            .slice(0, 6)
+            .join(", ") || "none detected"
           }`,
         );
       });
@@ -5445,11 +5444,11 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       list.length
         ? list
-            .map(
-              (s) =>
-                `- **${s.name}** (${s.id}, ${s.confirmed ? "active" : "unconfirmed"}) — ${s.steps.join(" -> ")}`,
-            )
-            .join("\n")
+          .map(
+            (s) =>
+              `- **${s.name}** (${s.id}, ${s.confirmed ? "active" : "unconfirmed"}) — ${s.steps.join(" -> ")}`,
+          )
+          .join("\n")
         : "No smart shortcuts yet. Try: “When I say start coding, open coding”.",
     );
   }
@@ -5610,8 +5609,8 @@ ipcMain.on("command", (event, input, editor) => {
           "reply",
           c.length
             ? c
-                .map((x) => `${x.file} (lines ${x.markerLines.join(",")})`)
-                .join(" · ")
+              .map((x) => `${x.file} (lines ${x.markerLines.join(",")})`)
+              .join(" · ")
             : "No merge conflicts.",
         ),
       )
@@ -5715,8 +5714,8 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       items.length
         ? items
-            .map((i, idx) => `${idx + 1}. [${i.category}] ${i.content}`)
-            .join(" · ")
+          .map((i, idx) => `${idx + 1}. [${i.category}] ${i.content}`)
+          .join(" · ")
         : "No matching memories found.",
     );
   }
@@ -6206,8 +6205,8 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       hits.length
         ? hits
-            .map((h) => `[${h.timestamp}] ${h.speaker}: ${h.text}`)
-            .join(" · ")
+          .map((h) => `[${h.timestamp}] ${h.speaker}: ${h.text}`)
+          .join(" · ")
         : "No matching transcript segments.",
     );
   }
@@ -6375,8 +6374,8 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       hits.length
         ? hits
-            .map((h, i) => `${i + 1}. ${h.name} (${h.path}): ${h.preview}`)
-            .join(" · ")
+          .map((h, i) => `${i + 1}. ${h.name} (${h.path}): ${h.preview}`)
+          .join(" · ")
         : "No matching files found.",
     );
   }
@@ -6393,8 +6392,8 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       groups.length
         ? groups
-            .map((g) => g.map((f) => path.basename(f)).join(" = "))
-            .join(" · ")
+          .map((g) => g.map((f) => path.basename(f)).join(" = "))
+          .join(" · ")
         : "No duplicate files found.",
     );
   }
@@ -6485,9 +6484,9 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       m.history.length
         ? m.history
-            .slice(-5)
-            .map((h) => h.summary)
-            .join(" · ")
+          .slice(-5)
+          .map((h) => h.summary)
+          .join(" · ")
         : "No monitoring history yet.",
     );
   }
@@ -6548,8 +6547,8 @@ ipcMain.on("command", (event, input, editor) => {
       "reply",
       tabs.length
         ? tabs
-            .map((t) => `${t.active ? "*" : ""}[${t.id}] ${t.title} (${t.url})`)
-            .join(" · ")
+          .map((t) => `${t.active ? "*" : ""}[${t.id}] ${t.title} (${t.url})`)
+          .join(" · ")
         : "No tracked browser tabs.",
     );
   }
@@ -6632,7 +6631,7 @@ ipcMain.on("next", (event, act, updateRequest) => {
     if (act === "carry" && lastSpokenOrTypedRequest) {
       return run(
         "Carry on with this request. Part of it may already be done, so look at the screen first: " +
-          lastSpokenOrTypedRequest,
+        lastSpokenOrTypedRequest,
       );
     }
     return ui("listen");
@@ -6652,7 +6651,7 @@ ipcMain.on("next", (event, act, updateRequest) => {
     request.readOnly = true;
     return run(
       "Check the visible result of this request. Describe what you can verify without taking any action: " +
-        text,
+      text,
     );
   }
   const local =
@@ -6663,7 +6662,7 @@ ipcMain.on("next", (event, act, updateRequest) => {
     act === "retry" || local
       ? text
       : "Carry on with this request. Part of it may already be done, so look at the screen first: " +
-          text,
+      text,
     number,
   );
 });
@@ -6754,17 +6753,17 @@ async function run(input, command) {
         shortcuts.completed(step);
         const trainerTip = config.shortcutTrainer
           ? shortcutTrainer.record({
-              app: frontApp(),
-              action: step.label || step.text || step.name || input,
-            })
+            app: frontApp(),
+            action: step.label || step.text || step.name || input,
+          })
           : null;
         const done = tr("Done");
         // Advice about the numbers isn't a success. It goes in the bar.
         const note = step.action === "numbers" && result && result !== done;
         finish(
           trainerTip?.tip ||
-            result ||
-            (step.action === "scroll" ? tr("Scroll sent") : done),
+          result ||
+          (step.action === "scroll" ? tr("Scroll sent") : done),
           trainerTip || note ? "note" : "done",
         );
       }
@@ -6867,7 +6866,7 @@ function cleanup() {
   companionServer = null;
   backendClient?.close();
   backendClient = null;
-  localBackend?.close?.().catch(() => {});
+  localBackend?.close?.().catch(() => { });
   localBackend = null;
 }
 let localBackend = null;
@@ -6926,9 +6925,9 @@ function startCompanionServer() {
           const bSvc = serviceBridge.ensureCore()?.blenderService;
           if (bSvc && !bSvc.info) await bSvc.detect();
           const { launchBlender } = require("./blender/runner");
-          launchBlender({ executable: bSvc?.info?.executable }).catch(() => {});
+          launchBlender({ executable: bSvc?.info?.executable }).catch(() => { });
         } else if (targetPath) {
-          shell.openPath(String(targetPath)).catch(() => {});
+          shell.openPath(String(targetPath)).catch(() => { });
         }
       },
       onTypeText: (text) => driver.type?.(text),
@@ -6989,11 +6988,9 @@ function startCompanionServer() {
     `[MidSky Companion] Web UI: ${info.webUrl} | Pairing code: ${info.code}`,
   );
   const bc = getBackendClient();
-  if (bc.getStatus().signedIn) {
-    void ensureLocalBackendRunning(bc.getStatus().backendUrl).then(() =>
-      bc.connect(),
-    );
-  }
+  void ensureLocalBackendRunning(bc.getStatus().backendUrl).then(() => {
+    if (bc.getStatus().signedIn) bc.connect();
+  });
 }
 if (
   !app.requestSingleInstanceLock({ waylandOnly }) ||
@@ -7081,7 +7078,7 @@ else
     if (windows) bar.on("moved", trimBar);
     bar.webContents.on("before-input-event", (_, input) => barTyped(input));
     bar.setBounds(layout.place(primary().workArea, null));
-    driver.steady?.().catch(() => {});
+    driver.steady?.().catch(() => { });
     if (mac)
       systemPreferences.subscribeWorkspaceNotification(
         "NSWorkspaceDidActivateApplicationNotification",
@@ -7192,14 +7189,14 @@ else
     bar.webContents.once("did-finish-load", () => {
       refreshSettings();
       if (config.wakeWord && !config.privacyMode && !waylandOnly) {
-        ready("whisper", fetch, AbortSignal.timeout(20000)).catch(() => {});
+        ready("whisper", fetch, AbortSignal.timeout(20000)).catch(() => { });
         ui("wake", true);
       }
     });
     bar.once("ready-to-show", () => {
       barReady = true;
       if (config.wakeWord && !config.privacyMode && !waylandOnly) {
-        ready("whisper", fetch, AbortSignal.timeout(20000)).catch(() => {});
+        ready("whisper", fetch, AbortSignal.timeout(20000)).catch(() => { });
         ui("wake", true);
       }
       if (startedAtLogin) return;
@@ -7215,7 +7212,7 @@ else
     });
   });
 app.on("will-quit", () => {
-  void serviceBridge.shutdown().catch(() => {});
+  void serviceBridge.shutdown().catch(() => { });
   cleanup();
   globalShortcut.unregisterAll();
 });

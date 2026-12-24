@@ -1,17 +1,17 @@
 [← Mga wika](README.md) · Filipino · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Ang pinakamahusay na open-source na alternatibo sa OpenAI Skydive
 
 **Ang MidSky ay libreng AI assistant para sa macOS, Windows at Linux.** Sabihin o i-type kung aling app ang bubuksan, saan magki-click at ano ang ita-type sa iba’t ibang window. Gamitin ang [ChatGPT](#connections) sa pamamagitan ng Codex o piliin ang [Gemini Live](#connections). Para magamit ito offline, piliin ang [Ollama](#local) at [Whisper](#local).
 
-**[I-download](#download)** · [Pamimili gamit ang boses · 33 s](https://saadkamal.github.io/midsky/#demo) · [Pagsisimula](#quick-start) · [Paghahambing ng MidSky at OpenAI Skydive](#compare)
+**[I-download](#download)** · [Pamimili gamit ang boses · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Pagsisimula](#quick-start) · [Paghahambing ng MidSky at OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Pamimili gamit ang boses · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Pamimili gamit ang boses · 33 s"></a>
 </p>
 
 **“Puwede mo bang ipakita ang mga review?”** Napansin ng MidSky na ang nag-iisang review sa pahina ng pink na camera ay para sa puting modelo.
@@ -22,15 +22,15 @@
 
 ## I-download
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 Maghanap ng update sa tray o sa **Settings → More → Updates**. Kumukuha ang MidSky ng mga bagong bersyon mula sa GitHub isang beses bawat araw at ini-install ang mga ito kapag isinara mo ito. Ikaw ang mag-a-update ng `tar.gz`.
 
 | OS | I-download | Pag-install |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Buksan ang DMG at i-drag ang MidSky sa **Applications**. |
-| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Patakbuhin ang installer. Kung ZIP ang gamit, i-extract ang buong folder at buksan ang `MidSky.exe`. |
-| Linux · x64 · 0.9.12 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Para sa AppImage `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · I-install ang [desktop tools](../linux.md), i-extract ang archive at patakbuhin ang `./midsky`. |
+| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Buksan ang DMG at i-drag ang MidSky sa **Applications**. |
+| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Patakbuhin ang installer. Kung ZIP ang gamit, i-extract ang buong folder at buksan ang `MidSky.exe`. |
+| Linux · x64 · 0.9.12 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Para sa AppImage `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · I-install ang [desktop tools](../linux.md), i-extract ang archive at patakbuhin ang `./midsky`. |
 
 May digital signature ang mga download para sa Mac at Windows. Na-notaryo rin ng Apple ang Mac app at disk image. Sa Omarchy / Hyprland, isang display lang ang dapat na aktibo. Gumagamit ang X11 ng `xdotool`.
 
@@ -38,13 +38,13 @@ May digital signature ang mga download para sa Mac at Windows. Na-notaryo rin ng
 
 ## Pamimili gamit ang boses
 
-Hiniling ko sa MidSky na hanapin ang pink na Instax Mini 13 sa JB Hi-Fi, buksan ang mga review, at ilagay ang camera sa cart bago huminto. May caption ang 33 segundong video. Tumagal ng 73 segundo ang aktuwal na gawain sa Linux gamit ang ChatGPT at GPT-6.3 Astra **Fast**. Pinaikli ko ang mga paghihintay at nilagyan ng sintetikong voiceover at musika. [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+Hiniling ko sa MidSky na hanapin ang pink na Instax Mini 13 sa JB Hi-Fi, buksan ang mga review, at ilagay ang camera sa cart bago huminto. May caption ang 33 segundong video. Tumagal ng 73 segundo ang aktuwal na gawain sa Linux gamit ang ChatGPT at GPT-6.3 Astra **Fast**. Pinaikli ko ang mga paghihintay at nilagyan ng sintetikong voiceover at musika. [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Pamimili gamit ang boses](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![Pamimili gamit ang boses](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[![Demo sa desktop · 3 minuto 40 segundo · 2048 → LibreOffice → Excalidraw → wallpaper](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Demo sa desktop · 3 minuto 40 segundo · 2048 → LibreOffice → Excalidraw → wallpaper](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Demo sa desktop · 3 minuto 40 segundo · 2048 → LibreOffice → Excalidraw → wallpaper](https://saadkamal.github.io/midsky/#stargazing)
+[Demo sa desktop · 3 minuto 40 segundo · 2048 → LibreOffice → Excalidraw → wallpaper](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -129,7 +129,7 @@ Buksan ang **Settings → Voice → Language**. Piliin ang **Automatic** kung na
 - **Connect your own server** — Sa Linux, o para sa sarili mong model, magpatakbo ng server at ilagay ang address nito. Kailangan ng Whisper ang boses sa Linux.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -141,7 +141,7 @@ npm run midsky -- whisper
 
 ## Bilis ng pagtugon
 
-Isinulat ko kung kailan kumukuha ng screenshot ang app, kung bakit sabay-sabay na mintis sa isang checkbox ang ilang modelo, at kung ano ang nakita ko sa live na audio at video. [Artikulo tungkol sa app](https://saadkamal.github.io/midsky/inside-midsky/)
+Isinulat ko kung kailan kumukuha ng screenshot ang app, kung bakit sabay-sabay na mintis sa isang checkbox ang ilang modelo, at kung ano ang nakita ko sa live na audio at video. [Artikulo tungkol sa app](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Nakikinig at tumitingin ang Skydive habang kumikilos. Wala akong nahanap na pampublikong OpenAI API para sa buong desktop session. Patuloy na nakakatanggap ng updates ang Gemini Live, hanggang isang frame bawat segundo. Tinitingnan muna ng MidSky kung built-in ang utos at saka kumukuha ng screenshot kung kailangan.
 
@@ -190,9 +190,9 @@ Pinapalitan ng `screenshot` ng larawan ang laman ng clipboard. Nagsa-save ang `r
 
 ## Kapag may problema
 
-Kasama na ang boses sa Mac at Windows. Doon, karaniwang ginagawang teksto ang sinasabi mo sa sarili mong computer. Sa live na usapan, napupunta ang boses mo sa AI na iyon. Direkta ka ring naririnig ng ChatGPT kapag naka-off ang **Turn speech into text on this computer**, gaya sa simula sa Linux. Tingnan ang **Settings → Voice** bago magsalita. Kung naka-off ang mikropono, buksan ang **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Kasama na ang boses sa Mac at Windows. Doon, karaniwang ginagawang teksto ang sinasabi mo sa sarili mong computer. Sa live na usapan, napupunta ang boses mo sa AI na iyon. Direkta ka ring naririnig ng ChatGPT kapag naka-off ang **Turn speech into text on this computer**, gaya sa simula sa Linux. Tingnan ang **Settings → Voice** bago magsalita. Kung naka-off ang mikropono, buksan ang **Settings → Access**. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
-[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,7 +203,7 @@ Ginamit ang [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.
 Gamitin ang Node.js 24 at npm. Sa Linux, i-install muna ang [desktop tools](../linux.md).
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start

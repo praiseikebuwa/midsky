@@ -1,17 +1,17 @@
 [← اللغات](README.md) · العربية · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — أفضل بديل مفتوح المصدر لـ OpenAI Skydive
 
 **MidSky وكيل ذكاء اصطناعي مجاني لسطح المكتب يعمل على macOS وWindows وLinux.** اطلب منه صوتيًا أو كتابةً أن يفتح التطبيقات وينقر ويكتب في نوافذ مختلفة. استخدم [ChatGPT](#connections) عبر Codex أو اختر [Gemini Live](#connections). وللعمل دون اتصال بالإنترنت، استخدم [Ollama](#local) و[Whisper](#local).
 
-**[التنزيل](#download)** · [التسوّق بالصوت · ٣٣ ثانية](https://saadkamal.github.io/midsky/#demo) · [الإعداد الأول](#quick-start) · [مقارنة بين MidSky وOpenAI Skydive](#compare)
+**[التنزيل](#download)** · [التسوّق بالصوت · ٣٣ ثانية](https://github.com/praiseikebuwa/midskymidsky/#demo) · [الإعداد الأول](#quick-start) · [مقارنة بين MidSky وOpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="التسوّق بالصوت · ٣٣ ثانية"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="التسوّق بالصوت · ٣٣ ثانية"></a>
 </p>
 
 **«هل يمكنك عرض آراء المشترين؟»** وجد MidSky مراجعة واحدة في صفحة الكاميرا الوردية ولاحظ أنها تخصّ النسخة البيضاء.
@@ -22,13 +22,13 @@
 
 ## التنزيل
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | النظام | التنزيل | التثبيت |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [**DMG**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | افتح ملف DMG واسحب MidSky إلى **Applications**. |
-| Windows · x64 · 0.9.12 | [**EXE**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | شغّل `Setup.exe`. لاستخدام ZIP، استخرج المجلد كله وافتح `MidSky.exe`. |
-| Linux · x64 · 0.9.12 | [**AppImage**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | ثبّت [أدوات سطح المكتب](../linux.md) وفكّ ضغط الأرشيف، ثم شغّل `./midsky`. لتشغيل AppImage (`chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.9.12 | [**DMG**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | افتح ملف DMG واسحب MidSky إلى **Applications**. |
+| Windows · x64 · 0.9.12 | [**EXE**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | شغّل `Setup.exe`. لاستخدام ZIP، استخرج المجلد كله وافتح `MidSky.exe`. |
+| Linux · x64 · 0.9.12 | [**AppImage**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [**tar.gz**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | ثبّت [أدوات سطح المكتب](../linux.md) وفكّ ضغط الأرشيف، ثم شغّل `./midsky`. لتشغيل AppImage (`chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`). |
 
 ملفات Mac وWindows موقّعة. وثّقت Apple تطبيق Mac وصورة القرص. يتطلّب X11 أداة `xdotool`. على Omarchy اتّبع دليل Hyprland لضبط الشريط العائم والاختصارات. استخدم شاشة نشطة واحدة فقط مع Hyprland.
 
@@ -77,13 +77,13 @@
 
 في العرض، وجد MidSky كاميرا Instax Mini 13 وردية في متجر JB Hi-Fi وفتح المراجعات وأضافها إلى السلة عند الطلب. استغرقت التجربة في Linux مع GPT-6.3 Astra ووضع **Fast** نحو 73 ثانية. اختُصرت فترات الانتظار وأُضيف تعليق صوتي وموسيقى.
 
-[![التسوّق بالصوت · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![التسوّق بالصوت · 33 s](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[**التسوّق بالصوت · 33 s**](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+[**التسوّق بالصوت · 33 s**](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → خلفية جديدة لسطح المكتب](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → خلفية جديدة لسطح المكتب](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → خلفية جديدة لسطح المكتب**](https://saadkamal.github.io/midsky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → خلفية جديدة لسطح المكتب**](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 ### واجهات MidSky
 
@@ -145,7 +145,7 @@
 - **Connect your own server** — على Linux، أو لاستخدام نموذجك الخاص، شغّل خادمًا وأدخل عنوانه. يحتاج الصوت على Linux إلى Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -175,7 +175,7 @@ npm run midsky -- whisper
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[MidSky](https://saadkamal.github.io/midsky/inside-midsky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
@@ -196,7 +196,7 @@ MidSky مجاني. لا رسوم API للأوامر والنماذج المحل�
 
 ## حل المشكلات
 
-الصوت مضمّن على Mac وWindows، ويتحول كلامك فيهما إلى نص على جهازك افتراضيًا. في المحادثة المباشرة يصل صوتك إلى الذكاء الاصطناعي نفسه. ويسمعك ChatGPT مباشرةً أيضًا إذا كان **Turn speech into text on this computer** مغلقًا، وهو كذلك في البداية على Linux. راجع **Settings → Voice** قبل أن تتكلم. إذا كان الميكروفون مغلقًا فافتح **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+الصوت مضمّن على Mac وWindows، ويتحول كلامك فيهما إلى نص على جهازك افتراضيًا. في المحادثة المباشرة يصل صوتك إلى الذكاء الاصطناعي نفسه. ويسمعك ChatGPT مباشرةً أيضًا إذا كان **Turn speech into text on this computer** مغلقًا، وهو كذلك في البداية على Linux. راجع **Settings → Voice** قبل أن تتكلم. إذا كان الميكروفون مغلقًا فافتح **Settings → Access**. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
 <a id="build-from-source"></a>
 
@@ -207,7 +207,7 @@ MidSky مجاني. لا رسوم API للأوامر والنماذج المحل�
 استخدم Node.js 24 وnpm. على Linux ثبّت [أدوات سطح المكتب](../linux.md) أولًا.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -217,6 +217,6 @@ npm start
 
 ## المساهمة والترخيص
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 MidSky مشروع مستقل بترخيص MIT. يمكنك استخدامه وتعديله وإنشاء نسخة متفرعة منه. لا يتطلّب حساب MidSky أو خادمًا خاصًا. للنماذج والخدمات الخارجية شروطها. حقوق النشر 2026 لسعد كمال والمساهمين في MidSky.

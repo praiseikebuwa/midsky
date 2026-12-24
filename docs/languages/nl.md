@@ -1,17 +1,17 @@
 [← Talen](README.md) · Nederlands · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Het beste opensource-alternatief voor OpenAI Skydive
 
 **MidSky is een gratis AI-assistent voor macOS, Windows en Linux.** Zeg of typ welke apps MidSky moet openen, waar het moet klikken en wat het in verschillende vensters moet typen. Gebruik [ChatGPT](#connections) via Codex of kies [Gemini Live](#connections). Met [Ollama](#local) en [Whisper](#local) kun je offline werken.
 
-**[Downloaden en installeren](#download)** · [Demonstratie · 33 s](https://saadkamal.github.io/midsky/#demo) · [Eerste keer starten](#quick-start) · [MidSky en OpenAI Skydive vergeleken](#compare)
+**[Downloaden en installeren](#download)** · [Demonstratie · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Eerste keer starten](#quick-start) · [MidSky en OpenAI Skydive vergeleken](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Demonstratie · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Demonstratie · 33 s"></a>
 </p>
 
 **“Kun je de reviews laten zien?”** MidSky ziet dat de enige review op de pagina van de roze camera over het witte model gaat.
@@ -22,13 +22,13 @@
 
 ## Downloaden en installeren
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Bouwen vanuit de broncode](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Bouwen vanuit de broncode](#build-from-source)
 
 | Plattform | Download | Installatie |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Sleep op de Mac MidSky vanuit het DMG-bestand naar **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Start onder Windows `Setup.exe`. Voor de draagbare ZIP, haal de hele map uit en start `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Installeer onder Linux de hulpmiddelen, pak het archief uit en voer `./midsky` uit. [Linux gids](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Sleep op de Mac MidSky vanuit het DMG-bestand naar **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Start onder Windows `Setup.exe`. Voor de draagbare ZIP, haal de hele map uit en start `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Installeer onder Linux de hulpmiddelen, pak het archief uit en voer `./midsky` uit. [Linux gids](../linux.md) |
 
 Zoek updates via het systeemvak of onder **Settings → More → Updates**. MidSky haalt één keer per dag nieuwe versies van GitHub en installeert ze wanneer je het afsluit. Het `tar.gz`-archief werk je zelf bij.
 
@@ -38,13 +38,13 @@ De downloads voor macOS en Windows zijn digitaal ondertekend. Apple heeft de Mac
 
 ## Demonstratie
 
-[![MidSky winkelen via stem op Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![MidSky winkelen via stem op Linux](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-In de demo vindt MidSky een roze Instax Mini 13 bij JB Hi-Fi, opent het een recensie en voegt het de camera op verzoek toe aan het winkelmandje. De opname is gemaakt op Linux met ChatGPT en GPT-6.3 Astra in de stand Fast. De uitvoering duurde 73 seconden. In het filmpje van 33 seconden zijn pauzes weggeknipt en een synthetische voice-over en muziek toegevoegd. [Bekijk met ondertiteling](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+In de demo vindt MidSky een roze Instax Mini 13 bij JB Hi-Fi, opent het een recensie en voegt het de camera op verzoek toe aan het winkelmandje. De opname is gemaakt op Linux met ChatGPT en GPT-6.3 Astra in de stand Fast. De uitvoering duurde 73 seconden. In het filmpje van 33 seconden zijn pauzes weggeknipt en een synthetische voice-over en muziek toegevoegd. [Bekijk met ondertiteling](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Tweede demonstratie · 3:40 · 2048 → LibreOffice → Excalidraw → bureaubladachtergrond](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Tweede demonstratie · 3:40 · 2048 → LibreOffice → Excalidraw → bureaubladachtergrond](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Tweede demonstratie · 3:40 · 2048 → LibreOffice → Excalidraw → bureaubladachtergrond](https://saadkamal.github.io/midsky/#stargazing)
+[Tweede demonstratie · 3:40 · 2048 → LibreOffice → Excalidraw → bureaubladachtergrond](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@ Langere aanvragen zijn afhankelijk van het model. Voor offline spraak gebruik mu
 - **Connect your own server** — Op Linux, of voor je eigen model, start je een server en vul je het adres in. Spraak op Linux heeft Whisper nodig.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Vertraging en architectuur
 
-MidSky behandelt erkende lokale commando's rechtstreeks. Voor andere verzoeken neemt het het scherm vast wanneer de gekozen verbinding een afbeelding nodig heeft. Het ingenieursartikel legt de screenshot-beslissing uit, waarom verschillende modellen dezelfde checkbox bleken te missen en hoe de live audio- en video-tests werden uitgevoerd. [Binnen midsky](https://saadkamal.github.io/midsky/inside-midsky/)
+MidSky behandelt erkende lokale commando's rechtstreeks. Voor andere verzoeken neemt het het scherm vast wanneer de gekozen verbinding een afbeelding nodig heeft. Het ingenieursartikel legt de screenshot-beslissing uit, waarom verschillende modellen dezelfde checkbox bleken te missen en hoe de live audio- en video-tests werden uitgevoerd. [Binnen midsky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Op een gesimuleerd bureaublad veranderde de achtergrond halverwege de spraakopname van blauw naar rood. Gemini Live antwoordde in alle acht pogingen rood, vier per model. De tabel geeft de medianen van echte API-aanroepen met synthetische spraak. De verbinding wordt eenmaal per sessie opgebouwd. De tweede meting loopt van het einde van de spraak tot het eerste actieverzoek, vóór een klik of toetsaanslag.
 
@@ -215,7 +215,7 @@ De app, tests en pakketten zijn gemaakt met [GPT-6.3 Astra](https://developers.o
 Gebruik Node.js 24 en npm. Installeer eerst de desktop tools op Linux. [Linux gids](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Bouw en inspecteer een ongepakte app voor het huidige besturingssysteem. |
 | `npm run dist` | bouwen van installateurs en archieven voor het doel systeem. |
 
-Bij het melden van een fout, omvatten uw besturingssysteem, de input die u hebt geprobeerd en wat er gebeurd is. De bijdragende handleiding legt de desktop-drivers, commandoherkenning, modelsessies en release-controles uit. [Een probleem melden](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Bijkomende gids](../../CONTRIBUTING.md)
+Bij het melden van een fout, omvatten uw besturingssysteem, de input die u hebt geprobeerd en wat er gebeurd is. De bijdragende handleiding legt de desktop-drivers, commandoherkenning, modelsessies en release-controles uit. [Een probleem melden](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Bijkomende gids](../../CONTRIBUTING.md)
 
 ## Licentie
 

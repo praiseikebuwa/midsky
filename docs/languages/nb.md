@@ -1,17 +1,17 @@
 [← Språk](README.md) · norsk bokmål · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Det beste alternativet til OpenAI Skydive med åpen kildekode
 
 **MidSky er en gratis KI-agent for macOS, Windows og Linux.** Be den med stemmen eller skriftlig om å åpne apper, klikke og skrive i forskjellige vinduer. Bruk [ChatGPT](#connections) via Codex eller velg [Gemini Live](#connections). Med [Ollama](#local) og [Whisper](#local) kan du jobbe uten nett.
 
-**[Nedlasting og installasjon](#download)** · [Demonstrasjon · 33 s](https://saadkamal.github.io/midsky/#demo) · [Første oppstart](#quick-start) · [Sammenligning av MidSky og OpenAI Skydive](#compare)
+**[Nedlasting og installasjon](#download)** · [Demonstrasjon · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Første oppstart](#quick-start) · [Sammenligning av MidSky og OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Demonstrasjon · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Demonstrasjon · 33 s"></a>
 </p>
 
 **«Kan du vise meg anmeldelsene?»** MidSky finner én anmeldelse på siden for det rosa kameraet og påpeker at den gjelder den hvite modellen.
@@ -22,13 +22,13 @@
 
 ## Nedlasting og installasjon
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Bygg fra kildekoden](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Bygg fra kildekoden](#build-from-source)
 
 | Platformen | Last ned | Installering |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Åpne DMG-filen på Mac og dra MidSky til **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Kjør `Setup.exe` på Windows. For den bærbare ZIP, trekke ut hele mappen og starte `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — På Linux må du installere verktøyene, pakke ut arkivet og kjøre `./midsky`. [Linux-guide](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Åpne DMG-filen på Mac og dra MidSky til **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Kjør `Setup.exe` på Windows. For den bærbare ZIP, trekke ut hele mappen og starte `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — På Linux må du installere verktøyene, pakke ut arkivet og kjøre `./midsky`. [Linux-guide](../linux.md) |
 
 Finn oppdateringer i systemstatusfeltet eller under **Settings → More → Updates**. MidSky henter nye versjoner fra GitHub én gang om dagen og installerer dem når du avslutter. Du oppdaterer `tar.gz`-arkivet selv.
 
@@ -38,13 +38,13 @@ Nedlastingene for macOS og Windows er digitalt signert. Apple har notarisert bå
 
 ## Demonstrasjon
 
-[![MidSky shopping av røst på Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![MidSky shopping av røst på Linux](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-I demonstrasjonen finner MidSky et rosa Instax Mini 13 hos JB Hi-Fi, åpner en anmeldelse og legger kameraet i handlekurven når det blir bedt om det. Opptaket ble gjort på Linux med ChatGPT og GPT-6.3 Astra i Fast-modus. Kjøringen tok 73 sekunder. Klippet på 33 sekunder har klippet bort pauser og fått syntetisk fortellerstemme og musikk. [Se med undertekster](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+I demonstrasjonen finner MidSky et rosa Instax Mini 13 hos JB Hi-Fi, åpner en anmeldelse og legger kameraet i handlekurven når det blir bedt om det. Opptaket ble gjort på Linux med ChatGPT og GPT-6.3 Astra i Fast-modus. Kjøringen tok 73 sekunder. Klippet på 33 sekunder har klippet bort pauser og fått syntetisk fortellerstemme og musikk. [Se med undertekster](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Andre demonstrasjon · 3:40 · 2048 → LibreOffice → Excalidraw → skrivebordsbakgrunn](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Andre demonstrasjon · 3:40 · 2048 → LibreOffice → Excalidraw → skrivebordsbakgrunn](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Andre demonstrasjon · 3:40 · 2048 → LibreOffice → Excalidraw → skrivebordsbakgrunn](https://saadkamal.github.io/midsky/#stargazing)
+[Andre demonstrasjon · 3:40 · 2048 → LibreOffice → Excalidraw → skrivebordsbakgrunn](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@ Langere forespørsler avhenger av modellen. For offline tale bruk flerspråklig 
 - **Connect your own server** — På Linux, eller for din egen modell, starter du en server og skriver inn adressen. Stemme på Linux krever Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Forsinkelse og arkitektur
 
-MidSky håndterer anerkjente lokale kommandoer direkte. For andre forespørsler tar den skjermen når den valgte tilkoblingen trenger et bilde. Ingeniørartikkelen forklarer skjermbildsbeslutningen, hvorfor flere modeller syntes å gå glipp av den samme sjekkboksen og hvordan live lyd- og video tester ble kjørt. [Innenfor MidSky](https://saadkamal.github.io/midsky/inside-midsky/)
+MidSky håndterer anerkjente lokale kommandoer direkte. For andre forespørsler tar den skjermen når den valgte tilkoblingen trenger et bilde. Ingeniørartikkelen forklarer skjermbildsbeslutningen, hvorfor flere modeller syntes å gå glipp av den samme sjekkboksen og hvordan live lyd- og video tester ble kjørt. [Innenfor MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 På et simulert skrivebord skiftet bakgrunnen fra blå til rød midt i taleklippet. Gemini Live svarte rødt i alle åtte forsøkene, fire per modell. Tallene er medianer fra ekte API-kall med syntetisk tale. Tilkoblingen gjøres én gang per økt. Den andre tiden går fra slutten av talen til første handlingsforespørsel, før klikk eller tastetrykk.
 
@@ -215,7 +215,7 @@ Appen, testene og pakkene ble laget med [GPT-6.3 Astra](https://developers.opena
 Bruk Node.js 24 og npm. På Linux, installere skrivebordet verktøy først. [Linux-guide](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Bygg og inspiserer en upakket app for det nåværende operativsystemet. |
 | `npm run dist` | Bygg installerere og arkiver for målsystemet. |
 
-Når du rapporterer en feil, inkluder operativsystemet ditt, inngangen du prøvde og hva som skjedde. Den bidragende guiden forklarer skrivebordsdrivere, kommando gjenkjenning, modell sesjoner og frigjøring kontroller. [Rapportere et problem](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Bidrager guide](../../CONTRIBUTING.md)
+Når du rapporterer en feil, inkluder operativsystemet ditt, inngangen du prøvde og hva som skjedde. Den bidragende guiden forklarer skrivebordsdrivere, kommando gjenkjenning, modell sesjoner og frigjøring kontroller. [Rapportere et problem](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Bidrager guide](../../CONTRIBUTING.md)
 
 ## Lisens
 

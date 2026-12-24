@@ -1,17 +1,17 @@
 [← भाषा](README.md) · मराठी · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — OpenAI Skydive साठी सर्वोत्तम मुक्तस्रोत पर्याय
 
 **MidSky हा macOS, Windows आणि Linux साठी मोफत AI डेस्कटॉप एजंट आहे.** बोलून किंवा लिहून त्याला ॲप उघडायला, वेगवेगळ्या विंडोमध्ये क्लिक करायला आणि टाइप करायला सांगा. Codex द्वारे [ChatGPT](#connections) वापरा किंवा [Gemini Live](#connections) निवडा. इंटरनेटशिवाय काम करण्यासाठी [Ollama](#local) आणि [Whisper](#local) वापरा.
 
-**[डाउनलोड](#download)** · [बोलून खरेदी · 33 s](https://saadkamal.github.io/midsky/#demo) · [झटपट सुरुवात](#quick-start) · [MidSky आणि OpenAI Skydive यांची तुलना](#compare)
+**[डाउनलोड](#download)** · [बोलून खरेदी · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [झटपट सुरुवात](#quick-start) · [MidSky आणि OpenAI Skydive यांची तुलना](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="बोलून खरेदी · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="बोलून खरेदी · 33 s"></a>
 </p>
 
 **“ग्राहकांचे अभिप्राय दाखवशील का?”** गुलाबी कॅमेऱ्याच्या पानावर एकच अभिप्राय आहे. तो पांढऱ्या मॉडेलबद्दल असल्याचे MidSky दाखवते.
@@ -22,15 +22,15 @@
 
 ## डाउनलोड
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 ट्रेमधून किंवा **Settings → More → Updates** मध्ये अपडेट शोधा. MidSky दिवसातून एकदा GitHub वरून नवीन आवृत्त्या आणते आणि तुम्ही ते बंद केल्यावर इंस्टॉल करते. `tar.gz` तुम्ही स्वतः अपडेट करा.
 
 | OS | डाउनलोड | इंस्टॉल करा |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | DMG उघडून MidSky **Applications** फोल्डरमध्ये ओढा. |
-| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | इंस्टॉलर चालवा. ZIP असल्यास संपूर्ण फोल्डर उघडून `MidSky.exe` चालवा. |
-| Linux · x64 · 0.9.12 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | AppImage साठी `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · [डेस्कटॉप साधने](../linux.md) इंस्टॉल करा, संग्रहातील फाइल काढा आणि `./midsky` चालवा. |
+| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | DMG उघडून MidSky **Applications** फोल्डरमध्ये ओढा. |
+| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | इंस्टॉलर चालवा. ZIP असल्यास संपूर्ण फोल्डर उघडून `MidSky.exe` चालवा. |
+| Linux · x64 · 0.9.12 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | AppImage साठी `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · [डेस्कटॉप साधने](../linux.md) इंस्टॉल करा, संग्रहातील फाइल काढा आणि `./midsky` चालवा. |
 
 Mac आणि Windows डाउनलोडवर डिजिटल स्वाक्षरी आहे. Apple ने Mac अ‍ॅप आणि डिस्क इमेजचे नोटरीकरण केले आहे. Omarchy / Hyprland मध्ये एकच डिस्प्ले सक्रिय ठेवा. X11 साठी `xdotool` वापरले जाते.
 
@@ -38,13 +38,13 @@ Mac आणि Windows डाउनलोडवर डिजिटल स्व�
 
 ## बोलून खरेदी
 
-मी MidSky ला JB Hi-Fi वर गुलाबी Instax Mini 13 शोधायला, परीक्षणे उघडायला आणि कॅमेरा कार्टमध्ये ठेवायला सांगितले. खरेदी करण्यापूर्वी काम थांबले. उपशीर्षकांसह व्हिडिओ 33 सेकंदांचा आहे. Linux वर ChatGPT आणि GPT-6.3 Astra **Fast** वापरून प्रत्यक्ष कामाला 73 सेकंद लागले. व्हिडिओत मी प्रतीक्षा कमी केली आणि कृत्रिम आवाज व संगीत जोडले. [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+मी MidSky ला JB Hi-Fi वर गुलाबी Instax Mini 13 शोधायला, परीक्षणे उघडायला आणि कॅमेरा कार्टमध्ये ठेवायला सांगितले. खरेदी करण्यापूर्वी काम थांबले. उपशीर्षकांसह व्हिडिओ 33 सेकंदांचा आहे. Linux वर ChatGPT आणि GPT-6.3 Astra **Fast** वापरून प्रत्यक्ष कामाला 73 सेकंद लागले. व्हिडिओत मी प्रतीक्षा कमी केली आणि कृत्रिम आवाज व संगीत जोडले. [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![बोलून खरेदी](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![बोलून खरेदी](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[![डेस्कटॉप प्रात्यक्षिक · 3 मिनिटे 40 सेकंद · 2048 → LibreOffice → Excalidraw → वॉलपेपर](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![डेस्कटॉप प्रात्यक्षिक · 3 मिनिटे 40 सेकंद · 2048 → LibreOffice → Excalidraw → वॉलपेपर](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[डेस्कटॉप प्रात्यक्षिक · 3 मिनिटे 40 सेकंद · 2048 → LibreOffice → Excalidraw → वॉलपेपर](https://saadkamal.github.io/midsky/#stargazing)
+[डेस्कटॉप प्रात्यक्षिक · 3 मिनिटे 40 सेकंद · 2048 → LibreOffice → Excalidraw → वॉलपेपर](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -129,7 +129,7 @@ Mac आणि Windows वर आवाज समाविष्ट आहे. �
 - **Connect your own server** — Linux वर किंवा स्वतःच्या मॉडेलसाठी सर्व्हर सुरू करा आणि त्याचा पत्ता टाका. Linux वर आवाजासाठी Whisper लागते.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -141,7 +141,7 @@ npm run midsky -- whisper
 
 ## प्रतिसादाचा वेग
 
-अ‍ॅप स्क्रीनशॉट कधी घेते, अनेक मॉडेलचे एकच चेकबॉक्स का चुकले आणि थेट आवाज व व्हिडिओ चाचणीत मला काय दिसले, हे मी लिहिले आहे. [तांत्रिक लेख](https://saadkamal.github.io/midsky/inside-midsky/)
+अ‍ॅप स्क्रीनशॉट कधी घेते, अनेक मॉडेलचे एकच चेकबॉक्स का चुकले आणि थेट आवाज व व्हिडिओ चाचणीत मला काय दिसले, हे मी लिहिले आहे. [तांत्रिक लेख](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Skydive कृती चालू असतानाही पाहते आणि ऐकते. संपूर्ण डेस्कटॉप सत्रासाठी OpenAI चा सार्वजनिक API मला सापडला नाही. Gemini Live कृतीदरम्यान माहिती घेते, व्हिडिओ मात्र सेकंदाला एक फ्रेमपर्यंत आहे. MidSky आधी अंगभूत आज्ञा पाहते आणि आवश्यकतेनुसार स्क्रीन कॅप्चर करते.
 
@@ -190,9 +190,9 @@ MidSky मोफत आहे. अंगभूत आज्ञा आणि स�
 
 ## अडचणी सोडवा
 
-Mac आणि Windows वर आवाज समाविष्ट आहे. तिथे तुमचे बोलणे मुळात तुमच्या संगणकावरच मजकुरात बदलते. थेट संभाषणात तुमचा आवाज त्या AI कडे जातो. **Turn speech into text on this computer** बंद असल्यास ChatGPT देखील तुम्हाला थेट ऐकते. Linux वर सुरुवातीला ते बंद असते. बोलण्याआधी **Settings → Voice** पाहा. मायक्रोफोन बंद असल्यास **Settings → Access** उघडा. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Mac आणि Windows वर आवाज समाविष्ट आहे. तिथे तुमचे बोलणे मुळात तुमच्या संगणकावरच मजकुरात बदलते. थेट संभाषणात तुमचा आवाज त्या AI कडे जातो. **Turn speech into text on this computer** बंद असल्यास ChatGPT देखील तुम्हाला थेट ऐकते. Linux वर सुरुवातीला ते बंद असते. बोलण्याआधी **Settings → Voice** पाहा. मायक्रोफोन बंद असल्यास **Settings → Access** उघडा. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
-[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,7 +203,7 @@ Codex मधील [GPT-6.3 Astra](https://developers.openai.com/api/docs/models
 Node.js 24 आणि npm वापरा. Linux वर आधी [डेस्कटॉप साधने](../linux.md) बसवा.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start

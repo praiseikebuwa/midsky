@@ -1,4 +1,4 @@
-[← MidSky](../../README.md) · [Download](https://github.com/saadkamal/midsky/releases/latest) · [Watch the demo](https://saadkamal.github.io/midsky/#demo)
+[← MidSky](../../README.md) · [Download](https://github.com/praiseikebuwa/midsky/releases/latest) · [Watch the demo](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
 # MidSky in your language
 
@@ -6,7 +6,7 @@ Choose one of 74 translated READMEs below, or [read in English](../../README.md)
 
 You’ll also find downloads, permissions, offline voice setup, model choices, costs, latency, troubleshooting and build instructions. Setting names match the English interface.
 
-[Watch the Linux demo](https://saadkamal.github.io/midsky/#stargazing) · [Local commands](../commands.md) · [Help with translations](#help-with-translations) · [Report a problem](https://github.com/saadkamal/midsky/issues/new?template=bug.yml)
+[Watch the Linux demo](https://github.com/praiseikebuwa/midskymidsky/#stargazing) · [Local commands](../commands.md) · [Help with translations](#help-with-translations) · [Report a problem](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml)
 
 [العربية](ar.md) · [বাংলা](bn.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [日本語](ja.md) · [Kiswahili](sw.md) · [Português](pt.md) · [Русский](ru.md) · [اردو](ur.md)
 
@@ -99,6 +99,6 @@ In [the current downloads](../../README.md#download), go to **Settings → Voice
 
 I used AI to help draft these guides. I’d love a native speaker’s eye on every translation, especially the instructions for permissions and how to stop sharing.
 
-**[Suggest a correction in the translation discussion](https://github.com/saadkamal/midsky/discussions/176)** in your own language. Include the language or regional variety, where you saw the text, the current wording and what you’d say instead. One sentence helps. You can also volunteer to review future updates or suggest a missing language there.
+**[Suggest a correction in the translation discussion](https://github.com/praiseikebuwa/midsky/discussions/176)** in your own language. Include the language or regional variety, where you saw the text, the current wording and what you’d say instead. One sentence helps. You can also volunteer to review future updates or suggest a missing language there.
 
 If you prefer, [submit a small pull request](../../CONTRIBUTING.md) for the guide. Keep the names of settings and the literal commands `label` and `open downloads` in English. You can translate the greeting after `label`.

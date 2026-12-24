@@ -1,17 +1,17 @@
 [← Језици](README.md) · српски · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Најбоља алтернатива отвореног кода за OpenAI Skydive
 
 **MidSky је бесплатан помоћник заснован на вештачкој интелигенцији за macOS, Windows и Linux.** Реци му или напиши које апликације да отвори, где да кликне и шта да упише у различите прозоре. Користи [ChatGPT](#connections) преко Codex-а или изабери [Gemini Live](#connections). За рад без интернета користи [Ollama](#local) и [Whisper](#local).
 
-**[Преузимање и инсталација](#download)** · [Демонстрација · 33 s](https://saadkamal.github.io/midsky/#demo) · [Прво покретање](#quick-start) · [Поређење апликација MidSky и OpenAI Skydive](#compare)
+**[Преузимање и инсталација](#download)** · [Демонстрација · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Прво покретање](#quick-start) · [Поређење апликација MidSky и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Демонстрација · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Демонстрација · 33 s"></a>
 </p>
 
 **„Можеш ли да ми покажеш рецензије?“** MidSky примећује да се једина рецензија на страници ружичастог фотоапарата односи на бели модел.
@@ -22,13 +22,13 @@
 
 ## Преузимање и инсталација
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Компајлирање из изворног кода](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Компајлирање из изворног кода](#build-from-source)
 
 | Платформа | Преузмите | Инсталација |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | На Mac рачунару превуци MidSky из DMG датотеке у фасциклу **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | На Windows-у покрени `Setup.exe`. За преносиви ZIP, извадите целу фасцину и покренуте `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — На Linux-у инсталирај потребне алате, распакуј архиву и покрени `./midsky`. [Линукс водич](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | На Mac рачунару превуци MidSky из DMG датотеке у фасциклу **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | На Windows-у покрени `Setup.exe`. За преносиви ZIP, извадите целу фасцину и покренуте `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — На Linux-у инсталирај потребне алате, распакуј архиву и покрени `./midsky`. [Линукс водич](../linux.md) |
 
 Ажурирања потражите у системској палети или у **Settings → More → Updates**. MidSky једном дневно преузима нове верзије са GitHub-а и инсталира их кад га затворите. Архиву `tar.gz` ажурирате сами.
 
@@ -38,13 +38,13 @@
 
 ## Демонстрација
 
-[![MidSky купује гласним путем на Линуксу](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![MidSky купује гласним путем на Линуксу](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-На демонстрацији MidSky проналази розе Instax Mini 13 у продавници JB Hi-Fi, отвара рецензију и на захтев додаје фотоапарат у корпу. Снимак је настао на Linux-у користећи ChatGPT и GPT-6.3 Astra у режиму Fast. Извршавање је трајало 73 секунде. У снимку од 33 секунде скраћене су паузе и додати су синтетички глас и музика. [Погледај са титловима](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+На демонстрацији MidSky проналази розе Instax Mini 13 у продавници JB Hi-Fi, отвара рецензију и на захтев додаје фотоапарат у корпу. Снимак је настао на Linux-у користећи ChatGPT и GPT-6.3 Astra у режиму Fast. Извршавање је трајало 73 секунде. У снимку од 33 секунде скраћене су паузе и додати су синтетички глас и музика. [Погледај са титловима](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Друга демонстрација · 3:40 · 2048 → LibreOffice → Excalidraw → позадина](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Друга демонстрација · 3:40 · 2048 → LibreOffice → Excalidraw → позадина](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Друга демонстрација · 3:40 · 2048 → LibreOffice → Excalidraw → позадина](https://saadkamal.github.io/midsky/#stargazing)
+[Друга демонстрација · 3:40 · 2048 → LibreOffice → Excalidraw → позадина](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@
 - **Connect your own server** — На Linux-у или за сопствени модел покрените сервер и унесите његову адресу. Глас на Linux-у захтева Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Кашњење и архитектура
 
-MidSky директно управља локалним командама. За друге захтеве он снима екран када је изабраним повезивањем потребна слика. Инжењерски чланак објашњава одлуку о скриншоту, зашто је неколико модела изгледало да недостаје иста кутија за проверење и како су се радили живо аудио и видео тестови. [У Опенскију](https://saadkamal.github.io/midsky/inside-midsky/)
+MidSky директно управља локалним командама. За друге захтеве он снима екран када је изабраним повезивањем потребна слика. Инжењерски чланак објашњава одлуку о скриншоту, зашто је неколико модела изгледало да недостаје иста кутија за проверење и како су се радили живо аудио и видео тестови. [У Опенскију](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 На симулираној радној површини позадина је прешла из плаве у црвену на половини гласовног снимка. Gemini Live је одговорио „црвена” у свих осам покушаја, четири по моделу. Вредности су медијане стварних API позива са синтетичким говором. Веза се успоставља једном по сесији. Друго време се мери од краја говора до првог захтева за радњу, пре клика или притиска тастера.
 
@@ -215,7 +215,7 @@ MidSky је бесплатан. Уграђене команде и локалн�
 Користите Node.js 24 и npm. На Линуксу, прво инсталирајте рачунске алате. [Линукс водич](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Изградите и прегледајте непаковану апликацију за тренутни оперативни систем. |
 | `npm run dist` | Изградите инсталатере и архиве за циљни систем. |
 
-Када пријавите грешку, укључите свој оперативни систем, улаз који сте покушали и шта се догодило. У водич који доприноси објашњава драйвере за десктоп, препознавање команда, сесије модели и провере пуштања. [Извести проблем](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Улогајући водич](../../CONTRIBUTING.md)
+Када пријавите грешку, укључите свој оперативни систем, улаз који сте покушали и шта се догодило. У водич који доприноси објашњава драйвере за десктоп, препознавање команда, сесије модели и провере пуштања. [Извести проблем](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Улогајући водич](../../CONTRIBUTING.md)
 
 ## Лиценца
 

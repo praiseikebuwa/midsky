@@ -1,17 +1,17 @@
 [← Jazyky](README.md) · slovenčina · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Najlepšia open source alternatíva k OpenAI Skydive
 
 **MidSky je bezplatný AI asistent pre macOS, Windows a Linux.** Povedzte mu alebo napíšte, ktoré aplikácie má otvoriť, kam má kliknúť a čo má napísať do jednotlivých okien. Vyberte si [ChatGPT](#connections) cez Codex alebo [Gemini Live](#connections). S nástrojmi [Ollama](#local) a [Whisper](#local) môžete pracovať aj bez internetu.
 
-**[Stiahnutie a inštalácia](#download)** · [Ukážka · 33 s](https://saadkamal.github.io/midsky/#demo) · [Prvé spustenie](#quick-start) · [Porovnanie MidSky a OpenAI Skydive](#compare)
+**[Stiahnutie a inštalácia](#download)** · [Ukážka · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Prvé spustenie](#quick-start) · [Porovnanie MidSky a OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Ukážka · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Ukážka · 33 s"></a>
 </p>
 
 **„Môžeš mi ukázať recenzie?“** MidSky si všimne, že jediná recenzia na stránke ružového fotoaparátu sa týka bieleho modelu.
@@ -22,13 +22,13 @@
 
 ## Stiahnutie a inštalácia
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Zostavenie zo zdrojového kódu](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Zostavenie zo zdrojového kódu](#build-from-source)
 
 | Platforma | Stiahnite | Inštalácia |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Na Macu otvorte súbor DMG a presuňte MidSky do priečinka **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Vo Windowse spustite `Setup.exe`. Pre prenosný ZIP vytiahnite celý priečink a spusťte `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — V Linuxe nainštalujte potrebné nástroje, rozbaľte archív a spustite `./midsky`. [Sprievodca Linuxu](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Na Macu otvorte súbor DMG a presuňte MidSky do priečinka **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Vo Windowse spustite `Setup.exe`. Pre prenosný ZIP vytiahnite celý priečink a spusťte `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — V Linuxe nainštalujte potrebné nástroje, rozbaľte archív a spustite `./midsky`. [Sprievodca Linuxu](../linux.md) |
 
 Aktualizácie nájdete v oznamovacej oblasti alebo v **Settings → More → Updates**. MidSky raz denne stiahne z GitHubu nové verzie a nainštaluje ich, keď ho ukončíte. Archív `tar.gz` si aktualizujete sami.
 
@@ -38,13 +38,13 @@ Súbory pre macOS a Windows sú digitálne podpísané. Apple overil aplikáciu 
 
 ## Ukážka
 
-[![MidSky nakupovanie hlasom na Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![MidSky nakupovanie hlasom na Linux](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-V ukážke MidSky nájde ružový fotoaparát Instax Mini 13 v obchode JB Hi-Fi, otvorí recenziu a na požiadanie vloží fotoaparát do košíka. Nahrávka vznikla v Linuxe s ChatGPT a GPT-6.3 Astra v režime Fast. Priebeh trval 73 sekúnd. V 33-sekundovom videu sú vystrihnuté pauzy a pridaný syntetický hlas aj hudba. [Pozrieť s titulkami](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+V ukážke MidSky nájde ružový fotoaparát Instax Mini 13 v obchode JB Hi-Fi, otvorí recenziu a na požiadanie vloží fotoaparát do košíka. Nahrávka vznikla v Linuxe s ChatGPT a GPT-6.3 Astra v režime Fast. Priebeh trval 73 sekúnd. V 33-sekundovom videu sú vystrihnuté pauzy a pridaný syntetický hlas aj hudba. [Pozrieť s titulkami](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](https://saadkamal.github.io/midsky/#stargazing)
+[Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@ Dlhšie požiadavky závisia od modelu. Pre offline hovor použite viacjazyčný
 - **Connect your own server** — V Linuxe alebo pre vlastný model spustite server a zadajte jeho adresu. Hlas v Linuxe potrebuje Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Oneskorenie a architektúra
 
-MidSky sa priamo zaoberá rozpoznanými miestnymi príkazmi. Pri iných žiadostiach zachytáva obrazovku, keď vybrané pripojenie potrebuje obrázok. V inžinierskom článku sa vysvetľuje rozhodnutie o snímaní obrazovky, prečo sa zdá, že niekoľko modelov chýba rovnaká kontrolná schránka a ako boli vykonané živé audio a video testy. [Vo vnútri MidSkyho](https://saadkamal.github.io/midsky/inside-midsky/)
+MidSky sa priamo zaoberá rozpoznanými miestnymi príkazmi. Pri iných žiadostiach zachytáva obrazovku, keď vybrané pripojenie potrebuje obrázok. V inžinierskom článku sa vysvetľuje rozhodnutie o snímaní obrazovky, prečo sa zdá, že niekoľko modelov chýba rovnaká kontrolná schránka a ako boli vykonané živé audio a video testy. [Vo vnútri MidSkyho](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 V simulovanom prostredí sa pozadie zmenilo z modrého na červené v polovici hlasového záznamu. Gemini Live vo všetkých ôsmich pokusoch odpovedal „červené“, po štyrikrát na každý model. Časy sú mediány skutočných volaní API so syntetickou rečou. Pripojenie sa vytvára raz za reláciu. Druhý čas plynie od konca reči po prvú požiadavku na akciu pred kliknutím alebo stlačením klávesu.
 
@@ -215,7 +215,7 @@ Aplikácia, testy a balíky vznikli pomocou [GPT-6.3 Astra](https://developers.o
 Použite Node.js 24 a npm. Na Linux, nainštalujte najprv stolové nástroje. [Sprievodca Linuxu](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Vytvorte a skontrolujte nevybalenú aplikáciu pre súčasný operačný systém. |
 | `npm run dist` | Vytvorte inštalátory a archívy pre cieľový systém. |
 
-Pri hlásení chyby zahrnite svoj operačný systém, vstup, ktorý ste vyskúšali a čo sa stalo. V príspevkovom príručke sa vysvetľujú ovládače stolových počítačov, rozpoznanie príkazov, modelové zasadnutia a kontroly uvoľňovania. [Vyhlásenie problému](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Príspevok pre prispievateľov](../../CONTRIBUTING.md)
+Pri hlásení chyby zahrnite svoj operačný systém, vstup, ktorý ste vyskúšali a čo sa stalo. V príspevkovom príručke sa vysvetľujú ovládače stolových počítačov, rozpoznanie príkazov, modelové zasadnutia a kontroly uvoľňovania. [Vyhlásenie problému](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Príspevok pre prispievateľov](../../CONTRIBUTING.md)
 
 ## Licencia
 

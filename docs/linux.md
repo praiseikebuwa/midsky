@@ -23,7 +23,7 @@ For the tray icon, your desktop needs a status notifier host. To save an API key
 
 ## 2. Install MidSky
 
-Download the Linux x64 AppImage or tar.gz archive and `SHA256SUMS` from [MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12). From your downloads folder, verify the file you downloaded.
+Download the Linux x64 AppImage or tar.gz archive and `SHA256SUMS` from [MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12). From your downloads folder, verify the file you downloaded.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS

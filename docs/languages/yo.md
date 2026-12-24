@@ -1,17 +1,17 @@
 [← Àwọn èdè](README.md) · Yorùbá · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Ètò tó dára jù lọ láti fi rọ́pò OpenAI Skydive tí kóòdù rẹ̀ sì ṣí sí gbogbo ènìyàn
 
 **MidSky jẹ́ olùrànlọ́wọ́ AI ọ̀fẹ́ fún macOS, Windows àti Linux.** Fi ohùn tàbí àkọsílẹ̀ sọ fún un pé kí ó ṣí àwọn ohun èlò, tẹ bọ́tìnì, kí ó sì tẹ ọ̀rọ̀ sí orí àwọn fèrèsé ọ̀tọ̀ọ̀tọ̀. Lo [ChatGPT](#connections) nípasẹ̀ Codex tàbí yan [Gemini Live](#connections). Lo [Ollama](#local) àti [Whisper](#local) láti ṣiṣẹ́ láìsí ìkànnì ayélujára.
 
-**[Ìgbàsílẹ̀](#download)** · [Rírà pẹ̀lú ohùn · 33 s](https://saadkamal.github.io/midsky/#demo) · [Bí a ṣe bẹ̀rẹ̀](#quick-start) · [Ìfiwéra MidSky àti OpenAI Skydive](#compare)
+**[Ìgbàsílẹ̀](#download)** · [Rírà pẹ̀lú ohùn · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Bí a ṣe bẹ̀rẹ̀](#quick-start) · [Ìfiwéra MidSky àti OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Rírà pẹ̀lú ohùn · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Rírà pẹ̀lú ohùn · 33 s"></a>
 </p>
 
 **“Ṣé o lè fi èrò àwọn oníbàárà hàn mí?”** MidSky ṣàkíyèsí pé èrò kan ṣoṣo tó wà lójú ìwé kámẹ́rà aláwọ̀ pọ́ńkì dá lórí èyí tó funfun.
@@ -22,13 +22,13 @@
 
 ## Ìgbàsílẹ̀
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Ètò kọ̀ǹpútà | Ìgbàsílẹ̀ | Fífi sí ẹ̀rọ |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [**DMG**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Ṣí DMG, fa MidSky sí **Applications**. |
-| Windows · x64 · 0.9.12 | [**EXE**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Ṣí `Setup.exe`. Fún ZIP, tú gbogbo àpò fáìlì náà, ṣí `MidSky.exe`. |
-| Linux · x64 · 0.9.12 | [**AppImage**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ, tú àpò fáìlì, ṣiṣẹ́ `./midsky`. Láti ṣiṣẹ́ AppImage (`chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.9.12 | [**DMG**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Ṣí DMG, fa MidSky sí **Applications**. |
+| Windows · x64 · 0.9.12 | [**EXE**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Ṣí `Setup.exe`. Fún ZIP, tú gbogbo àpò fáìlì náà, ṣí `MidSky.exe`. |
+| Linux · x64 · 0.9.12 | [**AppImage**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [**tar.gz**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | Fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ, tú àpò fáìlì, ṣiṣẹ́ `./midsky`. Láti ṣiṣẹ́ AppImage (`chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`). |
 
 A fọwọ́ sí àpò Mac àti Windows. Apple fìdí ètò Mac àti àwòrán disiki rẹ̀ múlẹ̀. X11 ń lo `xdotool`. Fún Omarchy, tẹ̀lé ìtọ́sọ́nà Hyprland fún igi tó máa dúró lókè àti àwọn abuja. Hyprland nílò ìbojú kan tó ń ṣiṣẹ́.
 
@@ -77,13 +77,13 @@ Tẹ **Stop** lórí igi tàbí ní àgbègbè àmì ètò láti parí pínpín 
 
 Nínú fídíò MidSky rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó ṣí àyẹ̀wò àwọn oníbàárà, ó sì fi kámẹ́rà sínú agbọ̀n nígbà tí a ní kó ṣe bẹ́ẹ̀. Ìdánwò Linux pẹ̀lú GPT-6.3 Astra àti **Fast** gba ìṣẹ́jú àáyá 73. A gé ìdúró kúrò, a fi ohùn ìtàn àti orin kún un.
 
-[![Rírà pẹ̀lú ohùn · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![Rírà pẹ̀lú ohùn · 33 s](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[**Rírà pẹ̀lú ohùn · 33 s**](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+[**Rírà pẹ̀lú ohùn · 33 s**](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → àwòrán ẹ̀yìn ojú iṣẹ́ tuntun](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → àwòrán ẹ̀yìn ojú iṣẹ́ tuntun](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → àwòrán ẹ̀yìn ojú iṣẹ́ tuntun**](https://saadkamal.github.io/midsky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → àwòrán ẹ̀yìn ojú iṣẹ́ tuntun**](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 ### Àwọn fèrèsé MidSky
 
@@ -145,7 +145,7 @@ Nínú fídíò MidSky rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó �
 - **Connect your own server** — Lórí Linux, tàbí fún model tìrẹ, bẹ̀rẹ̀ server kí o sì tẹ àdírẹ́sì rẹ̀. Ohùn lórí Linux nílò Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -175,7 +175,7 @@ Ní M3 Max tó ní 48 GB, Whisper tó ti ṣetán béèrè yíyí ojú ìwé l�
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[MidSky](https://saadkamal.github.io/midsky/inside-midsky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
@@ -196,7 +196,7 @@ MidSky jẹ́ ọ̀fẹ́. Àṣẹ àti àwòṣe inú kọ̀ǹpútà kò ná o
 
 ## Ṣíṣe àtúnṣe ìṣòro
 
-Ohùn wà nínú Mac àti Windows. Níbẹ̀, ọ̀rọ̀ rẹ máa ń di ọ̀rọ̀ kíkọ lórí kọ̀ǹpútà rẹ bí o kò bá yí i padà. Nínú ìjíròrò tààrà, ohùn rẹ máa ń lọ sí AI náà. ChatGPT náà máa ń gbọ́ ọ tààrà bí **Turn speech into text on this computer** bá wà ní pípa, bí ó ṣe rí ní ìbẹ̀rẹ̀ lórí Linux. Wo **Settings → Voice** kí o tó sọ̀rọ̀. Bí gbohùngbohùn bá wà ní pípa, ṣí **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Ohùn wà nínú Mac àti Windows. Níbẹ̀, ọ̀rọ̀ rẹ máa ń di ọ̀rọ̀ kíkọ lórí kọ̀ǹpútà rẹ bí o kò bá yí i padà. Nínú ìjíròrò tààrà, ohùn rẹ máa ń lọ sí AI náà. ChatGPT náà máa ń gbọ́ ọ tààrà bí **Turn speech into text on this computer** bá wà ní pípa, bí ó ṣe rí ní ìbẹ̀rẹ̀ lórí Linux. Wo **Settings → Voice** kí o tó sọ̀rọ̀. Bí gbohùngbohùn bá wà ní pípa, ṣí **Settings → Access**. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
 <a id="build-from-source"></a>
 
@@ -207,7 +207,7 @@ A kọ ètò, ìdánwò àti àpò ìfisílẹ̀ pẹ̀lú [GPT-6.3 Astra](https
 Lo Node.js 24 àti npm. Lórí Linux, kọ́kọ́ fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -217,6 +217,6 @@ npm start
 
 ## Ìdásí àti ìwé àṣẹ
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 MidSky jẹ́ iṣẹ́ olómìnira lábẹ́ ìwé àṣẹ MIT. O lè lò ó, yí i padà, tàbí ṣe ẹ̀dà tirẹ̀. Kò nílò àkọọ́lẹ̀ MidSky tàbí olupin àdáni. Àwọn iṣẹ́ àti àwòṣe ẹlòmíràn ní òfin tiwọn. Ẹ̀tọ́ ẹ̀dà 2026 Saad Kamal àti àwọn olùkópa MidSky.

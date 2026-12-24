@@ -1,6 +1,6 @@
-# [![Where the milliseconds go in MidSky](cover.png)](https://saadkamal.github.io/midsky/inside-midsky/)
+# [![Where the milliseconds go in MidSky](cover.png)](https://github.com/praiseikebuwa/midsky.gitinside-midsky/)
 
-**[Read the interactive article →](https://saadkamal.github.io/midsky/inside-midsky/)** &nbsp; · &nbsp; [Explore the 35 predictions](https://saadkamal.github.io/midsky/inside-midsky/#try-title)
+**[Read the interactive article →](https://github.com/praiseikebuwa/midsky.gitinside-midsky/)** &nbsp; · &nbsp; [Explore the 35 predictions](https://github.com/praiseikebuwa/midsky.gitinside-midsky/#try-title)
 
 *Saad Kamal · December 15, 2026 · MidSky 0.6.0*
 
@@ -8,7 +8,7 @@ Say **“Scroll down.”** Now say **“Point to the mute button.”**
 
 They sound like equally small requests. On my Mac, the first one took about a third of a second after I stopped talking. The second needs a picture. When I timed that part separately on seven controls in MidSky’s own interface, even the quickest local model I tried took over a second.
 
-That difference changed how I built [MidSky](https://github.com/saadkamal/midsky), an open-source app for controlling a Mac, Windows or Linux desktop by voice or text. Before I send anything to a model, I want to know whether the computer already has enough information to do the job.
+That difference changed how I built [MidSky](https://github.com/praiseikebuwa/midsky), an open-source app for controlling a Mac, Windows or Linux desktop by voice or text. Before I send anything to a model, I want to know whether the computer already has enough information to do the job.
 
 I got interested in this after watching [OpenAI’s Skydive demo](https://openai.com/index/meet-skydive/). The part I kept coming back to was the timing. If a menu opens while I’m still describing what I want, can the assistant see the new choices? And if I reach for the mouse halfway through, will it get out of my way?
 
@@ -24,7 +24,7 @@ Here’s the whole action MidSky prepares for “scroll down” on a local voice
 { "action": "scroll", "dy": 600 }
 ```
 
-For a typed command, the [command parser](https://github.com/saadkamal/midsky/blob/v0.6.0/app/commands.js) can produce that object immediately. For local speech, Whisper transcribes the audio first. Once the transcript matches a built-in command, we’re done with the model work. No screenshot. No second request. The same trick works for “open calculator.”
+For a typed command, the [command parser](https://github.com/praiseikebuwa/midsky/blob/v0.6.0/app/commands.js) can produce that object immediately. For local speech, Whisper transcribes the audio first. Once the transcript matches a built-in command, we’re done with the model work. No screenshot. No second request. The same trick works for “open calculator.”
 
 “Point to the mute button” needs a picture. Even if I know you’re on a call, I don’t know which app you’re using, where the toolbar is, or whether the little microphone is visible. On the Ollama and Studio connections, that wording asks for one pair of coordinates. MidSky puts a label there. The model can’t turn that particular request into a click.
 
@@ -32,21 +32,21 @@ For a typed command, the [command parser](https://github.com/saadkamal/midsky/bl
 
 ### What happens inside the app
 
-The bar is a small Electron window. Its renderer handles the input, microphone and screen capture. The [preload bridge](https://github.com/saadkamal/midsky/blob/v0.6.0/app/preload.js) limits which messages it can exchange with the main process. The [main process](https://github.com/saadkamal/midsky/blob/v0.6.0/app/main.js) owns the session, reads saved keys, selects a provider and decides when to run actions. A separate transparent window draws labels, boxes and lines.
+The bar is a small Electron window. Its renderer handles the input, microphone and screen capture. The [preload bridge](https://github.com/praiseikebuwa/midsky/blob/v0.6.0/app/preload.js) limits which messages it can exchange with the main process. The [main process](https://github.com/praiseikebuwa/midsky/blob/v0.6.0/app/main.js) owns the session, reads saved keys, selects a provider and decides when to run actions. A separate transparent window draws labels, boxes and lines.
 
 I use one coordinate system across providers. The top left is `[0, 0]` and the bottom right is `[1000, 1000]`. A point halfway across and a quarter of the way down is `[500, 250]`, whatever the screenshot resolution. MidSky maps that back to the primary display and handles OS scaling before it moves the pointer.
 
-The last few inches are platform-specific. [Mac and Windows](https://github.com/saadkamal/midsky/blob/v0.6.0/app/native.js) use native input APIs through Koffi. [Linux](https://github.com/saadkamal/midsky/blob/v0.6.0/app/linux.js) uses `xdotool` on X11. On [Omarchy](https://github.com/saadkamal/midsky/blob/main/docs/linux.md), the Hyprland integration uses `grim` for capture and compositor commands for input. I’d stick to one active display there.
+The last few inches are platform-specific. [Mac and Windows](https://github.com/praiseikebuwa/midsky/blob/v0.6.0/app/native.js) use native input APIs through Koffi. [Linux](https://github.com/praiseikebuwa/midsky/blob/v0.6.0/app/linux.js) uses `xdotool` on X11. On [Omarchy](https://github.com/praiseikebuwa/midsky/blob/main/docs/linux.md), the Hyprland integration uses `grim` for capture and compositor commands for input. I’d stick to one active display there.
 
 The bar itself caused one of the most annoying bugs. It could cover the very button I wanted to click. MidSky now checks whether the target overlaps the unfocused bar, hides it if necessary and brings it back without stealing focus. The tray still has Stop. Spending 35 ms letting the bar disappear is a good trade if it means the click lands in the right window.
 
 ## How I timed “scroll down”
 
-**December 16 update.** I now start Whisper during the pause and check when the page actually moves. On my Mac, the median was **266 ms** with ChatGPT connected and **267 ms** with Whisper alone. [See the new setup and the raw scroll timings](https://github.com/saadkamal/midsky/blob/main/docs/fast-voice.md). The earlier test below stopped when MidSky requested a scroll.
+**December 16 update.** I now start Whisper during the pause and check when the page actually moves. On my Mac, the median was **266 ms** with ChatGPT connected and **267 ms** with Whisper alone. [See the new setup and the raw scroll timings](https://github.com/praiseikebuwa/midsky/blob/main/docs/fast-voice.md). The earlier test below stopped when MidSky requested a scroll.
 
 I used an Apple M3 Max with 48 GB of unified memory, macOS 27.2.1 and a synthetic voice. I fed the same recording through the real local client at speaking speed. Instead of scrolling a real page, the test recorded the action that would have gone to the desktop driver. That let me check the direction, amount and number of screenshots on every trial.
 
-The audio worklet delivers 20 ms blocks. The [speech detector](https://github.com/saadkamal/midsky/blob/v0.6.0/app/speech.js) keeps a short prefix so it doesn’t lose the first syllable. On the local route, 13 quiet blocks end the utterance. That means **260 ms of the wait is deliberate**. It gives you a moment to pause without splitting your sentence.
+The audio worklet delivers 20 ms blocks. The [speech detector](https://github.com/praiseikebuwa/midsky/blob/v0.6.0/app/speech.js) keeps a short prefix so it doesn’t lose the first syllable. On the local route, 13 quiet blocks end the utterance. That means **260 ms of the wait is deliberate**. It gives you a moment to pause without splitting your sentence.
 
 | Local Whisper test | First command | Next five commands, in order | Warm median |
 | --- | ---: | --- | ---: |
@@ -55,13 +55,13 @@ The audio worklet delivers 20 ms blocks. The [speech detector](https://github.co
 
 All twelve requests produced the expected scroll, and all twelve used zero frames. In the first run, subtracting the pause from the warm median leaves about 109 ms for everything else, including encoding the WAV, transcription and dispatch. A faster language model wouldn’t save any of those 260 ms.
 
-For a lower bound on the UI work, I had the test submit `label Hello` once, then send another 20 labels with the bar warm. The median from submission to the overlay text changing was **7.7 ms**, with **10.1 ms at the 95th percentile**. That clock stops in the window’s document. The display still has to refresh. [See all 20 samples](https://github.com/saadkamal/midsky/blob/main/docs/benchmarks/overlay.jsonl).
+For a lower bound on the UI work, I had the test submit `label Hello` once, then send another 20 labels with the bar warm. The median from submission to the overlay text changing was **7.7 ms**, with **10.1 ms at the 95th percentile**. That clock stops in the window’s document. The display still has to refresh. [See all 20 samples](https://github.com/praiseikebuwa/midsky/blob/main/docs/benchmarks/overlay.jsonl).
 
 ## Can a model keep up with a changing screen?
 
 [Skydive](https://learn.chatgpt.com/docs/features/skydive) keeps receiving video and audio while it acts. I couldn’t find a public OpenAI API that exposes that same desktop session. The [computer use API](https://developers.openai.com/api/docs/guides/tools-computer-use) lets a developer build a loop that takes screenshots and performs actions. Signing into ChatGPT through Codex gives MidSky a way to send a voice clip and screenshot after a pause.
 
-**Gemini Live** gets closer to what I wanted to test. A WebSocket carries audio throughout the session. A separate [screen loop](https://github.com/saadkamal/midsky/blob/v0.6.0/app/gemini.js) samples the primary screen, skips identical background images and allows only one capture at a time. While an action runs, audio and screen updates can keep flowing.
+**Gemini Live** gets closer to what I wanted to test. A WebSocket carries audio throughout the session. A separate [screen loop](https://github.com/praiseikebuwa/midsky/blob/v0.6.0/app/gemini.js) samples the primary screen, skips identical background images and allows only one capture at a time. While an action runs, audio and screen updates can keep flowing.
 
 There’s a catch. [Google limits the video stream to one frame per second](https://aistudio.google.com/docs/live-api/capabilities#send-video). A menu could open and close between two samples. Asking the browser for 24 frames a second locally doesn’t change what the model receives.
 
@@ -80,7 +80,7 @@ I ran four fresh sessions per route. All eight action requests said **red**. Non
 
 Connection time starts when MidSky opens the session and ends when the provider says it’s ready. The second clock starts with the last audio block in the clip and stops at the first validated action request. It excludes the click, the receiving app’s response and the final text reply.
 
-The slowest part of the first OpenRouter interaction was connecting. Keeping a session open means the next command skips that step. It also means the mic and screen stay shared through silence. At the [rates and workload I used](https://github.com/saadkamal/midsky/blob/main/docs/costs.md), ten minutes of Gemini Live sharing per hour came to about **$0.63**. Leaving it on for the whole hour came to **$3.08**, with the same 30 commands. Those are estimates.
+The slowest part of the first OpenRouter interaction was connecting. Keeping a session open means the next command skips that step. It also means the mic and screen stay shared through silence. At the [rates and workload I used](https://github.com/praiseikebuwa/midsky/blob/main/docs/costs.md), ten minutes of Gemini Live sharing per hour came to about **$0.63**. Leaving it on for the whole hour came to **$3.08**, with the same 30 commands. Those are estimates.
 
 I wouldn’t pick a winner from four calls apiece, especially with different models. And [OpenAI’s own test](https://openai.com/index/meet-skydive/) starts when something new appears and ends with a click. My clock starts and stops at different events. I can’t use these numbers to claim MidSky matches that speed.
 
@@ -108,9 +108,9 @@ The timer includes checking the local server and model, sending the request, gen
 
 I’d start with **Qwen3-VL 2B** for this job. That’s why it’s the new Ollama default. Gemma 3 finished quickly too, but six of its seven points were outside the target. I’d hesitate to turn any of these scores into a prediction about someone else’s apps. Seven controls in the same interface is a small test.
 
-I also tried shrinking the screenshots. At 480 pixels on the long edge, the 2B model lost one of the seven targets and took 1.92 seconds at the median. Different system load and JPEG encoding make it hard to isolate the cause. I left the original images in the benchmark. [See the smaller-image trials and repeat runs](https://github.com/saadkamal/midsky/blob/main/docs/benchmarks/README.md).
+I also tried shrinking the screenshots. At 480 pixels on the long edge, the 2B model lost one of the seven targets and took 1.92 seconds at the median. Different system load and JPEG encoding make it hard to isolate the cause. I left the original images in the benchmark. [See the smaller-image trials and repeat runs](https://github.com/praiseikebuwa/midsky/blob/main/docs/benchmarks/README.md).
 
-### Four models missed the same checkbox. Or so I thought.
+### Four models missed the same checkbox. Or so I thought
 
 The first results said 6/7 for every Qwen model. Every one missed **Slower mouse movement**. When I looked at the coordinates, the answers were almost on top of each other. That seemed worth checking.
 
@@ -120,15 +120,15 @@ The 2B model returned `[894, 634]`. On the 960 × 1070 image, that’s pixel `[8
 
 I measured the checkbox again in Electron and checked that the new capture matched the original PNG byte for byte. The top was at **664.44 pixels**. My scoring box started at **694**. I’d put the target about 30 pixels too low.
 
-The four points were inside the actual checkbox. I fixed the [scorer](https://github.com/saadkamal/midsky/blob/main/scripts/pointing.js), kept the [original responses and flags](https://github.com/saadkamal/midsky/tree/main/docs/benchmarks), and rescored the saved points. No model got a second guess. Gemma’s score stayed at 1/7. You can check the correction with `npm run results`.
+The four points were inside the actual checkbox. I fixed the [scorer](https://github.com/praiseikebuwa/midsky/blob/main/scripts/pointing.js), kept the [original responses and flags](https://github.com/praiseikebuwa/midsky/tree/main/docs/benchmarks), and rescored the saved points. No model got a second guess. Gemma’s score stayed at 1/7. You can check the correction with `npm run results`.
 
-[Inspect all 35 predictions on the original screenshots in the interactive edition →](https://saadkamal.github.io/midsky/inside-midsky/#try-title)
+[Inspect all 35 predictions on the original screenshots in the interactive edition →](https://github.com/praiseikebuwa/midsky.gitinside-midsky/#try-title)
 
 <!-- explorer -->
 
 ## Can one local model listen and watch?
 
-**MiniCPM-o 4.5 can.** I added a local server to [MonstarX Studio](https://github.com/saadkamal/monstarx-studio/blob/main/docs/midsky.md) that accepts a second of 16 kHz microphone audio and one JPEG at a time. It keeps receiving input while it answers. You don’t need Whisper or another language model for this mode.
+**MiniCPM-o 4.5 can.** I added a local server to [MonstarX Studio](https://github.com/praiseikebuwa/monstarx-studio/blob/main/docs/midsky.md) that accepts a second of 16 kHz microphone audio and one JPEG at a time. It keeps receiving input while it answers. You don’t need Whisper or another language model for this mode.
 
 I asked “What color is the big circle now?” and changed the circle two seconds into the question. In each session I ran six eight-second trials with a mix of red, green and blue. The timer started at the last voiced 20 ms block and stopped at the first nonempty text. The wait for the next one-second packet counts.
 
@@ -151,7 +151,7 @@ When a model is deciding what to do, MidSky watches for the user taking control.
 
 There’s a race here. A request might already be on the way back when I press Stop. Closing a socket alone doesn’t help if the reply has already arrived. MidSky advances a session counter on cancellation. Pending work checks the counter again after waits. A screenshot that finishes late or a tool result from an old turn can then be discarded.
 
-Before running a model’s batch, MidSky checks the whole list against the allowed desktop actions. Eight actions is the limit per batch. Validation catches an unknown action or an out-of-range coordinate. A valid coordinate can still belong to the wrong button. I keep private windows closed and watch the session. Stop can prevent pending actions, but it can’t undo a keystroke that already landed. [Privacy and safety notes](https://github.com/saadkamal/midsky/blob/main/SECURITY.md)
+Before running a model’s batch, MidSky checks the whole list against the allowed desktop actions. Eight actions is the limit per batch. Validation catches an unknown action or an out-of-range coordinate. A valid coordinate can still belong to the wrong button. I keep private windows closed and watch the session. Stop can prevent pending actions, but it can’t undo a keystroke that already landed. [Privacy and safety notes](https://github.com/praiseikebuwa/midsky/blob/main/SECURITY.md)
 
 ## The test I want to run next
 
@@ -161,7 +161,7 @@ Until then, my favorite result is still the recipe. I can say “scroll down,”
 
 ### Try it on your machine
 
-[Download MidSky](https://github.com/saadkamal/midsky/releases/latest) · [Set up a local model](https://github.com/saadkamal/midsky/blob/main/docs/local.md) · [Read the test methods](https://github.com/saadkamal/midsky/blob/main/docs/latency.md)
+[Download MidSky](https://github.com/praiseikebuwa/midsky/releases/latest) · [Set up a local model](https://github.com/praiseikebuwa/midsky/blob/main/docs/local.md) · [Read the test methods](https://github.com/praiseikebuwa/midsky/blob/main/docs/latency.md)
 
 From a checkout with Node.js 24, the first three commands below work without a model. The fourth needs a graphical session. The remaining commands need their respective local servers. The speech fixtures use macOS `say` and `afconvert`.
 
@@ -176,4 +176,4 @@ npm run test:local -- studio
 npm run test:local -- minicpm
 ```
 
-The [Gemini tests](https://github.com/saadkamal/midsky/blob/main/docs/latency.md#run-it-yourself) make billable calls. For the local tests you can leave your API keys unset. If you try a different machine, I’d love to see the model, memory, first run, warm runs and misses together. [Share a result on GitHub](https://github.com/saadkamal/midsky/issues).
+The [Gemini tests](https://github.com/praiseikebuwa/midsky/blob/main/docs/latency.md#run-it-yourself) make billable calls. For the local tests you can leave your API keys unset. If you try a different machine, I’d love to see the model, memory, first run, warm runs and misses together. [Share a result on GitHub](https://github.com/praiseikebuwa/midsky/issues).

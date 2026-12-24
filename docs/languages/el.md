@@ -1,17 +1,17 @@
 [← Γλώσσες](README.md) · Ελληνικά · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — Η καλύτερη εναλλακτική λύση ανοιχτού κώδικα για το OpenAI Skydive
 
 **Το MidSky είναι ένας δωρεάν βοηθός τεχνητής νοημοσύνης για macOS, Windows και Linux.** Ζητήστε του με τη φωνή σας ή γραπτώς να ανοίξει εφαρμογές, να κάνει κλικ και να πληκτρολογήσει σε διαφορετικά παράθυρα. Επιλέξτε [ChatGPT](#connections) μέσω Codex ή [Gemini Live](#connections). Για χρήση χωρίς σύνδεση στο διαδίκτυο, επιλέξτε [Ollama](#local) και [Whisper](#local).
 
-**[Λήψη και εγκατάσταση](#download)** · [Επίδειξη · 33 s](https://saadkamal.github.io/midsky/#demo) · [Πρώτη εκκίνηση](#quick-start) · [Σύγκριση MidSky και OpenAI Skydive](#compare)
+**[Λήψη και εγκατάσταση](#download)** · [Επίδειξη · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Πρώτη εκκίνηση](#quick-start) · [Σύγκριση MidSky και OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Επίδειξη · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Επίδειξη · 33 s"></a>
 </p>
 
 **«Μπορείς να μου δείξεις τις κριτικές;»** Το MidSky εντοπίζει τη μοναδική κριτική στη σελίδα της ροζ φωτογραφικής μηχανής και επισημαίνει ότι αφορά το λευκό μοντέλο.
@@ -22,13 +22,13 @@
 
 ## Λήψη και εγκατάσταση
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Μεταγλώττιση από τον πηγαίο κώδικα](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Μεταγλώττιση από τον πηγαίο κώδικα](#build-from-source)
 
 | Πλατφόρμα | Κατεβάστε | Εγκατάσταση |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Σε Mac, σύρετε το MidSky από το DMG στο **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Στα Windows εκτελέστε το `Setup.exe`. Για το φορητό ZIP, αφαιρέστε ολόκληρο το φάκελο και ξεκινήστε `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Στο Linux εγκαταστήστε τα εργαλεία, αποσυμπιέστε το αρχείο και εκτελέστε το `./midsky`. [Οδηγός Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Σε Mac, σύρετε το MidSky από το DMG στο **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Στα Windows εκτελέστε το `Setup.exe`. Για το φορητό ZIP, αφαιρέστε ολόκληρο το φάκελο και ξεκινήστε `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Στο Linux εγκαταστήστε τα εργαλεία, αποσυμπιέστε το αρχείο και εκτελέστε το `./midsky`. [Οδηγός Linux](../linux.md) |
 
 Βρείτε ενημερώσεις από την περιοχή ειδοποιήσεων ή στο **Settings → More → Updates**. Το MidSky κατεβάζει νέες εκδόσεις από το GitHub μία φορά την ημέρα και τις εγκαθιστά όταν το κλείνετε. Το `tar.gz` το ενημερώνετε εσείς.
 
@@ -38,13 +38,13 @@
 
 ## Επίδειξη
 
-[![MidSky ψώνια με φωνή στο Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![MidSky ψώνια με φωνή στο Linux](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-Στην επίδειξη το MidSky βρίσκει μια ροζ Instax Mini 13 στο JB Hi-Fi, ανοίγει μια κριτική και προσθέτει την κάμερα στο καλάθι όταν του ζητηθεί. Η εγγραφή έγινε σε Linux με ChatGPT και GPT-6.3 Astra σε λειτουργία Fast. Η εκτέλεση κράτησε 73 δευτερόλεπτα. Το βίντεο των 33 δευτερολέπτων περικόπτει τις παύσεις και περιλαμβάνει συνθετική αφήγηση και μουσική. [Δείτε με υπότιτλους](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+Στην επίδειξη το MidSky βρίσκει μια ροζ Instax Mini 13 στο JB Hi-Fi, ανοίγει μια κριτική και προσθέτει την κάμερα στο καλάθι όταν του ζητηθεί. Η εγγραφή έγινε σε Linux με ChatGPT και GPT-6.3 Astra σε λειτουργία Fast. Η εκτέλεση κράτησε 73 δευτερόλεπτα. Το βίντεο των 33 δευτερολέπτων περικόπτει τις παύσεις και περιλαμβάνει συνθετική αφήγηση και μουσική. [Δείτε με υπότιτλους](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](https://saadkamal.github.io/midsky/#stargazing)
+[Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@
 - **Connect your own server** — Σε Linux ή για δικό σας μοντέλο, ξεκινήστε έναν διακομιστή και γράψτε τη διεύθυνσή του. Η φωνή σε Linux χρειάζεται το Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Χρόνοι απόκρισης και αρχιτεκτονική
 
-Ο MidSky χειρίζεται άμεσα αναγνωρισμένες τοπικές εντολές. Για άλλα αιτήματα καταγράφει την οθόνη όταν η επιλεγμένη σύνδεση χρειάζεται μια εικόνα. Το άρθρο μηχανικής εξηγεί την απόφαση λήψης οθόνης, γιατί πολλά μοντέλα φάνηκαν να χάνουν το ίδιο κουτί ελέγχου και πώς διεξήχθησαν οι ζωντανές δοκιμές ήχου και βίντεο. [Μέσα στο MidSky](https://saadkamal.github.io/midsky/inside-midsky/)
+Ο MidSky χειρίζεται άμεσα αναγνωρισμένες τοπικές εντολές. Για άλλα αιτήματα καταγράφει την οθόνη όταν η επιλεγμένη σύνδεση χρειάζεται μια εικόνα. Το άρθρο μηχανικής εξηγεί την απόφαση λήψης οθόνης, γιατί πολλά μοντέλα φάνηκαν να χάνουν το ίδιο κουτί ελέγχου και πώς διεξήχθησαν οι ζωντανές δοκιμές ήχου και βίντεο. [Μέσα στο MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Στην προσομοίωση το φόντο άλλαξε από μπλε σε κόκκινο στη μέση της ηχογράφησης. Τα δύο μοντέλα Gemini Live απάντησαν «κόκκινο» και στις οκτώ δοκιμές, τέσσερις ανά μοντέλο. Οι χρόνοι είναι διάμεσοι από πραγματικές κλήσεις API με συνθετική ομιλία. Η σύνδεση γίνεται μία φορά ανά συνεδρία. Ο δεύτερος χρόνος μετρά από το τέλος της ομιλίας έως το πρώτο αίτημα ενέργειας, πριν από κλικ ή πάτημα πλήκτρου.
 
@@ -215,7 +215,7 @@ npm run midsky -- whisper
 Χρησιμοποιήστε Node.js 24 και npm. Στο Linux, εγκαταστήστε πρώτα τα εργαλεία γραφείου. [Οδηγός Linux](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Κατασκευάστε και ελέγξτε μια μη συσκευασμένη εφαρμογή για το τρέχον λειτουργικό σύστημα. |
 | `npm run dist` | Κατασκευάστε εγκαταστάσεις και αρχεία για το σύστημα στόχου. |
 
-Όταν αναφέρετε ένα σφάλμα, συμπεριλάβετε το λειτουργικό σας σύστημα, την είσοδο που δοκίμασες και τι συνέβη. Ο οδηγός συνεισφοράς εξηγεί τους οδηγούς γραφείου, την αναγνώριση εντολών, τις συνεδρίες μοντέλου και τους ελέγχους κυκλοφορίας. [Αναφορά ζητήματος](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Οδηγός συνεισφοράς](../../CONTRIBUTING.md)
+Όταν αναφέρετε ένα σφάλμα, συμπεριλάβετε το λειτουργικό σας σύστημα, την είσοδο που δοκίμασες και τι συνέβη. Ο οδηγός συνεισφοράς εξηγεί τους οδηγούς γραφείου, την αναγνώριση εντολών, τις συνεδρίες μοντέλου και τους ελέγχους κυκλοφορίας. [Αναφορά ζητήματος](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Οδηγός συνεισφοράς](../../CONTRIBUTING.md)
 
 ## Άδεια χρήσης
 

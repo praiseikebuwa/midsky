@@ -14,8 +14,8 @@ const [heading, , byline, first, ...sections] = content.trim().split(/\n\n/);
 const title = heading.match(/!\[([^\]]+)\]\(cover\.png\)/)?.[1];
 if (!title) throw Error("Use the article title as the cover alt text.");
 const date = byline.replaceAll("*", "");
-const repo = "https://github.com/saadkamal/midsky";
-const base = "https://saadkamal.github.io/midsky/";
+const repo = "https://github.com/praiseikebuwa/midsky";
+const base = "https://github.com/praiseikebuwa/midskymidsky/";
 const url = base + "inside-midsky/";
 const { Resvg } = require("@resvg/resvg-js");
 // GitHub renders Markdown with its own styles. Reuse the site's illustration
@@ -123,7 +123,7 @@ save(
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="post.css">
 <script defer src="explorer.js"></script>
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, author: { "@type": "Person", name: "Saad Kamal", url: "https://github.com/saadkamal" }, datePublished: "2026-12-15", image: url + "cover.png", url, mainEntityOfPage: url })}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, author: { "@type": "Person", name: "Saad Kamal", url: "https://github.com/praiseikebuwa" }, datePublished: "2026-12-15", image: url + "cover.png", url, mainEntityOfPage: url })}</script>
 </head>
 <body>
 <header>

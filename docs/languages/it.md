@@ -1,17 +1,17 @@
 [← Lingue](README.md) · italiano · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — La migliore alternativa open source a OpenAI Skydive
 
 **MidSky è un agente IA gratuito per macOS, Windows e Linux.** Chiedigli a voce o per iscritto di aprire app, fare clic e digitare in finestre diverse. Usa [ChatGPT](#connections) tramite Codex o scegli [Gemini Live](#connections). Con [Ollama](#local) e [Whisper](#local) puoi lavorare anche offline.
 
-**[Download e installazione](#download)** · [Dimostrazione · 33 s](https://saadkamal.github.io/midsky/#demo) · [Primo avvio](#quick-start) · [MidSky e OpenAI Skydive a confronto](#compare)
+**[Download e installazione](#download)** · [Dimostrazione · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [Primo avvio](#quick-start) · [MidSky e OpenAI Skydive a confronto](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Dimostrazione · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="Dimostrazione · 33 s"></a>
 </p>
 
 **«Mi mostri le recensioni?»** MidSky trova una sola recensione nella pagina della fotocamera rosa e segnala che riguarda il modello bianco.
@@ -22,13 +22,13 @@
 
 ## Download e installazione
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Compilazione da codice sorgente](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Compilazione da codice sorgente](#build-from-source)
 
 | Piattaforma | Scarica | Installazione |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Su Mac, trascina MidSky dal DMG in **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Su Windows, avvia `Setup.exe`. Per il ZIP portatile, estrarre l'intera cartella e avviare `MidSky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Su Linux, installa gli strumenti necessari, estrai l’archivio ed esegui `./midsky`. [Guida Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | Su Mac, trascina MidSky dal DMG in **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Su Windows, avvia `Setup.exe`. Per il ZIP portatile, estrarre l'intera cartella e avviare `MidSky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | **AppImage** — `chmod +x MidSky-0.9.12-linux-x64.AppImage` → `./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** — Su Linux, installa gli strumenti necessari, estrai l’archivio ed esegui `./midsky`. [Guida Linux](../linux.md) |
 
 Cerca gli aggiornamenti dalla barra di sistema o in **Settings → More → Updates**. MidSky scarica le nuove versioni da GitHub una volta al giorno e le installa quando lo chiudi. Il `tar.gz` lo aggiorni tu.
 
@@ -38,13 +38,13 @@ I file per macOS e Windows sono firmati digitalmente. Apple ha autenticato l’a
 
 ## Dimostrazione
 
-[![MidSky shopping per voce su Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![MidSky shopping per voce su Linux](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-Nella dimostrazione, MidSky trova una Instax Mini 13 rosa su JB Hi-Fi, apre una recensione e aggiunge la macchina fotografica al carrello quando gli viene chiesto. La registrazione è stata fatta su Linux con ChatGPT e GPT-6.3 Astra in modalità Fast. L’esecuzione è durata 73 secondi. Nel video di 33 secondi sono state tagliate le pause e aggiunti una voce sintetica e un accompagnamento musicale. [Guarda con i sottotitoli](https://saadkamal.github.io/midsky/#demo) · [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+Nella dimostrazione, MidSky trova una Instax Mini 13 rosa su JB Hi-Fi, apre una recensione e aggiunge la macchina fotografica al carrello quando gli viene chiesto. La registrazione è stata fatta su Linux con ChatGPT e GPT-6.3 Astra in modalità Fast. L’esecuzione è durata 73 secondi. Nel video di 33 secondi sono state tagliate le pause e aggiunti una voce sintetica e un accompagnamento musicale. [Guarda con i sottotitoli](https://github.com/praiseikebuwa/midskymidsky/#demo) · [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![Seconda dimostrazione · 3:40 · 2048 → LibreOffice → Excalidraw → sfondo](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Seconda dimostrazione · 3:40 · 2048 → LibreOffice → Excalidraw → sfondo](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[Seconda dimostrazione · 3:40 · 2048 → LibreOffice → Excalidraw → sfondo](https://saadkamal.github.io/midsky/#stargazing)
+[Seconda dimostrazione · 3:40 · 2048 → LibreOffice → Excalidraw → sfondo](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -144,7 +144,7 @@ Le richieste più lunghe dipendono dal modello. Per il discorso offline utilizza
 - **Connect your own server** — Su Linux, o per un tuo modello, avvia un server e inserisci il suo indirizzo. Su Linux la voce richiede Whisper.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -156,7 +156,7 @@ npm run midsky -- whisper
 
 ## Latenza e architettura
 
-MidSky gestisce direttamente i comandi locali riconosciuti. Per altre richieste cattura lo schermo quando la connessione scelta ha bisogno di un'immagine. L'articolo di ingegneria spiega la decisione dello screenshot, perché diversi modelli sembravano perdere la stessa casella di controllo e come venivano eseguiti i test audio e video dal vivo. [All'interno di MidSky](https://saadkamal.github.io/midsky/inside-midsky/)
+MidSky gestisce direttamente i comandi locali riconosciuti. Per altre richieste cattura lo schermo quando la connessione scelta ha bisogno di un'immagine. L'articolo di ingegneria spiega la decisione dello screenshot, perché diversi modelli sembravano perdere la stessa casella di controllo e come venivano eseguiti i test audio e video dal vivo. [All'interno di MidSky](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 In un desktop simulato, lo sfondo è passato da blu a rosso a metà della registrazione vocale. Gemini Live ha risposto «rosso» in tutte e otto le prove, quattro per modello. I tempi sono mediane di chiamate API reali con voce sintetica. La connessione si apre una volta per sessione. Il secondo tempo va dalla fine del parlato alla prima richiesta di azione, prima del clic o della pressione di un tasto.
 
@@ -215,7 +215,7 @@ L’app, i test e i pacchetti sono stati realizzati con [GPT-6.3 Astra](https://
 Utilizzare Node.js 24 e npm. Su Linux, installa prima gli strumenti desktop. [Guida Linux](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Costruire e controllare un'app non confezionata per il sistema operativo corrente. |
 | `npm run dist` | Costruire installatori e archivi per il sistema bersaglio. |
 
-Quando segnala un bug, include il tuo sistema operativo, l'ingresso che hai provato e cosa è successo. La guida contribuente spiega i driver desktop, il riconoscimento dei comandi, le sessioni di modello e i controlli di rilascio. [Segnalare un problema](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) · [Guida per i contribuenti](../../CONTRIBUTING.md)
+Quando segnala un bug, include il tuo sistema operativo, l'ingresso che hai provato e cosa è successo. La guida contribuente spiega i driver desktop, il riconoscimento dei comandi, le sessioni di modello e i controlli di rilascio. [Segnalare un problema](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) · [Guida per i contribuenti](../../CONTRIBUTING.md)
 
 ## Licenza
 

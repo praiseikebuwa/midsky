@@ -1,17 +1,17 @@
 [← ഭാഷകൾ](README.md) · മലയാളം · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="../social.png" width="600" alt="MidSky"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/"><img src="../social.png" width="600" alt="MidSky"></a>
 </p>
 
 # MidSky — OpenAI Skydive-നുള്ള ഏറ്റവും മികച്ച ഓപ്പൺ സോഴ്സ് ബദൽ
 
 **macOS, Windows, Linux എന്നിവയ്ക്കുള്ള സൗജന്യ AI സഹായിയാണ് MidSky.** ആപ്പുകൾ തുറക്കാനും പല വിൻഡോകളിൽ ക്ലിക്ക് ചെയ്യാനും ടൈപ്പ് ചെയ്യാനും ശബ്ദത്തിലൂടെയോ എഴുത്തിലൂടെയോ ആവശ്യപ്പെടാം. Codex വഴി [ChatGPT](#connections) ഉപയോഗിക്കാം അല്ലെങ്കിൽ [Gemini Live](#connections) തിരഞ്ഞെടുക്കാം. ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കാൻ [Ollama](#local), [Whisper](#local) എന്നിവ ഉപയോഗിക്കുക.
 
-**[ഡൗൺലോഡ്](#download)** · [സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s](https://saadkamal.github.io/midsky/#demo) · [വേഗത്തിൽ തുടങ്ങാം](#quick-start) · [MidSky യും OpenAI Skydive ഉം തമ്മിലുള്ള താരതമ്യം](#compare)
+**[ഡൗൺലോഡ്](#download)** · [സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s](https://github.com/praiseikebuwa/midskymidsky/#demo) · [വേഗത്തിൽ തുടങ്ങാം](#quick-start) · [MidSky യും OpenAI Skydive ഉം തമ്മിലുള്ള താരതമ്യം](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="../demo/midsky.gif" width="640" alt="സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s"></a>
+  <a href="https://github.com/praiseikebuwa/midskymidsky/#demo"><img src="../demo/midsky.gif" width="640" alt="സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s"></a>
 </p>
 
 **“റിവ്യൂകൾ കാണിക്കാമോ?”** പിങ്ക് ക്യാമറയുടെ പേജിലെ ഒരേയൊരു റിവ്യൂ വെള്ള മോഡലിനെക്കുറിച്ചാണെന്ന് MidSky ചൂണ്ടിക്കാട്ടുന്നു.
@@ -22,15 +22,15 @@
 
 ## ഡൗൺലോഡ്
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 ട്രേയിൽ നിന്നോ **Settings → More → Updates** എന്നതിലോ അപ്‌ഡേറ്റുകൾ നോക്കുക. MidSky ദിവസത്തിൽ ഒരിക്കൽ GitHub-ൽ നിന്ന് പുതിയ പതിപ്പുകൾ എടുക്കും, നിങ്ങൾ അത് അടയ്ക്കുമ്പോൾ ഇൻസ്റ്റാൾ ചെയ്യും. `tar.gz` നിങ്ങൾ തന്നെ പുതുക്കണം.
 
 | OS | ഡൗൺലോഡ് | ഇൻസ്റ്റാൾ ചെയ്യുക |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | DMG തുറന്ന് MidSky **Applications** ഫോൾഡറിലേക്ക് വലിച്ചിടുക. |
-| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | ഇൻസ്റ്റാളർ പ്രവർത്തിപ്പിക്കുക. ZIP ഉപയോഗിച്ചാൽ ഫോൾഡർ മുഴുവൻ അൺസിപ്പ് ചെയ്ത് `MidSky.exe` തുറക്കുക. |
-| Linux · x64 · 0.9.12 | [AppImage](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | AppImage-ന് `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · [ഡെസ്ക്ടോപ്പ് ഉപകരണങ്ങൾ](../linux.md) ഇൻസ്റ്റാൾ ചെയ്ത് ആർക്കൈവ് പുറത്തെടുത്ത് `./midsky` പ്രവർത്തിപ്പിക്കുക. |
+| macOS · Apple Silicon · 0.9.12 | [DMG](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip) | DMG തുറന്ന് MidSky **Applications** ഫോൾഡറിലേക്ക് വലിച്ചിടുക. |
+| Windows · x64 · 0.9.12 | [Setup EXE](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | ഇൻസ്റ്റാളർ പ്രവർത്തിപ്പിക്കുക. ZIP ഉപയോഗിച്ചാൽ ഫോൾഡർ മുഴുവൻ അൺസിപ്പ് ചെയ്ത് `MidSky.exe` തുറക്കുക. |
+| Linux · x64 · 0.9.12 | [AppImage](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz) | AppImage-ന് `chmod +x MidSky-0.9.12-linux-x64.AppImage && ./MidSky-0.9.12-linux-x64.AppImage`. **tar.gz** · [ഡെസ്ക്ടോപ്പ് ഉപകരണങ്ങൾ](../linux.md) ഇൻസ്റ്റാൾ ചെയ്ത് ആർക്കൈവ് പുറത്തെടുത്ത് `./midsky` പ്രവർത്തിപ്പിക്കുക. |
 
 Mac, Windows ഡൗൺലോഡുകൾ ഡിജിറ്റൽ ഒപ്പിട്ടവയാണ്. Mac ആപ്പും ഡിസ്ക് ഇമേജും Apple നോട്ടറൈസ് ചെയ്തു. Omarchy / Hyprland ഉപയോഗിക്കുമ്പോൾ ഒരു ഡിസ്പ്ലേ മാത്രം സജീവമാക്കുക. X11-ൽ `xdotool` ഉപയോഗിക്കുന്നു.
 
@@ -38,13 +38,13 @@ Mac, Windows ഡൗൺലോഡുകൾ ഡിജിറ്റൽ ഒപ്പ�
 
 ## സംസാരിച്ച് സാധനം വാങ്ങുക
 
-JB Hi-Fi-യിൽ പിങ്ക് Instax Mini 13 കണ്ടെത്താനും റിവ്യൂ തുറക്കാനും ക്യാമറ കാർട്ടിലേക്ക് ചേർക്കാനും ആവശ്യപ്പെട്ടു. വാങ്ങുന്നതിനു മുമ്പ് പ്രവൃത്തി അവസാനിച്ചു. അടിക്കുറിപ്പുകളുള്ള വീഡിയോ 33 സെക്കൻഡാണ്. Linux-ൽ ChatGPT, GPT-6.3 Astra **Fast** എന്നിവ ഉപയോഗിച്ച യഥാർഥ പ്രവർത്തനം 73 സെക്കൻഡ് എടുത്തു. വീഡിയോയിൽ കാത്തിരിപ്പ് വെട്ടിക്കുറച്ച് കൃത്രിമ ശബ്ദവും സംഗീതവും ചേർത്തു. [MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4)
+JB Hi-Fi-യിൽ പിങ്ക് Instax Mini 13 കണ്ടെത്താനും റിവ്യൂ തുറക്കാനും ക്യാമറ കാർട്ടിലേക്ക് ചേർക്കാനും ആവശ്യപ്പെട്ടു. വാങ്ങുന്നതിനു മുമ്പ് പ്രവൃത്തി അവസാനിച്ചു. അടിക്കുറിപ്പുകളുള്ള വീഡിയോ 33 സെക്കൻഡാണ്. Linux-ൽ ChatGPT, GPT-6.3 Astra **Fast** എന്നിവ ഉപയോഗിച്ച യഥാർഥ പ്രവർത്തനം 73 സെക്കൻഡ് എടുത്തു. വീഡിയോയിൽ കാത്തിരിപ്പ് വെട്ടിക്കുറച്ച് കൃത്രിമ ശബ്ദവും സംഗീതവും ചേർത്തു. [MP4](https://github.com/praiseikebuwa/midskymidsky/demo/shopping.mp4)
 
-[![സംസാരിച്ച് സാധനം വാങ്ങുക](../demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![സംസാരിച്ച് സാധനം വാങ്ങുക](../demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#demo)
 
-[![ഡെസ്ക്ടോപ്പ് ഡെമോ · 3 മിനിറ്റ് 40 സെക്കൻഡ് · 2048 → LibreOffice → Excalidraw → വാൾപേപ്പർ](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![ഡെസ്ക്ടോപ്പ് ഡെമോ · 3 മിനിറ്റ് 40 സെക്കൻഡ് · 2048 → LibreOffice → Excalidraw → വാൾപേപ്പർ](../demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
-[ഡെസ്ക്ടോപ്പ് ഡെമോ · 3 മിനിറ്റ് 40 സെക്കൻഡ് · 2048 → LibreOffice → Excalidraw → വാൾപേപ്പർ](https://saadkamal.github.io/midsky/#stargazing)
+[ഡെസ്ക്ടോപ്പ് ഡെമോ · 3 മിനിറ്റ് 40 സെക്കൻഡ് · 2048 → LibreOffice → Excalidraw → വാൾപേപ്പർ](https://github.com/praiseikebuwa/midskymidsky/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -129,7 +129,7 @@ Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെട�
 - **Connect your own server** — Linux-ൽ, അല്ലെങ്കിൽ സ്വന്തം മോഡലിന്, ഒരു സെർവർ തുടങ്ങി വിലാസം നൽകുക. Linux-ൽ ശബ്ദത്തിന് Whisper വേണം.
 
 ```sh
-git clone https://github.com/saadkamal/monstarx-studio.git
+git clone https://github.com/praiseikebuwa/monstarx-studio.git
 cd monstarx-studio
 npm run setup:midsky -- whisper
 npm run midsky -- whisper
@@ -141,7 +141,7 @@ npm run midsky -- whisper
 
 ## പ്രതികരണവേഗം
 
-ആപ്പ് എപ്പോൾ സ്ക്രീൻ പകർത്തുന്നു, ഒരേ ചെക്ക്ബോക്സ് പല മോഡലുകൾക്കും തെറ്റിയത് എന്തുകൊണ്ട്, തത്സമയ ഓഡിയോയും വീഡിയോയും പരീക്ഷിച്ചപ്പോൾ എന്തു മനസ്സിലായി എന്നിവ ഞാൻ എഴുതിയിട്ടുണ്ട്. [സാങ്കേതിക ലേഖനം](https://saadkamal.github.io/midsky/inside-midsky/)
+ആപ്പ് എപ്പോൾ സ്ക്രീൻ പകർത്തുന്നു, ഒരേ ചെക്ക്ബോക്സ് പല മോഡലുകൾക്കും തെറ്റിയത് എന്തുകൊണ്ട്, തത്സമയ ഓഡിയോയും വീഡിയോയും പരീക്ഷിച്ചപ്പോൾ എന്തു മനസ്സിലായി എന്നിവ ഞാൻ എഴുതിയിട്ടുണ്ട്. [സാങ്കേതിക ലേഖനം](https://github.com/praiseikebuwa/midskymidsky/inside-midsky/)
 
 Skydive പ്രവർത്തിക്കുന്നതിനിടെയും കേൾക്കുകയും കാണുകയും ചെയ്യുന്നു. പൂർണ ഡെസ്ക്ടോപ്പ് സെഷനുള്ള OpenAI-യുടെ പൊതു API കണ്ടെത്താനായില്ല. Gemini Live പ്രവർത്തനത്തിനിടെ മാറ്റങ്ങൾ സ്വീകരിക്കും. വീഡിയോ സെക്കൻഡിൽ ഒരു ഫ്രെയിം വരെയാണ്. MidSky ആദ്യം ഉൾപ്പെടുത്തിയ കമാൻഡ് പരിശോധിച്ച് ആവശ്യമെങ്കിൽ സ്ക്രീൻ പകർത്തുന്നു.
 
@@ -190,9 +190,9 @@ MidSky സൗജന്യമാണ്. ഉൾപ്പെടുത്തിയ �
 
 ## പ്രശ്നപരിഹാരം
 
-Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെടുന്നു. അവിടെ നിങ്ങളുടെ സംസാരം സാധാരണയായി നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ ടെക്സ്റ്റാകും. ലൈവ് സംഭാഷണത്തിൽ നിങ്ങളുടെ ശബ്ദം ആ AI-ലേക്ക് പോകും. **Turn speech into text on this computer** ഓഫാണെങ്കിൽ ChatGPT-യും നിങ്ങളെ നേരിട്ട് കേൾക്കും. Linux-ൽ തുടക്കത്തിൽ ഇത് ഓഫാണ്. സംസാരിക്കുന്നതിന് മുമ്പ് **Settings → Voice** നോക്കുക. മൈക്രോഫോൺ ഓഫാണെങ്കിൽ **Settings → Access** തുറക്കുക. [GitHub Issues](https://github.com/saadkamal/midsky/issues)
+Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെടുന്നു. അവിടെ നിങ്ങളുടെ സംസാരം സാധാരണയായി നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ ടെക്സ്റ്റാകും. ലൈവ് സംഭാഷണത്തിൽ നിങ്ങളുടെ ശബ്ദം ആ AI-ലേക്ക് പോകും. **Turn speech into text on this computer** ഓഫാണെങ്കിൽ ChatGPT-യും നിങ്ങളെ നേരിട്ട് കേൾക്കും. Linux-ൽ തുടക്കത്തിൽ ഇത് ഓഫാണ്. സംസാരിക്കുന്നതിന് മുമ്പ് **Settings → Voice** നോക്കുക. മൈക്രോഫോൺ ഓഫാണെങ്കിൽ **Settings → Access** തുറക്കുക. [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues)
 
-[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/saadkamal/midsky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`midsky.lua`](../../packaging/omarchy/midsky.lua) · [GitHub Issues](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,7 +203,7 @@ Codex-ൽ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-
 Node.js 24, npm ഉപയോഗിക്കുക. Linux-ൽ ആദ്യം [ഡെസ്ക്ടോപ്പ് ഉപകരണങ്ങൾ](../linux.md) ഇൻസ്റ്റാൾ ചെയ്യുക.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 npm ci
 npm start

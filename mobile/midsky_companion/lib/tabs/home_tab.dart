@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../models.dart';
 import '../state/companion_store.dart';
+import '../theme/midsky_tokens.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key, required this.store});
@@ -275,66 +276,196 @@ class _HomeTabState extends State<HomeTab> {
           ),
         ),
 
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
 
         // Desktop Application Launcher
         Text(
-          'Desktop Application Launcher',
-          style: Theme.of(context).textTheme.titleSmall,
+          'DESKTOP APPLICATION LAUNCHER',
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: MidskyColors.silver,
+                letterSpacing: 0.9,
+                fontWeight: FontWeight.w600,
+              ),
         ),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: store.appShortcuts.map((shortcut) {
-            return ActionChip(
-              avatar: Icon(_appIcon(shortcut.iconName), size: 18),
-              label: Text(shortcut.name),
-              onPressed: () {
-                store.launchApp(shortcut);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Launching ${shortcut.name}...')),
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: store.appShortcuts.asMap().entries.map((entry) {
+                final idx = entry.key;
+                final shortcut = entry.value;
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      right: idx < store.appShortcuts.length - 1 ? 8 : 0,
+                    ),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () {
+                        store.launchApp(shortcut);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Launching ${shortcut.name}...'),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 12,
+                          horizontal: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: MidskyColors.deepCharcoal,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: MidskyColors.slateBorder),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 36,
+                              height: 36,
+                              decoration: BoxDecoration(
+                                color: MidskyColors.darkGrey,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Icon(
+                                _appIcon(shortcut.iconName),
+                                size: 18,
+                                color: MidskyColors.white,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              shortcut.name,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: MidskyColors.white,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              shortcut.subtitle,
+                              style: const TextStyle(
+                                fontSize: 10,
+                                color: MidskyColors.silver,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 );
-              },
-            );
-          }).toList(),
+              }).toList(),
+            ),
+          ),
         ),
 
         const SizedBox(height: 14),
 
         // Quick System Controls
         Text(
-          'Quick System Controls',
-          style: Theme.of(context).textTheme.titleSmall,
+          'QUICK SYSTEM CONTROLS',
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: MidskyColors.silver,
+                letterSpacing: 0.9,
+                fontWeight: FontWeight.w600,
+              ),
         ),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: _controlTile(
+                        icon: CupertinoIcons.volume_off,
+                        label: 'Mute Volume',
+                        onTap: () => store.setDesktopVolume(0),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _controlTile(
+                        icon: CupertinoIcons.volume_down,
+                        label: 'Volume 50%',
+                        onTap: () => store.setDesktopVolume(50),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _controlTile(
+                        icon: CupertinoIcons.volume_up,
+                        label: 'Volume 100%',
+                        onTap: () => store.setDesktopVolume(100),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _controlTile(
+                        icon: CupertinoIcons.refresh,
+                        label: 'Sync Desktop',
+                        onTap: store.refreshAll,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _controlTile({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        decoration: BoxDecoration(
+          color: MidskyColors.deepCharcoal,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: MidskyColors.slateBorder),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ActionChip(
-              avatar: const Icon(CupertinoIcons.volume_off, size: 18),
-              label: const Text('Mute Volume'),
-              onPressed: () => store.setDesktopVolume(0),
-            ),
-            ActionChip(
-              avatar: const Icon(CupertinoIcons.volume_down, size: 18),
-              label: const Text('Volume 50%'),
-              onPressed: () => store.setDesktopVolume(50),
-            ),
-            ActionChip(
-              avatar: const Icon(CupertinoIcons.volume_up, size: 18),
-              label: const Text('Volume 100%'),
-              onPressed: () => store.setDesktopVolume(100),
-            ),
-            ActionChip(
-              avatar: const Icon(CupertinoIcons.refresh, size: 18),
-              label: const Text('Sync Desktop'),
-              onPressed: store.refreshAll,
+            Icon(icon, size: 17, color: MidskyColors.white),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: MidskyColors.white,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
-      ],
+      ),
     );
   }
 

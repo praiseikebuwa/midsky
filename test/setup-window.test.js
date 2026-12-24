@@ -15,10 +15,10 @@ function renderSetup(prefs, invoke) {
   const { readFileSync } = require("node:fs");
   const { runInNewContext } = require("node:vm");
   const page = {
-    append() {},
-    replaceChildren() {},
-    querySelector() {},
-    classList: { toggle() {} },
+    append() { },
+    replaceChildren() { },
+    querySelector() { },
+    classList: { toggle() { } },
     style: {},
   };
   const context = {
@@ -30,19 +30,19 @@ function renderSetup(prefs, invoke) {
       },
     },
     Sky: class {
-      climb() {}
+      climb() { }
     },
-    draw() {},
+    draw() { },
     tr: (s) => s,
     reason: (error) => error.message,
-    words() {},
-    round() {},
+    words() { },
+    round() { },
     h(tag, props, value) {
       if (tag.startsWith("h1.")) context.heading = value;
       if (tag === "button.link")
         return (context.link = { ...props, textContent: value });
       return {
-        getBoundingClientRect() {},
+        getBoundingClientRect() { },
         querySelector: () => ({}),
         firstChild: {},
         lastChild: {},
@@ -72,18 +72,18 @@ test("an older key check cannot clear the new key or advance setup", async () =>
   const checks = [];
   const prefs = { platform: "win32", onboarded: true };
   const page = renderSetup(prefs, (name) => {
-    if (name !== "connect") return new Promise(() => {});
+    if (name !== "connect") return new Promise(() => { });
     const pending = Promise.withResolvers();
     checks.push(pending);
     return pending.promise;
   });
   const element = page.h;
   Object.assign(page, require("../app/ai"), {
-    safe() {},
-    choices() {},
+    safe() { },
+    choices() { },
     h(tag, ...args) {
       const node = element(tag, ...args);
-      node.replaceChildren = () => {};
+      node.replaceChildren = () => { };
       if (tag === "input.field")
         page.field = Object.assign(node, { value: "" });
       return node;
@@ -115,7 +115,7 @@ test("the Linux voice setup link opens the Whisper instructions", async () => {
   const context = renderSetup(
     { platform: "linux", packagedVoice: false, permissions: {} },
     (name, id) => {
-      if (name !== "getKey") return new Promise(() => {});
+      if (name !== "getKey") return new Promise(() => { });
       requests.push([name, id]);
     },
   );
@@ -128,7 +128,7 @@ test("the Linux voice setup link opens the Whisper instructions", async () => {
   const target = main.match(/voiceGuide:\s*"([^"]+)"/)?.[1];
   assert.equal(
     target,
-    "https://github.com/saadkamal/midsky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/praiseikebuwa/midsky/blob/main/docs/local.md#add-voice-with-whisper",
   );
   const guide = readFileSync(require.resolve("../docs/local.md"), "utf8");
   assert.match(guide, /^## Add voice with Whisper$/m);
@@ -142,7 +142,7 @@ test("Linux setup offers the mic only after a local health check, without starti
       { platform: "linux", packagedVoice: false, permissions: {} },
       (name, action) => {
         if (name !== "setup" || action === "begin")
-          return new Promise(() => {});
+          return new Promise(() => { });
         calls.push(action);
         return pending.promise;
       },
@@ -174,7 +174,7 @@ test("after the Linux guide, a ready server offers local voice and still waits f
   let ready = false;
   const page = renderSetup(prefs, async (name, action, value) => {
     if (name === "settings") return prefs;
-    if (name === "setup" && action === "begin") return new Promise(() => {});
+    if (name === "setup" && action === "begin") return new Promise(() => { });
     if (name === "setup" && action === "checkWhisper") return ready;
     if (name === "getKey") return;
     calls.push([name, action, value]);
@@ -211,7 +211,7 @@ test("both GNOME access rows remember a successful test only on this visit", asy
   const context = renderSetup(
     { platform: "linux", gnome: true, permissions },
     async (name, action) => {
-      if (name !== "permissions") return new Promise(() => {});
+      if (name !== "permissions") return new Promise(() => { });
       requests.push(action);
       if (fail) throw Error("Cancelled");
       return permissions;
@@ -241,7 +241,7 @@ test("Hyprland and X11 setup require a successful screen check on this visit", a
     const page = renderSetup(
       { platform: "linux", hypr, gnome: false, permissions },
       async (name, action) => {
-        if (name !== "permissions") return new Promise(() => {});
+        if (name !== "permissions") return new Promise(() => { });
         requests.push(action);
         if (fail) throw Error("No screen");
         return permissions;
@@ -285,7 +285,7 @@ test("setup credits only completed model files and checks the remaining space", 
   device.free = () => 1.9;
   const actions = [];
   const page = renderSetup({ platform: "win32" }, async (name, action) => {
-    if (name !== "onDevice") return new Promise(() => {});
+    if (name !== "onDevice") return new Promise(() => { });
     actions.push(action);
     return device.state();
   });
@@ -316,7 +316,7 @@ for (const states of [["checking"], ["getting"], ["getting", "checking"]])
     const requests = [];
     const prefs = { platform: "win32", onboarded: true };
     const page = renderSetup(prefs, async (name, action) => {
-      if (name === "settings" || name === "setup") return new Promise(() => {});
+      if (name === "settings" || name === "setup") return new Promise(() => { });
       if (name === "onDevice") {
         requests.push(action);
         return { ...model, state: states[0] };
@@ -349,7 +349,7 @@ for (const phase of ["getting", "checking"])
       const cancel = Promise.withResolvers();
       const page = renderSetup({ platform: "win32" }, async (name, action) => {
         if (name === "settings" || name === "setup")
-          return new Promise(() => {});
+          return new Promise(() => { });
         assert.equal(name, "onDevice");
         actions.push(action);
         if (action === "cancel") return cancel.promise;
@@ -382,7 +382,7 @@ test("a failed local setup choice leaves Continue available for a retry", async 
   let retry = false;
   const page = renderSetup(prefs, async (name) => {
     if (name === "onDevice") return { ...model, state: "checking" };
-    if (name !== "connect") return new Promise(() => {});
+    if (name !== "connect") return new Promise(() => { });
     if (!retry) throw Error("Unavailable");
     return prefs;
   });
@@ -441,7 +441,7 @@ test("with no free shortcut, setup names the menu bar on a Mac", () => {
     ["linux", "tray"],
   ]) {
     const prefs = { platform, shortcutKeys: [], permissions: {} };
-    const context = renderSetup(prefs, () => new Promise(() => {}));
+    const context = renderSetup(prefs, () => new Promise(() => { }));
     Object.assign(context, require("../app/ai"));
     const live = context.document.getElementById("live");
     context.go("shortcut");
@@ -451,8 +451,8 @@ test("with no free shortcut, setup names the menu bar on a Mac", () => {
     assert(
       live.textContent.startsWith(
         "MidSky is ready. Open it from the " +
-          place +
-          " whenever you need it.",
+        place +
+        " whenever you need it.",
       ),
       platform + ": " + live.textContent,
     );

@@ -1,0 +1,17 @@
+{
+  "users": {
+    "pikebuwa@gmail.com": {
+      "email": "pikebuwa@gmail.com",
+      "name": "pikebuwa",
+      "passwordHash": "8f60b3a030e84c9be9c066e534a1df1a:12204c0027bad230211b45a93fb7d863e3d7006398736014f3d10a9945400a6ad7266c9bae880e366f39e699d19cf6814b51b431371e664be41422e9cc9bbe1a",
+      "createdAt": 1798099439592
+    }
+  },
+  "sessions": {
+    "8d73d567de4c5cd10d16f1233137bde7c2bcf387be3252c3261e5c73952bcbd0": {
+      "email": "pikebuwa@gmail.com",
+      "createdAt": 1798099439592
+    }
+  },
+  "rooms": {}
+}

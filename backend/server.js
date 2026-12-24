@@ -96,6 +96,7 @@ function createMidSkyBackend({
     server,
     maxPayload: 64 * 1024,
   });
+  wss.on("error", () => {});
 
   function broadcastToRoom(email, payload, exceptWs = null) {
     const members = rooms.get(email);
@@ -173,9 +174,13 @@ function createMidSkyBackend({
 
   return {
     start: () =>
-      new Promise((resolve) => {
+      new Promise((resolve, reject) => {
+        server.once("error", reject);
         server.listen(port, host, () => {
-          console.log(`[MidSky Backend] Account & Room Relay on http://${host}:${port}`);
+          server.removeListener("error", reject);
+          console.log(
+            `[MidSky Backend] Account & Room Relay on http://${host}:${port}`,
+          );
           resolve({ host, port });
         });
       }),

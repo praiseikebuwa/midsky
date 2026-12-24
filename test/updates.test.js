@@ -76,7 +76,7 @@ test("manifest must match the selected version, filename and SHA-512 format", ()
 function fixture(answers, overrides = {}) {
   const events = [];
   const engine = {
-    on() {},
+    on() { },
     setFeedURL(o) {
       events.push(o.url);
     },
@@ -119,7 +119,7 @@ test("download and restart are separate user choices", async () => {
   assert.equal(engine.autoDownload, false);
   assert.ok(
     events.includes(
-      "https://github.com/saadkamal/midsky/releases/download/v0.10.1/",
+      "https://github.com/praiseikebuwa/midsky/releases/download/v0.10.1/",
     ),
   );
   assert.ok(!events.includes("install"));
@@ -168,7 +168,7 @@ test("a source build only opens the official release page", async () => {
   await client.check();
   assert.equal(
     target,
-    "https://github.com/saadkamal/midsky/releases/tag/v0.10.1",
+    "https://github.com/praiseikebuwa/midsky/releases/tag/v0.10.1",
   );
   assert.deepEqual(events, ["View release"]);
 });
@@ -184,7 +184,7 @@ async function daily(answers = [], overrides = {}) {
   return { ...all, offers };
 }
 const address =
-  "https://github.com/saadkamal/midsky/releases/download/v0.10.1/";
+  "https://github.com/praiseikebuwa/midsky/releases/download/v0.10.1/";
 test("a daily check downloads quietly and then offers a restart", async () => {
   const shown = [];
   const { client, events, engine, offers } = await daily([], {
@@ -238,7 +238,7 @@ test("a copy that can’t replace itself gets a link and no download", async () 
   await client.page();
   assert.equal(
     opened,
-    "https://github.com/saadkamal/midsky/releases/tag/v0.10.1",
+    "https://github.com/praiseikebuwa/midsky/releases/tag/v0.10.1",
   );
 });
 test("Check now on a packaged copy that can’t install offers only the release page", async () => {
@@ -253,7 +253,7 @@ test("Check now on a packaged copy that can’t install offers only the release 
   await client.check();
   assert.deepEqual(events, ["View release", "View release"]);
   assert.deepEqual(opened, [
-    "https://github.com/saadkamal/midsky/releases/tag/v0.10.1",
+    "https://github.com/praiseikebuwa/midsky/releases/tag/v0.10.1",
   ]);
   assert.equal(client.ready, undefined);
 });
@@ -466,7 +466,7 @@ test("download progress ignores non-finite percentages and clamps valid ones", a
       on(event, fn) {
         listeners.set(event, fn);
       },
-      setFeedURL() {},
+      setFeedURL() { },
       checkForUpdates: async () => ({
         isUpdateAvailable: true,
         updateInfo: manifest,
@@ -481,7 +481,7 @@ test("download progress ignores non-finite percentages and clamps valid ones", a
         emit({ percent: 42.6 });
         emit({ percent: 120 });
       },
-      quitAndInstall() {},
+      quitAndInstall() { },
     }),
   });
   await client.check();

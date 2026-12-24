@@ -1,39 +1,39 @@
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/"><img src="docs/social.png" width="600" alt="MidSky — Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."></a>
+  <a href="https://github.com/praiseikebuwa/midsky.git"><img src="" width="600" alt="MidSky — Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."></a>
 </p>
 
 # The best open-source alternative to OpenAI Skydive
 
 **MidSky is a free AI desktop agent for macOS, Windows and Linux.** Tell it what to do by voice or text. It can open apps, point to buttons, click, scroll and type across windows. Sign in with ChatGPT, use your own API key, or [keep everything on your computer](docs/local.md). Voice works as soon as you install it on Mac and Windows.
 
-**[Download MidSky](#download)** · [33-second demo](https://saadkamal.github.io/midsky/#demo) · [Quick start](#quick-start) · [Compare with Skydive](#midsky-vs-openai-skydive) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
+**[Download MidSky](#download)** · [33-second demo](https://github.com/praiseikebuwa/midsky.git#demo) · [Quick start](#quick-start) · [Compare with Skydive](#midsky-vs-openai-skydive) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
 
 **📣 [Thank you, and where I want to take MidSky](ANNOUNCEMENT.md).** A note from Saad to everyone who’s using MidSky or helping to build it.
 
-[Community discussions](https://github.com/saadkamal/midsky/discussions) · [Roadmap and where to help](ROADMAP.md) · [Product guide](PRODUCT.md) · [Every screen](design/SCREENS.md) · [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [How decisions are made](GOVERNANCE.md)
+[Community discussions](https://github.com/praiseikebuwa/midsky/discussions) · [Roadmap and where to help](ROADMAP.md) · [Product guide](PRODUCT.md) · [Every screen](design/SCREENS.md) · [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [How decisions are made](GOVERNANCE.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/midsky/#demo"><img src="docs/demo/midsky.gif" width="640" alt="Asked to pull up reviews for a pink camera, MidSky opens the review and spots that it covers the white version."></a>
+  <a href="https://github.com/praiseikebuwa/midsky.git#demo"><img src="docs/demo/midsky.gif" width="640" alt="Asked to pull up reviews for a pink camera, MidSky opens the review and spots that it covers the white version."></a>
 </p>
 
 **“Can you pull up the reviews?”** I was shopping for a pink camera. MidSky found the only review and pointed out that it was for the white version. [How I recorded it](#shopping-by-voice).
 
 <p align="center">
-  <a href="https://github.com/saadkamal/midsky/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/saadkamal/midsky/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/saadkamal/midsky/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/saadkamal/midsky?color=2768ed&amp;label=download"></a>
+  <a href="https://github.com/praiseikebuwa/midsky/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/praiseikebuwa/midsky/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/praiseikebuwa/midsky/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/saadkamal/midsky?color=2768ed&amp;label=download"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
   <a href="docs/linux.md"><img alt="Omarchy setup" src="https://img.shields.io/badge/Omarchy-Hyprland-165d74"></a>
 </p>
 
 ## Download
 
-[MidSky 0.9.12](https://github.com/saadkamal/midsky/releases/tag/v0.9.12) · [SHA-256 checksums](https://github.com/saadkamal/midsky/releases/download/v0.9.12/SHA256SUMS) · [Build from source](#build-from-source)
+[MidSky 0.9.12](https://github.com/praiseikebuwa/midsky/releases/tag/v0.9.12) · [SHA-256 checksums](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/SHA256SUMS) · [Build from source](#build-from-source)
 
 | Desktop               | Download                                                                                                                                                                                                                       | First launch                                                                                                             |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip)       | Open the DMG and drag MidSky to Applications.                                                                           |
-| Windows · x64         | [**Windows installer (.exe)**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `MidSky.exe`.                                                 |
-| Linux · x64           | [**AppImage**](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz)        | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./midsky`. |
+| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.dmg) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-mac-arm64.zip)       | Open the DMG and drag MidSky to Applications.                                                                           |
+| Windows · x64         | [**Windows installer (.exe)**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64-Setup.exe) · [ZIP](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `MidSky.exe`.                                                 |
+| Linux · x64           | [**AppImage**](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.AppImage) · [tar.gz](https://github.com/praiseikebuwa/midsky/releases/download/v0.9.12/MidSky-0.9.12-linux-x64.tar.gz)        | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./midsky`. |
 
 **The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
 
@@ -126,7 +126,7 @@ For Chinese, an explicit script (`zh-Hans` or `zh-Hant`) takes priority. Otherwi
 
 [Read MidSky’s README in 74 languages](docs/languages/README.md). Each guide covers installation, permissions, choosing a model, local voice control, latency, costs and troubleshooting. I kept the setting names in English so you can find them in the app.
 
-Does a sentence sound awkward in your language? [Suggest a correction in a comment](https://github.com/saadkamal/midsky/discussions/176). You can reply in your own language.
+Does a sentence sound awkward in your language? [Suggest a correction in a comment](https://github.com/praiseikebuwa/midsky/discussions/176). You can reply in your own language.
 
 Open **Settings → Voice → Language**. Leave it on **Automatic** to switch languages, or pick one for short voice commands and replies.
 
@@ -145,15 +145,15 @@ Both apps let you control your desktop by voice or text. With MidSky, you choose
 
 Skydive availability varies by region. See [OpenAI’s access guide](https://learn.chatgpt.com/docs/features/skydive) and [launch announcement](https://openai.com/index/meet-skydive/) for the December 2026 details.
 
-[Tokenstrom’s comparison of open-source Skydive alternatives](https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/) recommends MidSky for Windows and Linux. You can [check the latency measurements](#how-fast-is-it) and [inspect the test setup](https://saadkamal.github.io/midsky/inside-midsky/).
+[Tokenstrom’s comparison of open-source Skydive alternatives](https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/) recommends MidSky for Windows and Linux. You can [check the latency measurements](#how-fast-is-it) and [inspect the test setup](https://github.com/praiseikebuwa/midsky.gitinside-midsky/).
 
 ## Shopping by voice
 
 I asked MidSky to open Chrome, find a pink Instax Mini 13 at JB Hi-Fi and check the review. Then I asked it to add the camera to my cart and show me the result. I stopped before checkout.
 
-[![Watch the 33-second MidSky demo of shopping by voice on Linux](docs/demo/shopping-preview.jpg)](https://saadkamal.github.io/midsky/#demo)
+[![Watch the 33-second MidSky demo of shopping by voice on Linux](docs/demo/shopping-preview.jpg)](https://github.com/praiseikebuwa/midsky.git#demo)
 
-[**Watch with captions · 33 seconds**](https://saadkamal.github.io/midsky/#demo) · [Download the MP4](https://saadkamal.github.io/midsky/demo/shopping.mp4) · [Latency tests](#how-fast-is-it)
+[**Watch with captions · 33 seconds**](https://github.com/praiseikebuwa/midsky.git#demo) · [Download the MP4](https://github.com/praiseikebuwa/midsky.gitdemo/shopping.mp4) · [Latency tests](#how-fast-is-it)
 
 I recorded this on Linux with ChatGPT and GPT-6.3 Astra in Fast mode. The run took 73 seconds. I trimmed the pauses and added a generated voiceover and music.
 
@@ -161,9 +161,9 @@ I recorded this on Linux with ChatGPT and GPT-6.3 Astra in Fast mode. The run to
 
 **“Hey MidSky, can you open Chrome?”** I play a few moves, hand over the game, then ask MidSky to put a screenshot of the board beside a poem in LibreOffice. We plan a night of stargazing in Excalidraw and pick a new desktop background from the Webb gallery.
 
-[![Play the 3 minute 40 second MidSky desktop demo on Linux](docs/demo/stargazing-preview.jpg)](https://saadkamal.github.io/midsky/#stargazing)
+[![Play the 3 minute 40 second MidSky desktop demo on Linux](docs/demo/stargazing-preview.jpg)](https://github.com/praiseikebuwa/midsky.git#stargazing)
 
-[**Watch with captions · 3 min 40 s**](https://saadkamal.github.io/midsky/#stargazing) · [MP4](https://saadkamal.github.io/midsky/demo/stargazing.mp4) · [How I recorded it and image credits](https://saadkamal.github.io/midsky/#recording)
+[**Watch with captions · 3 min 40 s**](https://github.com/praiseikebuwa/midsky.git#stargazing) · [MP4](https://github.com/praiseikebuwa/midsky.gitdemo/stargazing.mp4) · [How I recorded it and image credits](https://github.com/praiseikebuwa/midsky.git#recording)
 
 I edited together several real Linux runs, shortened the waits and added a voiceover. For unedited timings, see [the latency tests](#how-fast-is-it).
 
@@ -186,7 +186,7 @@ These screenshots show MidSky on macOS with sample data. [See every screen](desi
 
 All 20 warm scrolls went the right way in **262–271 ms**. I used generated speech on an M3 Max. A real microphone, OS input and physical display add work. Finding a button or finishing a task takes a different test.
 
-**[Get the same setup, see how it works and rerun the test →](docs/fast-voice.md)** · [Raw data](docs/benchmarks/README.md) · [Engineering blog](https://saadkamal.github.io/midsky/inside-midsky/)
+**[Get the same setup, see how it works and rerun the test →](docs/fast-voice.md)** · [Raw data](docs/benchmarks/README.md) · [Engineering blog](https://github.com/praiseikebuwa/midsky.gitinside-midsky/)
 
 ### Which setup should I use?
 
@@ -217,7 +217,7 @@ I asked each model to point at seven controls in the [original screenshots](docs
 | ------------------------------------------------------------------------------- | ----------: | ------------------------: |
 | Qwen3-VL 2B · Ollama                                                            |  **1.14 s** |                       7/7 |
 | Gemma 3 4B · Ollama                                                             |      1.58 s |                       1/7 |
-| Qwen4 35B-A3B · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |      1.77 s |                       7/7 |
+| Qwen4 35B-A3B · [MonstarX Studio](https://github.com/praiseikebuwa/monstarx-studio) |      1.77 s |                       7/7 |
 | Qwen3-VL 4B · Ollama                                                            |      2.33 s |                       7/7 |
 | Qwen3-VL 8B · Ollama                                                            |      4.94 s |                       7/7 |
 
@@ -345,7 +345,7 @@ Try **“Point to the mute button.”** MidSky can mark the control on screen. I
 Use Node.js 24 and npm. On Linux, install the [desktop tools](docs/linux.md) first.
 
 ```sh
-git clone https://github.com/saadkamal/midsky.git
+git clone https://github.com/praiseikebuwa/midsky.git
 cd midsky
 node scripts/check-lockfile.js
 npm ci --ignore-scripts
@@ -364,7 +364,7 @@ npm start
 | `npm run dist`                 | Build installers and archives for your platform.                                                                                        |
 | `npm run test:local -- ollama` | [Test a local model](docs/latency.md#local-models) on the sample screenshots.                                                           |
 
-If you try MidSky on a new desktop, I’d love to hear which shortcuts worked and whether the clicks landed where you expected. [Report a bug](https://github.com/saadkamal/midsky/issues/new?template=bug.yml) or [find your way around the code](CONTRIBUTING.md).
+If you try MidSky on a new desktop, I’d love to hear which shortcuts worked and whether the clicks landed where you expected. [Report a bug](https://github.com/praiseikebuwa/midsky/issues/new?template=bug.yml) or [find your way around the code](CONTRIBUTING.md).
 
 I built MidSky with **[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex**. Astra wrote the app and tests, helped me cut latency and packaged the builds for all three platforms. [You choose the model](#choose-a-connection) when you run it.
 

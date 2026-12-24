@@ -585,91 +585,116 @@ const pages = {
     ];
   },
   account() {
-    const info = featureData.account || {
-      signedIn: false,
-      backendUrl: "http://127.0.0.1:9555",
-    };
-    if (info.signedIn) {
-      return [
+    const box = h("div");
+    const render = (info = {}) => {
+      if (info.signedIn) {
+        box.replaceChildren(
+          tip(
+            tr(
+              `Signed in as ${info.email} (${info.connected ? "Connected" : "Connecting…"})`,
+            ),
+          ),
+          two(
+            btn("pri", tr("Open Web Portal"), async () => {
+              await sky.invoke("featureAction", "account", "openPortal", {
+                backendUrl: info.backendUrl,
+              });
+            }),
+            btn("sec", tr("Log Out"), async () => {
+              const next = await sky.invoke("featureAction", "account", "logout");
+              render(next);
+            }),
+          ),
+        );
+        refresh();
+        return;
+      }
+      const urlInput = h("input", {
+        class: "field",
+        type: "text",
+        value: info.backendUrl || "http://127.0.0.1:9555",
+        placeholder: "http://127.0.0.1:9555",
+      });
+      const emailInput = h("input", {
+        class: "field",
+        type: "email",
+        placeholder: "Email",
+      });
+      const passInput = h("input", {
+        class: "field",
+        type: "password",
+        placeholder: "Password (min 6 chars)",
+      });
+      const statusLine = h(".tip", null, "");
+      box.replaceChildren(
         tip(
           tr(
-            `Signed in as ${info.email} (${info.connected ? "Connected" : "Connecting…"})`,
+            "Log in with the same MidSky account on Desktop and Flutter Companion to connect without a pairing code.",
           ),
         ),
+        h(".lab", null, tr("Backend URL")),
+        urlInput,
+        h(".lab", null, tr("Email")),
+        emailInput,
+        h(".lab", null, tr("Password")),
+        passInput,
+        statusLine,
         two(
-          btn("pri", tr("Open Web Portal"), async () => {
-            await loadFeature("account", "openPortal", {
-              backendUrl: info.backendUrl,
-            });
+          btn("pri", tr("Log In"), async () => {
+            statusLine.textContent = tr("Signing in…");
+            try {
+              const next = await sky.invoke(
+                "featureAction",
+                "account",
+                "login",
+                {
+                  backendUrl: urlInput.value,
+                  email: emailInput.value,
+                  password: passInput.value,
+                },
+              );
+              render(next);
+            } catch (e) {
+              statusLine.textContent = e?.message || "Login failed";
+            }
           }),
-          btn("sec", tr("Log Out"), async () => {
-            await loadFeature("account", "logout");
+          btn("sec", tr("Create Account"), async () => {
+            statusLine.textContent = tr("Creating account…");
+            try {
+              const next = await sky.invoke(
+                "featureAction",
+                "account",
+                "register",
+                {
+                  backendUrl: urlInput.value,
+                  email: emailInput.value,
+                  password: passInput.value,
+                },
+              );
+              render(next);
+            } catch (e) {
+              statusLine.textContent = e?.message || "Registration failed";
+            }
           }),
         ),
-      ];
-    }
-    const urlInput = h("input", {
-      class: "field",
-      type: "text",
-      value: info.backendUrl || "http://127.0.0.1:9555",
-      placeholder: "http://127.0.0.1:9555",
-    });
-    const emailInput = h("input", {
-      class: "field",
-      type: "email",
-      placeholder: "Email",
-    });
-    const passInput = h("input", {
-      class: "field",
-      type: "password",
-      placeholder: "Password (min 6 chars)",
-    });
-    const statusLine = h(".tip", null, "");
-    return [
-      tip(
-        tr(
-          "Log in with the same MidSky account on Desktop and Flutter Companion to connect without a pairing code.",
+        two(
+          btn("sec", tr("Open Web Portal"), async () => {
+            await sky.invoke("featureAction", "account", "openPortal", {
+              backendUrl: urlInput.value,
+            });
+          }),
         ),
-      ),
-      h(".lab", null, tr("Backend URL")),
-      urlInput,
-      h(".lab", null, tr("Email")),
-      emailInput,
-      h(".lab", null, tr("Password")),
-      passInput,
-      statusLine,
-      two(
-        btn("pri", tr("Log In"), async () => {
-          try {
-            await loadFeature("account", "login", {
-              backendUrl: urlInput.value,
-              email: emailInput.value,
-              password: passInput.value,
-            });
-          } catch (e) {
-            statusLine.textContent = e?.message || "Login failed";
-          }
-        }),
-        btn("sec", tr("Create Account"), async () => {
-          try {
-            await loadFeature("account", "register", {
-              backendUrl: urlInput.value,
-              email: emailInput.value,
-              password: passInput.value,
-            });
-          } catch (e) {
-            statusLine.textContent = e?.message || "Registration failed";
-          }
-        }),
-      ),
-      two(
-        btn("sec", tr("Open Web Portal"), async () => {
-          await loadFeature("account", "openPortal", {
-            backendUrl: urlInput.value,
-          });
-        }),
-      ),
-    ];
+      );
+      refresh();
+    };
+    render({ signedIn: false, backendUrl: "http://127.0.0.1:9555" });
+    sky
+      .invoke("featureAction", "account", "status")
+      .then((info) => {
+        if (page === "account" && info) render(info);
+      })
+      .catch(() => {});
+    return [box];
   },
   more() {
     return [

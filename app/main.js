@@ -7119,26 +7119,33 @@ function startCompanionServer() {
       },
       onPointer: async (payload) => {
         const bounds = screen.getPrimaryDisplay().bounds;
-        const px = Math.round(
-          bounds.x + Math.max(0, Math.min(1, Number(payload.x ?? 0.5))) * bounds.width,
-        );
-        const py = Math.round(
-          bounds.y + Math.max(0, Math.min(1, Number(payload.y ?? 0.5))) * bounds.height,
-        );
+        const rawPt = {
+          x: Math.round(
+            bounds.x + Math.max(0, Math.min(1, Number(payload.x ?? 0.5))) * bounds.width,
+          ),
+          y: Math.round(
+            bounds.y + Math.max(0, Math.min(1, Number(payload.y ?? 0.5))) * bounds.height,
+          ),
+        };
+        const pt =
+          process.platform === "win32" && typeof screen.dipToScreenPoint === "function"
+            ? screen.dipToScreenPoint(rawPt)
+            : rawPt;
         const act = String(payload.action || "move");
         if (act === "move") {
-          await driver.move?.(px, py);
+          await driver.move?.(pt);
         } else if (act === "click") {
-          await driver.move?.(px, py);
-          await driver.click?.(px, py, "left");
+          await driver.move?.(pt);
+          await driver.click?.(pt, "left", 1);
         } else if (act === "doubleClick") {
-          await driver.move?.(px, py);
-          await driver.click?.(px, py, "left", 2);
+          await driver.move?.(pt);
+          await driver.click?.(pt, "left", 2);
         } else if (act === "rightClick") {
-          await driver.move?.(px, py);
-          await driver.click?.(px, py, "right");
+          await driver.move?.(pt);
+          await driver.click?.(pt, "right", 1);
         } else if (act === "scroll") {
-          await driver.scroll?.(px, py, Number(payload.dx || 0), Number(payload.dy || 0));
+          await driver.move?.(pt);
+          await driver.scroll?.(Number(payload.dy || 0), Number(payload.dx || 0));
         }
       },
       onSnapFrame: async () => {

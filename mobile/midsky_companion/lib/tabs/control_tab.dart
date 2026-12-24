@@ -18,6 +18,7 @@ class ControlTab extends StatefulWidget {
 
 class _ControlTabState extends State<ControlTab> {
   final _keyController = TextEditingController();
+  DateTime _lastMoveSent = DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
   void dispose() {
@@ -186,81 +187,96 @@ class _ControlTabState extends State<ControlTab> {
         ),
         const SizedBox(height: 10),
 
-        // Interactive Screen / Touchpad Surface
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final w = constraints.maxWidth;
-            const h = 240.0;
-            return GestureDetector(
-              onTapDown: (details) {
-                store.sendPointer(
-                  'click',
-                  details.localPosition.dx / w,
-                  details.localPosition.dy / h,
-                );
-              },
-              onDoubleTap: () {
-                store.sendPointer('doubleClick', store.cursorX, store.cursorY);
-              },
-              onPanUpdate: (details) {
-                store.sendPointer(
-                  'move',
-                  details.localPosition.dx / w,
-                  details.localPosition.dy / h,
-                );
-              },
-              child: Container(
-                height: h,
-                width: w,
-                decoration: BoxDecoration(
-                  color: MidskyColors.pureBlack,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: MidskyColors.slateBorder),
-                ),
-                child: Stack(
-                  children: [
-                    if (store.screenFrameBase64 != null)
-                      Positioned.fill(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(15),
-                          child: Image.memory(
-                            base64Decode(store.screenFrameBase64!),
-                            fit: BoxFit.contain,
-                            gaplessPlayback: true,
-                          ),
-                        ),
-                      )
-                    else
-                      Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(CupertinoIcons.desktopcomputer,
-                                size: 38, color: cs.primary.withOpacity(0.7)),
-                            const SizedBox(height: 6),
-                            Text(
-                              store.isConnected
-                                  ? 'Tap Stream or Snap Frame to view desktop'
-                                  : 'Interactive Touchpad (Tap to Click, Drag to Move)',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
+        // Interactive Screen / Touchpad Surface (16:9 matched so tap coordinates align 1:1)
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 340),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final w = constraints.maxWidth;
+                  final h = constraints.maxHeight;
+                  return GestureDetector(
+                    onTapDown: (details) {
+                      store.sendPointer(
+                        'click',
+                        details.localPosition.dx / w,
+                        details.localPosition.dy / h,
+                      );
+                    },
+                    onDoubleTap: () {
+                      store.sendPointer(
+                          'doubleClick', store.cursorX, store.cursorY);
+                    },
+                    onPanUpdate: (details) {
+                      final now = DateTime.now();
+                      if (now.difference(_lastMoveSent).inMilliseconds < 50) {
+                        return;
+                      }
+                      _lastMoveSent = now;
+                      store.sendPointer(
+                        'move',
+                        details.localPosition.dx / w,
+                        details.localPosition.dy / h,
+                      );
+                    },
+                    child: Container(
+                      width: w,
+                      height: h,
+                      decoration: BoxDecoration(
+                        color: MidskyColors.pureBlack,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: MidskyColors.slateBorder),
                       ),
-                    Positioned(
-                      left: (store.cursorX * w - 10).clamp(0.0, w - 20),
-                      top: (store.cursorY * h - 10).clamp(0.0, h - 20),
-                      child: const Icon(
-                        CupertinoIcons.location_north_fill,
-                        size: 20,
-                        color: MidskyColors.white,
+                      child: Stack(
+                        children: [
+                          if (store.screenFrameBase64 != null)
+                            Positioned.fill(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(15),
+                                child: Image.memory(
+                                  base64Decode(store.screenFrameBase64!),
+                                  fit: BoxFit.fill,
+                                  gaplessPlayback: true,
+                                ),
+                              ),
+                            )
+                          else
+                            Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(CupertinoIcons.desktopcomputer,
+                                      size: 38,
+                                      color: cs.primary.withOpacity(0.7)),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    store.isConnected
+                                        ? 'Tap Stream or Snap Frame to view desktop'
+                                        : 'Interactive Touchpad (Tap to Click, Drag to Move)',
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          Positioned(
+                            left: (store.cursorX * w - 10).clamp(0.0, w - 20),
+                            top: (store.cursorY * h - 10).clamp(0.0, h - 20),
+                            child: const Icon(
+                              CupertinoIcons.location_north_fill,
+                              size: 20,
+                              color: MidskyColors.white,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
-            );
-          },
+            ),
+          ),
         ),
         const SizedBox(height: 14),
 

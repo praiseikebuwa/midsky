@@ -12,7 +12,7 @@
     "test": "node --test",
     "pack": "npm run servers && electron-builder --dir --config.appId=app.midsky.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"MidSky Dev\"",
     "dist": "npm run assets && npm run servers && electron-builder",
-    "dist:win": "npm run assets && node scripts/windows-helper.js && electron-builder --win zip -c.electronDist=node_modules/electron/dist",
+    "dist:win": "npm run assets && node scripts/windows-helper.js && electron-builder --win zip",
     "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/windows-helper.js",
     "whisper": "node scripts/whisper.js",
     "test:whisper": "node scripts/check-whisper.js",
